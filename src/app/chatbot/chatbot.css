@@ -288,6 +288,10 @@
     height: 56px;
   }
 
+  .chat-launcher svg {
+    width: 24px;
+  }
+
   .chat-panel {
     right: 16px;
     bottom: 84px;

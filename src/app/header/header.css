@@ -1,7 +1,7 @@
 :host {
   display: block;
   position: relative;
-  z-index: 5;
+  z-index: 50;
 }
 
 .site-header {
@@ -11,12 +11,35 @@
 
 .header-inner {
   width: min(100% - 48px, 2460px);
-  min-height: 150px;
+  min-height: 96px;
   margin: 0 auto;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: clamp(10px, 1vw, 22px);
+}
+
+.menu-button {
+  display: inline-flex;
+  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.menu-button span {
+  width: 23px;
+  height: 2px;
+  border-radius: 2px;
+  background: #09bd49;
 }
 
 .brand {
@@ -81,6 +104,7 @@
   min-width: 0;
   align-items: center;
   gap: clamp(10px, 1vw, 26px);
+  margin-left: auto;
 }
 
 .whatsapp-link {
@@ -155,7 +179,7 @@
 @media (max-width: 1180px) {
   .header-inner {
     width: min(100% - 32px, 1000px);
-    min-height: 112px;
+    min-height: 78px;
     gap: 12px;
   }
 
@@ -206,8 +230,13 @@
 @media (max-width: 760px) {
   .header-inner {
     width: calc(100% - 24px);
-    min-height: 88px;
+    min-height: 68px;
     gap: 8px;
+  }
+
+  .menu-button {
+    width: 34px;
+    height: 38px;
   }
 
   .brand {
@@ -230,23 +259,13 @@
     font-size: 7px;
   }
 
-  .whatsapp-link {
-    width: 30px;
-  }
-
   .header-actions {
     gap: 5px;
   }
 
-  .phone-cta {
-    min-height: 38px;
-    padding-inline: 8px;
-    gap: 4px;
-    font-size: 12px;
-  }
-
-  .phone-cta svg {
-    width: 16px;
+  .header-actions .whatsapp-link,
+  .header-actions .phone-cta {
+    display: none;
   }
 
   .location-label {
@@ -260,6 +279,7 @@
   .location-label svg {
     width: 16px;
   }
+
 }
 
 @media (max-width: 420px) {
@@ -275,10 +295,6 @@
     font-size: 6px;
   }
 
-  .whatsapp-link {
-    width: 26px;
-  }
-
   .location-label {
     max-width: 24vw;
   }
@@ -288,6 +304,10 @@
   .header-inner {
     width: calc(100% - 16px);
     gap: 6px;
+  }
+
+  .menu-button {
+    width: 28px;
   }
 
   .brand-mark {
@@ -302,22 +322,8 @@
     font-size: 6px;
   }
 
-  .phone-cta {
-    padding-inline: 6px;
-    gap: 3px;
-    font-size: 10px;
-  }
-
-  .phone-cta svg {
-    width: 13px;
-  }
-
   .header-actions {
     gap: 3px;
-  }
-
-  .whatsapp-link {
-    width: 22px;
   }
 
   .location-label {
@@ -331,4 +337,5 @@
   .location-label svg {
     width: 14px;
   }
+
 }

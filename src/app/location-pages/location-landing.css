@@ -1,0 +1,206 @@
+:host {
+  display: block;
+}
+
+.location-page {
+  color: #242424;
+}
+
+.location-hero {
+  position: relative;
+  display: grid;
+  min-height: 176px;
+  place-items: center;
+  overflow: hidden;
+  padding: 28px 20px;
+  background: #394039;
+  text-align: center;
+}
+
+.hero-image,
+.hero-shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-image {
+  object-fit: cover;
+  object-position: center 55%;
+}
+
+.hero-shade {
+  background: rgb(0 0 0 / 48%);
+}
+
+.location-hero h1 {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  margin: 0;
+  color: #fff;
+  font-size: clamp(28px, 4vw, 52px);
+  font-weight: 750;
+  line-height: 1.15;
+}
+
+.visit-section {
+  padding: 20px 24px;
+  background: #f0f0f2;
+}
+
+.visit-banner {
+  display: flex;
+  width: min(990px, 100%);
+  min-height: 58px;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin: 0 auto;
+  padding: 10px 24px;
+  border-radius: 20px;
+  background: #09bd49;
+  color: #fff;
+}
+
+.visit-banner strong {
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  text-align: center;
+}
+
+.visit-contact {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.visit-contact svg {
+  width: 21px;
+  height: 21px;
+}
+
+.whatsapp-contact {
+  color: #09bd49;
+}
+
+.whatsapp-contact svg {
+  fill: currentColor;
+}
+
+.phone-contact {
+  color: #09bd49;
+}
+
+.phone-contact svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.location-content {
+  width: min(980px, 100%);
+  margin: 0 auto;
+  padding: 30px 24px 48px;
+}
+
+.location-description {
+  margin: 0 auto 34px;
+  color: #242044;
+  font-size: 15px;
+  line-height: 1.65;
+  text-align: center;
+}
+
+.location-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.location-gallery figure {
+  overflow: hidden;
+  aspect-ratio: 1.38;
+  margin: 0;
+  border-radius: 20px;
+  background: #f2f3f4;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 18%);
+}
+
+.location-gallery img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 760px) {
+  .location-hero {
+    min-height: 156px;
+  }
+
+  .visit-section {
+    padding: 16px;
+  }
+
+  .visit-banner {
+    min-height: 58px;
+    gap: 12px;
+    padding-inline: 14px;
+    border-radius: 16px;
+  }
+
+  .visit-banner strong {
+    font-size: 13px;
+  }
+
+  .visit-contact {
+    width: 32px;
+    height: 32px;
+  }
+
+  .location-content {
+    padding: 24px 18px 36px;
+  }
+
+  .location-description {
+    margin-bottom: 24px;
+    font-size: 14px;
+  }
+
+  .location-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .location-gallery figure {
+    border-radius: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .location-hero h1 {
+    font-size: 29px;
+  }
+
+  .visit-banner {
+    gap: 8px;
+    padding-inline: 10px;
+  }
+
+  .visit-banner strong {
+    font-size: 12px;
+    letter-spacing: 0.02em;
+  }
+
+  .location-gallery {
+    grid-template-columns: 1fr;
+  }
+}

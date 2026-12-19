@@ -19,3 +19,157 @@ button,
 a {
   -webkit-tap-highlight-color: transparent;
 }
+
+.drawer-backdrop {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: rgb(0 0 0 / 45%);
+  cursor: pointer;
+}
+
+.site-drawer {
+  position: fixed;
+  z-index: 11;
+  inset: 0 auto 0 0;
+  width: min(390px, calc(100vw - 48px));
+  overflow-y: auto;
+  padding: 24px;
+  background: #fff;
+  box-shadow: 12px 0 36px rgb(0 0 0 / 12%);
+}
+
+.drawer-heading {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.drawer-title {
+  margin: 0 0 14px;
+  color: #202020;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.drawer-heading .drawer-title {
+  margin: 0;
+}
+
+.close-button,
+.back-button {
+  border: 0;
+  background: transparent;
+  color: #202020;
+  cursor: pointer;
+}
+
+.close-button {
+  width: 40px;
+  height: 40px;
+  font-size: 32px;
+  line-height: 1;
+}
+
+.back-button {
+  padding: 8px 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.back-button span {
+  margin-right: 7px;
+  color: #09bd49;
+  font-size: 20px;
+}
+
+.drawer-list {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.drawer-link,
+.location-list a {
+  display: flex;
+  width: 100%;
+  min-height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #252525;
+  font: inherit;
+  font-size: 17px;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.drawer-link:hover,
+.location-list a:hover {
+  background: #effaf3;
+  color: #078e39;
+}
+
+.location-list a {
+  min-height: 44px;
+  font-size: 15px;
+}
+
+.mobile-contact-bar {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .mobile-contact-bar {
+    position: fixed;
+    z-index: 1;
+    right: 50%;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    display: flex;
+    width: min(160px, calc(100vw - 150px));
+    height: 64px;
+    overflow: hidden;
+    transform: translateX(50%);
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 5px 24px rgb(0 0 0 / 16%);
+  }
+
+  .mobile-contact-bar a {
+    display: grid;
+    flex: 1;
+    place-items: center;
+  }
+
+  .mobile-phone-link {
+    border-right: 1px solid #f0f0f0;
+    color: #58bd72;
+  }
+
+  .mobile-whatsapp-link {
+    color: #14bd64;
+  }
+
+  .mobile-contact-bar svg {
+    width: 30px;
+    height: 30px;
+    fill: currentColor;
+  }
+}
+
+@media (max-width: 380px) {
+  .site-drawer {
+    padding: 18px;
+  }
+}

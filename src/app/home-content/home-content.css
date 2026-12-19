@@ -186,9 +186,9 @@ h1 {
   justify-content: space-between;
   gap: 10px;
   padding: 17px 14px 13px;
-  border: 1px solid #e8e8ea;
+  border: 1px solid transparent;
   border-radius: 8px;
-  background: #fff;
+  background: transparent;
   color: #333;
   text-decoration: none;
   transition: transform 160ms ease, box-shadow 160ms ease;
@@ -200,8 +200,13 @@ h1 {
 }
 
 .builder-card img {
-  width: 100%;
-  height: 76px;
+  width: 84px;
+  height: 84px;
+  flex: 0 0 84px;
+  padding: 12px;
+  border: 1px solid #e8e8ea;
+  border-radius: 50%;
+  background: transparent;
   object-fit: contain;
 }
 
@@ -211,9 +216,9 @@ h1 {
 }
 
 .builder-card.dark-logo-card {
-  border-color: #293044;
-  background: #293044;
-  color: #fff;
+  border-color: transparent;
+  background: transparent;
+  color: #333;
 }
 
 @media (max-width: 600px) {
@@ -258,7 +263,10 @@ h1 {
   }
 
   .builder-card img {
+    width: 68px;
     height: 68px;
+    flex-basis: 68px;
+    padding: 9px;
   }
 }
 

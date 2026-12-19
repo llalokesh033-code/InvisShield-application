@@ -1,11 +1,9 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { Chatbot } from './chatbot/chatbot';
 import { Header } from './header/header';
-import { HomeContent } from './home-content/home-content';
 
 @Component({
-  imports: [Chatbot, Header, HomeContent, RouterOutlet],
+  imports: [Header, RouterOutlet],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',

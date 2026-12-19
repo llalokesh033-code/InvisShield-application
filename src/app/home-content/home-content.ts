@@ -102,7 +102,7 @@ export class HomeContent implements AfterViewInit, OnDestroy {
         const cycleWidth = carousel.scrollWidth / this.builderCopies.length;
 
         if (cycleWidth > 0) {
-          const nextScrollLeft = carousel.scrollLeft + elapsed * 0.02;
+          const nextScrollLeft = carousel.scrollLeft + elapsed * 0.15;
           carousel.scrollLeft = nextScrollLeft >= cycleWidth
             ? nextScrollLeft % cycleWidth
             : nextScrollLeft;
