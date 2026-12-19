@@ -1,0 +1,270 @@
+:host {
+  display: block;
+}
+
+.welcome-section {
+  padding: 34px 24px 42px;
+  background: #fff8f5;
+  text-align: center;
+}
+
+.welcome-content,
+.builders-content {
+  width: min(100%, 1120px);
+  margin: 0 auto;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #078e39;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0 0 14px;
+  color: #303030;
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.company-signature {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 15px;
+}
+
+.company-signature > svg {
+  width: 52px;
+  fill: none;
+  stroke: #09bd49;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 7;
+}
+
+.signature-copy {
+  display: flex;
+  flex-direction: column;
+}
+
+.signature-name {
+  color: #090909;
+  font-size: 43px;
+  font-weight: 800;
+  letter-spacing: -0.07em;
+  line-height: 0.94;
+  white-space: nowrap;
+}
+
+.signature-name strong {
+  color: #09bd49;
+}
+
+.signature-tagline {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 6px;
+  color: #111;
+}
+
+.signature-tagline i {
+  flex: 1;
+  border-top: 1px dotted #777;
+}
+
+.signature-tagline b {
+  font-size: 7px;
+  letter-spacing: 0.25em;
+}
+
+.welcome-copy {
+  max-width: 790px;
+  margin: 0 auto 10px;
+  color: #252525;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.site-visit-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 5px;
+  padding: 0 28px;
+  background: #09bd49;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 160ms ease;
+}
+
+.site-visit-link:hover {
+  background: #078e39;
+}
+
+.site-visit-link:focus-visible,
+.builder-card:focus-visible,
+.builder-carousel:focus-visible {
+  outline: 3px solid #087c34;
+  outline-offset: 3px;
+}
+
+.site-visit-link svg {
+  width: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
+
+.section-divider {
+  height: 1px;
+  margin: 24px auto 0;
+  background: #31425e;
+}
+
+.builders-section {
+  padding: 28px 0 40px;
+  background: #f0f0f2;
+  text-align: center;
+}
+
+.builders-section h2 {
+  margin: 0;
+  color: #303030;
+  font-size: clamp(24px, 3.2vw, 39px);
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.builders-section h2 span {
+  color: #09a744;
+}
+
+.builders-note {
+  margin: 8px 16px 18px;
+  color: #676767;
+  font-size: 12px;
+}
+
+.builder-carousel {
+  overflow-x: auto;
+  padding: 4px 0 15px;
+  scrollbar-color: #09bd49 #dedee1;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+.builder-track,
+.builder-group {
+  display: flex;
+  width: max-content;
+}
+
+.builder-group {
+  flex: 0 0 auto;
+  gap: 18px;
+  padding-inline: max(24px, calc((100vw - 1120px) / 2));
+}
+
+.builder-card {
+  display: flex;
+  flex: 0 0 clamp(175px, 19vw, 220px);
+  min-height: 142px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 17px 14px 13px;
+  border: 1px solid #e8e8ea;
+  border-radius: 8px;
+  background: #fff;
+  color: #333;
+  text-decoration: none;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.builder-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px #00000012;
+}
+
+.builder-card img {
+  width: 100%;
+  height: 76px;
+  object-fit: contain;
+}
+
+.builder-card span {
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.builder-card.dark-logo-card {
+  border-color: #293044;
+  background: #293044;
+  color: #fff;
+}
+
+@media (max-width: 600px) {
+  .welcome-section {
+    padding: 28px 18px 34px;
+  }
+
+  h1 {
+    font-size: clamp(25px, 7vw, 32px);
+  }
+
+  .company-signature > svg {
+    width: 44px;
+  }
+
+  .signature-name {
+    font-size: 36px;
+  }
+
+  .welcome-copy {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .builders-section {
+    padding-top: 24px;
+  }
+
+  .builder-carousel {
+    padding-block: 4px 15px;
+  }
+
+  .builder-group {
+    gap: 12px;
+    padding-inline: 16px;
+  }
+
+  .builder-card {
+    flex-basis: 168px;
+    min-height: 128px;
+    padding: 13px 10px 11px;
+  }
+
+  .builder-card img {
+    height: 68px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-visit-link,
+  .builder-card {
+    transition: none;
+  }
+}

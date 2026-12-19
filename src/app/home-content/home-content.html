@@ -1,0 +1,80 @@
+<section class="welcome-section" aria-labelledby="welcome-heading">
+  <div class="welcome-content">
+    <p class="eyebrow">Invisible Grilles in Hyderabad</p>
+    <h1 id="welcome-heading">Welcome to InvisShield</h1>
+    <div class="company-signature" aria-label="InvisShield Grilles">
+      <svg viewBox="0 0 76 88" aria-hidden="true">
+        <path d="M7 39 38 8l31 31v37H48V53a10 10 0 0 0-20 0v13a20 20 0 0 0 40 0" />
+      </svg>
+      <span class="signature-copy">
+        <span class="signature-name"><span>Invis</span><strong>Shield</strong></span>
+        <span class="signature-tagline"><i></i><b>GRILLES</b></span>
+      </span>
+    </div>
+    <p class="welcome-copy">
+      Enjoy open views and everyday peace of mind with InvisShield's custom invisible grilles.
+      Designed for balconies, windows, and high-rise homes, our grille solutions add a discreet
+      safety layer while keeping your space feeling open.
+    </p>
+    <p class="welcome-copy">
+      Talk with our team about a solution for your home and book a free site visit in Hyderabad.
+    </p>
+    <a
+      class="site-visit-link"
+      href="https://wa.me/919583658567?text=I%27d%20like%20to%20book%20a%20free%20site%20visit."
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Book a Free Site Visit
+      <svg viewBox="0 0 20 20" aria-hidden="true">
+        <path d="M4 10h11M10 5l5 5-5 5" />
+      </svg>
+    </a>
+    <div class="section-divider" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="builders-section" aria-labelledby="builders-heading">
+  <div class="builders-content">
+    <h2 id="builders-heading"><span>Hyderabad's</span> Premium Builders</h2>
+    <p class="builders-note">
+      Logos are shown for identification only; no partnership or endorsement is implied.
+    </p>
+    <div
+      #builderCarousel
+      class="builder-carousel"
+      role="region"
+      aria-label="Premium builders in Hyderabad"
+      aria-roledescription="auto-scrolling carousel"
+      tabindex="0"
+    >
+      <div class="builder-track">
+        @for (isClone of builderCopies; track isClone) {
+          <div class="builder-group" [attr.aria-hidden]="isClone ? 'true' : null">
+            @for (builder of builders; track builder.name) {
+              <a
+                class="builder-card"
+                [class.dark-logo-card]="builder.darkBackground"
+                [href]="builder.href"
+                target="_blank"
+                rel="noopener noreferrer"
+                [attr.aria-label]="'Visit ' + builder.name + ' official website'"
+                [attr.tabindex]="isClone ? -1 : null"
+              >
+                <img
+                  [src]="builder.logo"
+                  [alt]="builder.name + ' logo'"
+                  width="200"
+                  height="80"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span>{{ builder.name }}</span>
+              </a>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>
