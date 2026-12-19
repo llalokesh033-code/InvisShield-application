@@ -7,7 +7,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "invisshleid": {
+    "invisshield-application": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -65,10 +65,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "invisshleid:build:production"
+              "buildTarget": "invisshield-application:build:production"
             },
             "development": {
-              "buildTarget": "invisshleid:build:development"
+              "buildTarget": "invisshield-application:build:development"
             }
           },
           "defaultConfiguration": "development"
