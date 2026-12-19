@@ -1,0 +1,8 @@
+[build]
+  command = "npm run build"
+  publish = "dist/invisshield-application/browser"
+
+[dev]
+  command = "npm start"
+  targetPort = 4200
+  framework = "#custom"
