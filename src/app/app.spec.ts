@@ -26,6 +26,13 @@ describe('App', () => {
     expect(compiled.querySelector('.location-label')?.textContent).toContain('Hyderabad');
   });
 
+  it('should render the floating chatbot component', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('app-chatbot')).not.toBeNull();
+  });
+
   it('should render at least ten builder logos and an inaccessible carousel copy', () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();

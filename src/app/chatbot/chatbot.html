@@ -1,0 +1,83 @@
+<button
+  class="chat-launcher"
+  type="button"
+  aria-label="Open InvisShield AI Assistant"
+  aria-controls="invisshield-chat-panel"
+  [attr.aria-expanded]="isOpen"
+  (click)="toggleChat()"
+>
+  @if (isOpen) {
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="m6 6 12 12M18 6 6 18" />
+    </svg>
+  } @else {
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5 8 8 0 0 1-3.4-.8L4 20l1.2-4.1A7.4 7.4 0 0 1 5 12a7.5 7.5 0 1 1 15 0Z" />
+      <path d="M8.5 12h.01M12 12h.01M15.5 12h.01" />
+    </svg>
+  }
+</button>
+
+@if (isOpen) {
+  <section
+    id="invisshield-chat-panel"
+    class="chat-panel"
+    role="dialog"
+    aria-modal="false"
+    aria-label="InvisShield AI Assistant"
+  >
+    <header class="chat-header">
+      <div class="assistant-avatar" aria-hidden="true">I</div>
+      <div class="assistant-heading">
+        <h2>InvisShield AI Assistant</h2>
+        <p>Here to help with your grille questions</p>
+      </div>
+      <button class="close-button" type="button" aria-label="Close chat" (click)="closeChat()">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m6 6 12 12M18 6 6 18" />
+        </svg>
+      </button>
+    </header>
+
+    <div #messageList class="chat-messages" role="log" aria-live="polite" aria-relevant="additions">
+      @for (message of messages; track message.id) {
+        <div class="message-row" [class.user-message]="message.role === 'user'">
+          @if (message.role === 'assistant') {
+            <div class="message-avatar" aria-hidden="true">I</div>
+          }
+          <p class="message-bubble">{{ message.text }}</p>
+        </div>
+      }
+
+      @if (isTyping) {
+        <div class="message-row" role="status" aria-label="InvisShield is typing">
+          <div class="message-avatar" aria-hidden="true">I</div>
+          <div class="typing-indicator" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+      }
+    </div>
+
+    <form class="chat-form" (submit)="sendMessage($event)">
+      <label class="visually-hidden" for="chat-message-input">Your message</label>
+      <input
+        id="chat-message-input"
+        class="chat-input"
+        type="text"
+        placeholder="Type your message..."
+        autocomplete="off"
+        maxlength="1000"
+        [value]="draft"
+        [disabled]="isTyping"
+        (input)="updateDraft($event)"
+      />
+      <button class="send-button" type="submit" aria-label="Send message" [disabled]="!draft.trim() || isTyping">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 12 20 4l-5 16-3-7-8-1Zm8 1 8-9" />
+        </svg>
+      </button>
+    </form>
+    <p class="chat-disclaimer">AI responses are for general guidance. Please confirm details with our team.</p>
+  </section>
+}
