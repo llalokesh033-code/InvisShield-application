@@ -136,9 +136,6 @@
                   </section>
                 }
               </div>
-              @if (details.finalCallout) {
-                <p class="location-final-callout">{{ details.finalCallout }}</p>
-              }
             }
 
             @if (section.closing) {
@@ -147,6 +144,9 @@
           </section>
         }
       </div>
+      @if (details.finalCallout) {
+        <p class="location-final-callout">{{ details.finalCallout }}</p>
+      }
     }
   </section>
 </article>

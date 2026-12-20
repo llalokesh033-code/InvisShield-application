@@ -102,6 +102,12 @@ const locationDescriptions = {
     'Kondapur is a well-established residential area with apartment complexes, gated communities, and independent houses. Homeowners in this area often look for practical improvements that make their living spaces safer without affecting their appearance.',
   madhapur:
     'Madhapur has a mix of residential apartments, high-rise communities, and independent homes. In a busy urban residential environment, homeowners often want practical safety improvements that preserve the comfort and design of their living spaces.',
+  tellapur:
+    'Tellapur is a developing residential destination with modern apartment communities, gated communities, and independent homes. As more families choose contemporary residential spaces, balcony and window safety becomes an important part of home planning.',
+  narsingi:
+    'Narsingi has become a popular residential location for families looking for modern apartments, gated communities, and spacious homes. In these properties, maintaining an open architectural appearance while improving everyday safety is an important consideration.',
+  nallagandla:
+    'Nallagandla is a well-established residential area with apartment communities, gated developments, and independent houses. For homeowners, maintaining a comfortable living environment with natural light, ventilation, and suitable safety arrangements is an important part of residential planning.',
 } as const;
 
 export const HYDERABAD_LOCATIONS: readonly LocationPageContent[] = [
@@ -1307,6 +1313,530 @@ export const HYDERABAD_LOCATIONS: readonly LocationPageContent[] = [
       ],
       finalCallout:
         'Looking for invisible grills in Madhapur, Hyderabad? Contact InvisShield to plan a customised installation for your balcony, windows, or staircase. Improve your home’s safety while maintaining its modern appearance.',
+    },
+  },
+  {
+    slug: 'tellapur',
+    name: 'Tellapur',
+    description: locationDescriptions.tellapur,
+    heroImage: galleryImages[0].src,
+    images: [galleryImages[1], galleryImages[4], galleryImages[0], galleryImages[2]],
+    details: {
+      mapUrl: 'https://www.google.com/maps/search/?api=1&query=Tellapur%2C%20Hyderabad',
+      title: 'Invisible Grills in Tellapur, Hyderabad | Balcony & Window Safety | InvisShield',
+      paragraphs: [
+        'At InvisShield, we provide customised invisible grill installation in Tellapur, Hyderabad for balconies, windows, and staircases. Our stainless-steel cable systems are designed to add an extra protective barrier while maintaining natural light, ventilation, and outside visibility.',
+        'Whether you are moving into a new apartment or upgrading your existing home, we provide site assessment, customised designs, and professional installation.',
+      ],
+      additionalSections: [
+        {
+          icon: '🏢',
+          title: 'Balcony Invisible Grills in Tellapur',
+          paragraphs: [
+            'Balconies are valuable spaces in modern apartments. They provide fresh air, natural light, and outdoor views, but homes with children and pets may need additional safety arrangements.',
+            'Our InvisShield Balcony Invisible Grills in Tellapur are designed to provide an additional protective barrier without making your balcony look closed or bulky.',
+          ],
+          benefitsTitle: 'Key Benefits',
+          benefits: [
+            { text: 'Additional protection for children and pets.' },
+            { text: 'Slim stainless-steel cable arrangement.' },
+            { text: 'Minimal obstruction to outdoor views.' },
+            { text: 'Corrosion-resistant material options.' },
+            { text: 'Customised cable layouts for different balcony sizes.' },
+            { text: 'Easy-to-clean and low-maintenance surfaces.' },
+          ],
+          closing:
+            "We customise our balcony installations according to your property's dimensions and design.",
+        },
+        {
+          icon: '🪟',
+          title: 'Window Invisible Grills in Tellapur',
+          paragraphs: [
+            'Windows play an important role in maintaining natural ventilation and daylight. Traditional iron grills can sometimes affect the clean appearance of modern residential windows.',
+            'Our InvisShield Window Invisible Grills in Tellapur use slim stainless-steel cables to provide an additional protective barrier while maintaining an open appearance.',
+          ],
+          benefitsTitle: 'Features',
+          benefits: [
+            { text: 'Additional protection around window openings.' },
+            { text: 'Suitable for apartments and independent houses.' },
+            { text: '316-grade stainless-steel cable options.' },
+            { text: 'Customised arrangements for different window sizes.' },
+            { text: 'Allows natural light and airflow.' },
+            { text: 'Corrosion-resistant mounting components.' },
+          ],
+          closing:
+            "We design our window grill installations to complement your home's existing windows and interiors.",
+        },
+        {
+          icon: '🌀',
+          title: 'Staircase Invisible Grills in Tellapur',
+          paragraphs: [
+            'Duplex homes and multi-level properties may have open staircases that require additional safety consideration, particularly in households with young children and pets.',
+            'Our InvisShield Staircase Invisible Grills in Tellapur provide a cable-based safety solution while preserving the open design of your staircase.',
+          ],
+          benefitsTitle: 'Advantages',
+          benefits: [
+            { text: 'Helps reduce accidental fall risks.' },
+            { text: 'Suitable for different staircase configurations.' },
+            { text: 'Minimal visual obstruction.' },
+            { text: 'Strong stainless-steel cable construction.' },
+            { text: 'Secure mounting accessories.' },
+            { text: 'Customised according to staircase dimensions.' },
+          ],
+        },
+        {
+          icon: '🛠️',
+          title: 'Our Invisible Grill Installation Process',
+          paragraphs: [
+            'At InvisShield, we follow a planned process for every residential installation in Tellapur.',
+          ],
+          steps: [
+            {
+              title: 'Initial Consultation',
+              description:
+                'We understand your requirements and the areas where you want invisible grills installed.',
+            },
+            {
+              title: 'Site Inspection',
+              description:
+                'Our team visits your property to inspect the installation areas and take accurate measurements.',
+            },
+            {
+              title: 'Customised Design',
+              description:
+                'We prepare a cable layout according to your balcony, window, or staircase dimensions.',
+            },
+            {
+              title: 'Professional Installation',
+              description:
+                'We install the stainless-steel cables, mounting tracks, and accessories with attention to alignment and cable tension.',
+            },
+            {
+              title: 'Final Inspection',
+              description:
+                'We check the completed installation, fittings, cable tension, and overall finish.',
+            },
+          ],
+        },
+        {
+          icon: '❓',
+          title: 'Frequently Asked Questions – Invisible Grills in Tellapur',
+          faqs: [
+            {
+              question: 'Can invisible grills be installed in newly constructed apartments in Tellapur?',
+              answer:
+                'Yes. We provide customised invisible grill installations for new and existing apartments, depending on the property layout and installation requirements.',
+            },
+            {
+              question: 'Are invisible grills suitable for large balconies?',
+              answer:
+                'Yes. We customise the cable arrangement according to the balcony’s dimensions and design, making our systems suitable for many different balcony sizes.',
+            },
+            {
+              question: 'Can invisible grills be installed for sliding windows?',
+              answer:
+                'Yes. We can customise window grill installations for different window configurations, including suitable sliding-window openings.',
+            },
+            {
+              question: 'Do invisible grills affect natural light and ventilation?',
+              answer:
+                'Our slim cable arrangement is designed to minimise visual obstruction while allowing natural light and airflow to pass through.',
+            },
+            {
+              question: 'Can I install invisible grills throughout my home?',
+              answer:
+                'Yes. We provide customised solutions for balconies, windows, and staircases, allowing you to choose the areas that need additional protection.',
+            },
+          ],
+        },
+        {
+          icon: '🧱',
+          title: 'Materials and Technical Specifications',
+          materialGroups: [
+            {
+              icon: '🌐',
+              title: 'Stainless Steel Cables',
+              items: [
+                'Material: 316-grade stainless steel.',
+                'Thickness: 2 mm or 2.5 mm, according to requirements.',
+                'Designed strength: Up to 400 kg of force under specified test conditions.',
+                'Surface: Smooth, polished finish.',
+                'Properties: Corrosion-resistant and suitable for outdoor applications.',
+              ],
+            },
+            {
+              icon: '🔩',
+              title: 'Mounting and Fixing Accessories',
+              items: [
+                'Protective-coated aluminium mounting tracks.',
+                'Heavy-duty stainless-steel screws and anchors.',
+                'UV-resistant protective covers or coated-metal caps.',
+                'Finishing accessories to complement different property designs.',
+              ],
+            },
+            {
+              icon: '🛡️',
+              title: 'Installation Quality',
+              items: [
+                'We focus on material quality, correct cable tension, secure mounting components, and professional workmanship.',
+                'Periodic inspections are recommended to check the condition of cables and mounting accessories.',
+              ],
+            },
+          ],
+        },
+      ],
+      finalCallout:
+        "Looking for invisible grills in Tellapur, Hyderabad? Contact InvisShield for customised balcony, window, and staircase invisible grill installation. We help add an extra layer of protection while maintaining your home's modern appearance.",
+    },
+  },
+  {
+    slug: 'narsingi',
+    name: 'Narsingi',
+    description: locationDescriptions.narsingi,
+    heroImage: galleryImages[5].src,
+    images: [galleryImages[0], galleryImages[2], galleryImages[4], galleryImages[3]],
+    details: {
+      mapUrl: 'https://www.google.com/maps/search/?api=1&query=Narsingi%2C%20Hyderabad',
+      title: 'Invisible Grills in Narsingi, Hyderabad | Modern Balcony & Window Safety | InvisShield',
+      paragraphs: [
+        'At InvisShield, we provide customised invisible grill installation in Narsingi, Hyderabad for balconies, windows, and staircases. Our stainless-steel cable systems are designed to complement contemporary homes while providing an additional protective barrier for families.',
+        'We offer customised designs, site inspection, and professional installation according to your property’s requirements.',
+      ],
+      additionalSections: [
+        {
+          icon: '🏢',
+          title: 'Balcony Invisible Grills in Narsingi',
+          paragraphs: [
+            'Apartment balconies provide outdoor space and surrounding views, especially in residential towers. However, families with children and pets may want an additional protective barrier around open balcony areas.',
+            'Our InvisShield Balcony Invisible Grills in Narsingi combine slim stainless-steel cables with a minimal installation design to maintain the open appearance of your balcony.',
+          ],
+          benefitsTitle: 'Why Choose Our Balcony Invisible Grills?',
+          benefits: [
+            { text: 'Additional protection for children and pets.' },
+            { text: 'Suitable for many apartment and residential balcony layouts.' },
+            { text: 'Minimal obstruction to outside views.' },
+            { text: '316-grade stainless-steel cable options.' },
+            { text: 'Corrosion-resistant mounting accessories.' },
+            { text: 'Customised cable spacing and installation dimensions.' },
+          ],
+          closing:
+            'We design each balcony installation according to the property layout and your requirements.',
+        },
+        {
+          icon: '🪟',
+          title: 'Window Invisible Grills in Narsingi',
+          paragraphs: [
+            'Large windows are a common feature in modern residential properties. They bring in natural light and ventilation, making it important to choose a safety solution that does not make the space look enclosed.',
+            'Our InvisShield Window Invisible Grills in Narsingi provide an additional protective barrier through a slim stainless-steel cable arrangement.',
+          ],
+          benefitsTitle: 'Main Features',
+          benefits: [
+            { text: 'Additional protection for window openings.' },
+            { text: 'Suitable for different residential window designs.' },
+            { text: 'Helps reduce accidental fall risks.' },
+            { text: 'Allows natural light and ventilation.' },
+            { text: 'Customised cable layouts.' },
+            { text: 'Corrosion-resistant material options.' },
+          ],
+          closing:
+            'We customise our window installations to suit different opening sizes and architectural styles.',
+        },
+        {
+          icon: '🌀',
+          title: 'Staircase Invisible Grills in Narsingi',
+          paragraphs: [
+            'Modern villas, duplex houses, and multi-floor homes often feature open staircase designs. These areas may need additional protection around staircase gaps and exposed edges.',
+            'Our InvisShield Staircase Invisible Grills in Narsingi provide a modern cable-based solution that complements your home’s interior design.',
+          ],
+          benefitsTitle: 'Key Advantages',
+          benefits: [
+            { text: 'Helps reduce accidental fall risks.' },
+            { text: 'Suitable for different staircase layouts.' },
+            { text: 'Slim and minimal appearance.' },
+            { text: 'Strong stainless-steel cable construction.' },
+            { text: 'Secure mounting tracks and accessories.' },
+            { text: 'Customised installation according to staircase measurements.' },
+          ],
+        },
+        {
+          icon: '🛠️',
+          title: 'Our Installation Process in Narsingi',
+          paragraphs: [
+            'We follow a systematic approach to complete invisible grill installations with proper measurements and finishing.',
+          ],
+          steps: [
+            {
+              title: 'Customer Consultation',
+              description:
+                'We understand your safety requirements and preferred installation areas.',
+            },
+            {
+              title: 'Property Inspection',
+              description:
+                'Our team visits your Narsingi property and takes measurements of the selected areas.',
+            },
+            {
+              title: 'Design and Planning',
+              description:
+                'We prepare a customised cable arrangement and select suitable materials.',
+            },
+            {
+              title: 'Installation',
+              description:
+                'We install the cables, mounting tracks, and accessories with attention to alignment and tension.',
+            },
+            {
+              title: 'Final Quality Check',
+              description:
+                'We inspect the completed work and check the fittings, cable tension, and overall appearance.',
+            },
+          ],
+          closing:
+            'We also coordinate with apartment management when their approval or installation guidelines apply.',
+        },
+        {
+          icon: '❓',
+          title: 'Frequently Asked Questions – Invisible Grills in Narsingi',
+          faqs: [
+            {
+              question: 'Are invisible grills suitable for high-rise apartments in Narsingi?',
+              answer:
+                'Yes. We provide customised installations for suitable high-rise apartment balconies and windows, taking the property layout and applicable building guidelines into account.',
+            },
+            {
+              question: 'Can invisible grills be installed in villas and independent houses?',
+              answer:
+                'Yes. We provide invisible grill solutions for villas, independent houses, apartments, and duplex properties.',
+            },
+            {
+              question: 'Can I choose invisible grills for only selected windows and balconies?',
+              answer:
+                'Yes. You can choose individual areas for installation. We customise the design and measurements according to the selected openings.',
+            },
+            {
+              question: 'Will invisible grills change the appearance of my balcony?',
+              answer:
+                'Our slim stainless-steel cable arrangement is designed to maintain an open, modern appearance with minimal visual obstruction.',
+            },
+            {
+              question: 'How should I maintain invisible grills?',
+              answer:
+                'We recommend periodically cleaning the cables and mounting tracks, and checking cable tension and mounting components at suitable intervals.',
+            },
+          ],
+        },
+        {
+          icon: '🧱',
+          title: 'Materials and Technical Specifications',
+          materialGroups: [
+            {
+              icon: '🌐',
+              title: 'Stainless Steel Cables',
+              items: [
+                'Material: 316-grade stainless steel.',
+                'Thickness: 2 mm or 2.5 mm, depending on requirements.',
+                'Designed strength: Up to 400 kg of force under specified test conditions.',
+                'Finish: Smooth, polished surface.',
+                'Properties: Corrosion-resistant and suitable for outdoor use.',
+              ],
+            },
+            {
+              icon: '🔩',
+              title: 'Mounting Components',
+              items: [
+                'Protective-coated aluminium mounting tracks.',
+                'Heavy-duty stainless-steel screws and anchors.',
+                'UV-resistant protective covers or coated-metal caps.',
+                'Compatible mounting and finishing accessories.',
+              ],
+            },
+            {
+              icon: '🛡️',
+              title: 'Our Installation Standards',
+              items: [
+                'We pay attention to cable alignment, correct tension, mounting components, and finishing quality during installation.',
+                'System performance depends on the materials used and installation quality; periodic inspections are recommended.',
+              ],
+            },
+          ],
+        },
+      ],
+      finalCallout:
+        "Searching for invisible grills in Narsingi, Hyderabad? Contact InvisShield for customised balcony, window, and staircase solutions. We help improve your home's safety while preserving its modern design and outside views.",
+    },
+  },
+  {
+    slug: 'nallagandla',
+    name: 'Nallagandla',
+    description: locationDescriptions.nallagandla,
+    heroImage: galleryImages[4].src,
+    images: [galleryImages[2], galleryImages[3], galleryImages[1], galleryImages[0]],
+    details: {
+      mapUrl: 'https://www.google.com/maps/search/?api=1&query=Nallagandla%2C%20Hyderabad',
+      title: 'Invisible Grills in Nallagandla, Hyderabad | Balcony & Window Safety | InvisShield',
+      paragraphs: [
+        'At InvisShield, we provide customised invisible grill installation in Nallagandla, Hyderabad for balconies, windows, and staircases. Our stainless-steel cable systems are designed to provide an additional protective barrier while preserving the open appearance of your home.',
+        'We offer customised solutions for different residential layouts, supported by site inspection, professional installation, and final quality checks.',
+      ],
+      additionalSections: [
+        {
+          icon: '🏢',
+          title: 'Balcony Invisible Grills in Nallagandla',
+          paragraphs: [
+            'A balcony can make a home feel more open and spacious. However, open balcony areas may need additional safety arrangements, particularly for families with young children and pets.',
+            'Our InvisShield Balcony Invisible Grills in Nallagandla are designed to provide an additional protective barrier without covering your balcony with bulky traditional grills.',
+          ],
+          benefitsTitle: 'Benefits of Our Balcony Invisible Grills',
+          benefits: [
+            { text: 'Additional protection for children and pets.' },
+            { text: 'Slim stainless-steel cable design.' },
+            { text: 'Maintains natural light and outside visibility.' },
+            { text: 'Suitable for different balcony dimensions.' },
+            { text: 'Corrosion-resistant material options.' },
+            { text: 'Easy cleaning and low maintenance.' },
+          ],
+          closing:
+            "We customise the cable layout according to your balcony's dimensions and preferred design.",
+        },
+        {
+          icon: '🪟',
+          title: 'Window Invisible Grills in Nallagandla',
+          paragraphs: [
+            'Windows provide ventilation, daylight, and a connection to the outside environment. Choosing a suitable safety arrangement can help maintain these features without making your windows look heavy.',
+            'Our InvisShield Window Invisible Grills in Nallagandla use slim stainless-steel cables to provide an additional protective barrier while maintaining the appearance of modern windows.',
+          ],
+          benefitsTitle: 'Features',
+          benefits: [
+            { text: 'Additional protection across window openings.' },
+            { text: 'Suitable for apartments and independent houses.' },
+            { text: 'Helps reduce accidental fall risks.' },
+            { text: '316-grade stainless-steel cable options.' },
+            { text: 'Maintains natural light and airflow.' },
+            { text: 'Customised installation for different window sizes.' },
+          ],
+          closing:
+            "We provide window grill designs that complement your home's existing structure and appearance.",
+        },
+        {
+          icon: '🌀',
+          title: 'Staircase Invisible Grills in Nallagandla',
+          paragraphs: [
+            'Open staircases are often found in duplex houses and multi-floor residential properties. Staircase gaps and exposed edges may require additional protection, especially in homes with children and pets.',
+            'Our InvisShield Staircase Invisible Grills in Nallagandla offer a clean and minimal cable-based solution for different staircase designs.',
+          ],
+          benefitsTitle: 'Advantages',
+          benefits: [
+            { text: 'Helps reduce accidental fall risks.' },
+            { text: 'Suitable for different staircase configurations.' },
+            { text: 'Minimal visual obstruction.' },
+            { text: 'Strong stainless-steel cable construction.' },
+            { text: 'Secure mounting components.' },
+            { text: 'Customised according to staircase dimensions.' },
+          ],
+        },
+        {
+          icon: '🛠️',
+          title: 'Our Installation Process',
+          paragraphs: [
+            'At InvisShield, we manage the installation process from initial consultation to final inspection.',
+          ],
+          steps: [
+            {
+              title: 'Requirement Discussion',
+              description:
+                'We understand your requirements and identify the areas where you want invisible grills.',
+            },
+            {
+              title: 'Site Visit and Measurements',
+              description:
+                'Our team visits your Nallagandla property and records the required dimensions.',
+            },
+            {
+              title: 'Customised Design',
+              description:
+                'We prepare the cable arrangement according to your balcony, windows, or staircase.',
+            },
+            {
+              title: 'Professional Installation',
+              description:
+                'We install the stainless-steel cables, tracks, and accessories with attention to alignment and cable tension.',
+            },
+            {
+              title: 'Final Inspection',
+              description:
+                'We check the installation, fittings, cable tension, and finishing before completing the work.',
+            },
+          ],
+        },
+        {
+          icon: '❓',
+          title: 'Frequently Asked Questions – Invisible Grills in Nallagandla',
+          faqs: [
+            {
+              question: 'Can invisible grills be installed in existing apartments in Nallagandla?',
+              answer:
+                'Yes. We provide customised installations for suitable existing apartments after assessing the property layout and installation requirements.',
+            },
+            {
+              question: 'Are invisible grills suitable for homes with children?',
+              answer:
+                'Yes. Our cable systems provide an additional protective barrier around selected balcony, window, and staircase openings. We recommend choosing suitable cable spacing according to the installation area and household requirements.',
+            },
+            {
+              question: 'Can invisible grills be installed on balconies with different designs?',
+              answer:
+                'Yes. We customise the cable arrangement according to different balcony dimensions and layouts.',
+            },
+            {
+              question: 'Are invisible grills suitable for independent houses?',
+              answer:
+                'Yes. We provide customised invisible grill installations for independent houses, villas, duplex homes, and apartments.',
+            },
+            {
+              question: 'Can balcony, window, and staircase grills be installed together?',
+              answer:
+                'Yes. We can plan and install invisible grill systems for multiple areas of the same property according to your requirements.',
+            },
+          ],
+        },
+        {
+          icon: '🧱',
+          title: 'Materials and Technical Specifications',
+          materialGroups: [
+            {
+              icon: '🌐',
+              title: 'Stainless Steel Cables',
+              items: [
+                'Material: 316-grade stainless steel.',
+                'Thickness: 2 mm or 2.5 mm, according to requirements.',
+                'Designed strength: Up to 400 kg of force under specified test conditions.',
+                'Finish: Smooth, polished surface.',
+                'Properties: Corrosion-resistant and suitable for outdoor applications.',
+              ],
+            },
+            {
+              icon: '🔩',
+              title: 'Mounting and Fixing Accessories',
+              items: [
+                'Protective-coated aluminium mounting tracks.',
+                'Heavy-duty stainless-steel screws and anchors.',
+                'UV-resistant protective covers or coated-metal caps.',
+                'Finishing accessories to complement your property.',
+              ],
+            },
+            {
+              icon: '🛡️',
+              title: 'Quality and Durability',
+              items: [
+                'We focus on material quality, proper cable tension, secure mounting components, and professional installation.',
+                'Periodic inspections are recommended to check the condition of cables and mounting accessories over time.',
+              ],
+            },
+          ],
+        },
+      ],
+      finalCallout:
+        "Looking for invisible grills in Nallagandla, Hyderabad? Contact InvisShield for customised balcony, window, and staircase invisible grill installation. We help add an extra layer of protection while maintaining your home's open and modern appearance.",
     },
   },
 ];

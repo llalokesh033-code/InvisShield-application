@@ -59,7 +59,7 @@ describe('App', () => {
     fixture.detectChanges();
 
     const locationLinks = compiled.querySelectorAll<HTMLAnchorElement>('.location-list a');
-    expect(locationLinks).toHaveLength(8);
+    expect(locationLinks).toHaveLength(11);
     locationLinks[0].click();
     await fixture.whenStable();
     fixture.detectChanges();
@@ -188,6 +188,49 @@ describe('App', () => {
         title: 'Invisible Grills in Madhapur',
         mapQuery: '8.+madhapur',
         callout: 'Looking for invisible grills in Madhapur',
+      },
+    ];
+
+    for (const location of locations) {
+      await router.navigateByUrl(`/hyderabad/invisible-grills-in-${location.slug}`);
+      fixture.detectChanges();
+
+      expect(compiled.querySelector('.location-details h2')?.textContent).toContain(
+        location.title,
+      );
+      expect(compiled.querySelectorAll('.location-extra-section')).toHaveLength(6);
+      expect(compiled.querySelectorAll('.location-extra-section .benefit-list li')).toHaveLength(
+        18,
+      );
+      expect(compiled.querySelector('.details-heading a')?.getAttribute('href')).toContain(
+        location.mapQuery,
+      );
+      expect(compiled.textContent).toContain(location.callout);
+    }
+  });
+
+  it('should render the new Tellapur, Narsingi, and Nallagandla pages', async () => {
+    const fixture = await renderApp();
+    const router = TestBed.inject(Router);
+    const compiled = fixture.nativeElement as HTMLElement;
+    const locations = [
+      {
+        slug: 'tellapur',
+        title: 'Invisible Grills in Tellapur',
+        mapQuery: 'Tellapur%2C%20Hyderabad',
+        callout: 'Looking for invisible grills in Tellapur',
+      },
+      {
+        slug: 'narsingi',
+        title: 'Invisible Grills in Narsingi',
+        mapQuery: 'Narsingi%2C%20Hyderabad',
+        callout: 'Searching for invisible grills in Narsingi',
+      },
+      {
+        slug: 'nallagandla',
+        title: 'Invisible Grills in Nallagandla',
+        mapQuery: 'Nallagandla%2C%20Hyderabad',
+        callout: 'Looking for invisible grills in Nallagandla',
       },
     ];
 

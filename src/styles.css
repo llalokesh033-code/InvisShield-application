@@ -254,6 +254,130 @@ a {
   text-align: center;
 }
 
+.location-page .hero-image {
+  animation: location-hero-zoom 1.4s cubic-bezier(0.2, 0.65, 0.3, 1) both;
+}
+
+.location-page .location-hero h1,
+.location-page .visit-banner,
+.location-page .location-description,
+.location-page .location-details,
+.location-page .location-extra-section,
+.location-page .location-final-callout,
+.location-page .location-gallery figure {
+  animation: location-fade-up 700ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
+}
+
+.location-page .location-hero h1 {
+  animation-delay: 100ms;
+}
+
+.location-page .visit-banner {
+  animation-delay: 140ms;
+}
+
+.location-page .location-description {
+  animation-delay: 180ms;
+}
+
+.location-page .location-gallery figure:nth-child(2),
+.location-page .location-extra-section:nth-child(2) {
+  animation-delay: 90ms;
+}
+
+.location-page .location-gallery figure:nth-child(3),
+.location-page .location-extra-section:nth-child(3) {
+  animation-delay: 180ms;
+}
+
+.location-page .location-gallery figure:nth-child(4),
+.location-page .location-extra-section:nth-child(4) {
+  animation-delay: 270ms;
+}
+
+.location-page .location-extra-section:nth-child(5) {
+  animation-delay: 360ms;
+}
+
+.location-page .location-extra-section:nth-child(6) {
+  animation-delay: 450ms;
+}
+
+.location-page .location-gallery figure {
+  transition:
+    transform 280ms ease,
+    box-shadow 280ms ease;
+}
+
+.location-page .location-gallery img {
+  transition: transform 550ms cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+.location-page .visit-contact {
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.location-page .details-heading a {
+  transition:
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+@keyframes location-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes location-hero-zoom {
+  from {
+    transform: scale(1.06);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .location-page .location-gallery figure:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgb(0 0 0 / 18%);
+  }
+
+  .location-page .location-gallery figure:hover img {
+    transform: scale(1.045);
+  }
+
+  .location-page .visit-contact:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgb(0 0 0 / 18%);
+  }
+
+  .location-page .details-heading a:hover {
+    color: #056b2c;
+    transform: translateX(3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .location-page *,
+  .location-page *::before,
+  .location-page *::after {
+    animation: none !important;
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+
 @media (max-width: 760px) {
   .mobile-contact-bar {
     position: fixed;
