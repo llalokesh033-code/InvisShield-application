@@ -64,10 +64,25 @@
   color: #fff;
 }
 
-.visit-banner strong {
+.visit-banner .site-visit-trigger {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
   font-size: 15px;
+  font-weight: 700;
   letter-spacing: 0.06em;
   text-align: center;
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    text-decoration-color 180ms ease;
+}
+
+.visit-banner .site-visit-trigger:focus-visible {
+  border-radius: 4px;
+  outline: 3px solid rgb(255 255 255 / 75%);
+  outline-offset: 4px;
 }
 
 .visit-contact {
@@ -239,7 +254,7 @@
     border-radius: 16px;
   }
 
-  .visit-banner strong {
+  .visit-banner .site-visit-trigger {
     font-size: 13px;
   }
 
@@ -293,7 +308,7 @@
     padding-inline: 10px;
   }
 
-  .visit-banner strong {
+  .visit-banner .site-visit-trigger {
     font-size: 12px;
     letter-spacing: 0.02em;
   }

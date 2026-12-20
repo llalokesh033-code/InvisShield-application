@@ -1,5 +1,8 @@
-import { AfterViewInit, Component, ElementRef, OnDestroy, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnDestroy, ViewChild, inject } from '@angular/core';
+import { Router } from '@angular/router';
 import { HeroCarousel } from '../hero-carousel/hero-carousel';
+import { LocationContentService } from '../location-pages/location-content.service';
+import { SiteVisitDialog } from '../site-visit-dialog/site-visit-dialog';
 
 interface Builder {
   name: string;
@@ -10,13 +13,17 @@ interface Builder {
 
 @Component({
   selector: 'app-home-content',
-  imports: [HeroCarousel],
+  imports: [HeroCarousel, SiteVisitDialog],
   templateUrl: './home-content.html',
   styleUrl: './home-content.css',
 })
 export class HomeContent implements AfterViewInit, OnDestroy {
+  private readonly router = inject(Router);
+  private readonly locationContent = inject(LocationContentService);
   @ViewChild('builderCarousel') private builderCarousel?: ElementRef<HTMLElement>;
 
+  protected readonly locationNames = this.locationContent.locations.map(({ name }) => name);
+  protected isSiteVisitDialogOpen = false;
   protected readonly builders: Builder[] = [
     {
       name: 'Prestige Group',
@@ -92,6 +99,11 @@ export class HomeContent implements AfterViewInit, OnDestroy {
     if (this.animationFrameId !== undefined && typeof window !== 'undefined') {
       window.cancelAnimationFrame(this.animationFrameId);
     }
+  }
+
+  protected cancelSiteVisit(): void {
+    this.isSiteVisitDialogOpen = false;
+    void this.router.navigateByUrl('/');
   }
 
   private readonly scrollBuilders = (time: number): void => {

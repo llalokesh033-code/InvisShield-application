@@ -21,20 +21,28 @@
     <p class="welcome-copy">
       Talk with our team about a solution for your home and book a free site visit in Hyderabad.
     </p>
-    <a
+    <button
       class="site-visit-link"
-      href="https://wa.me/919583658567?text=I%27d%20like%20to%20book%20a%20free%20site%20visit."
-      target="_blank"
-      rel="noopener noreferrer"
+      type="button"
+      (click)="isSiteVisitDialogOpen = true"
     >
       Book a Free Site Visit
       <svg viewBox="0 0 20 20" aria-hidden="true">
         <path d="M4 10h11M10 5l5 5-5 5" />
       </svg>
-    </a>
+    </button>
     <div class="section-divider" aria-hidden="true"></div>
   </div>
 </section>
+
+@if (isSiteVisitDialogOpen) {
+  <app-site-visit-dialog
+    [locations]="locationNames"
+    [selectedLocation]="''"
+    (cancelled)="cancelSiteVisit()"
+    (submitted)="isSiteVisitDialogOpen = false"
+  />
+}
 
 <section class="builders-section" aria-labelledby="builders-heading">
   <div class="builders-content">

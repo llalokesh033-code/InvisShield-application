@@ -1,0 +1,114 @@
+<div class="site-visit-backdrop" (click)="cancelled.emit()">
+  <section
+    #dialogPanel
+    class="site-visit-dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="site-visit-title"
+    aria-describedby="site-visit-description"
+    (click)="$event.stopPropagation()"
+    (keydown)="trapFocus($event)"
+  >
+    <button
+      class="dialog-close"
+      type="button"
+      aria-label="Close site visit form"
+      (click)="cancelled.emit()"
+    >
+      &times;
+    </button>
+
+    <h2 id="site-visit-title">Book a Free Site Visit</h2>
+    <p id="site-visit-description">
+      Share your details and WhatsApp will open with your request ready to send.
+    </p>
+
+    <form [formGroup]="form" (ngSubmit)="submitRequest()" novalidate>
+      <div class="form-grid">
+        <label>
+          <span>Name</span>
+          <input
+            #nameField
+            type="text"
+            name="name"
+            formControlName="name"
+            autocomplete="name"
+            maxlength="100"
+            placeholder="Your name"
+            required
+          />
+          @if (form.controls.name.touched && form.controls.name.invalid) {
+            <small class="field-error">Enter your name.</small>
+          }
+        </label>
+
+        <label>
+          <span>Age</span>
+          <input
+            type="number"
+            name="age"
+            formControlName="age"
+            min="1"
+            max="120"
+            inputmode="numeric"
+            placeholder="Your age"
+            required
+          />
+          @if (form.controls.age.touched && form.controls.age.invalid) {
+            <small class="field-error">Enter an age between 1 and 120.</small>
+          }
+        </label>
+
+        <label>
+          <span>Location</span>
+          <select name="location" formControlName="location" required>
+            <option value="" disabled>Select a location</option>
+            @for (location of locations; track location) {
+              <option [value]="location">{{ location }}</option>
+            }
+          </select>
+          @if (form.controls.location.touched && form.controls.location.invalid) {
+            <small class="field-error">Choose a location.</small>
+          }
+        </label>
+
+        <label>
+          <span>Phone number</span>
+          <input
+            type="tel"
+            name="phone"
+            formControlName="phone"
+            autocomplete="tel"
+            inputmode="tel"
+            maxlength="20"
+            placeholder="Your phone number"
+            required
+          />
+          @if (form.controls.phone.touched && form.controls.phone.invalid) {
+            <small class="field-error">Enter a valid phone number.</small>
+          }
+        </label>
+
+        <label class="requirement-field">
+          <span>Requirement</span>
+          <textarea
+            name="requirement"
+            formControlName="requirement"
+            rows="3"
+            maxlength="1000"
+            placeholder="Tell us what you need grills for"
+            required
+          ></textarea>
+          @if (form.controls.requirement.touched && form.controls.requirement.invalid) {
+            <small class="field-error">Describe your requirement.</small>
+          }
+        </label>
+      </div>
+
+      <div class="dialog-actions">
+        <button class="cancel-button" type="button" (click)="cancelled.emit()">Cancel</button>
+        <button class="submit-button" type="submit">Continue to WhatsApp</button>
+      </div>
+    </form>
+  </section>
+</div>

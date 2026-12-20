@@ -3,8 +3,13 @@ import { provideRouter, Router } from '@angular/router';
 import { App } from './app';
 import { routes } from './app.routes';
 import { LocationContentService } from './location-pages/location-content.service';
+import { afterEach, vi } from 'vitest';
 
 describe('App', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
@@ -158,6 +163,103 @@ describe('App', () => {
     expect(compiled.textContent).toContain(
       'Choose InvisShield for invisible grills in Nanakaramguda.',
     );
+  });
+
+  it('should open the site visit dialog with all locations and the current area selected', async () => {
+    const fixture = await renderApp();
+    const router = TestBed.inject(Router);
+    await router.navigateByUrl('/hyderabad/invisible-grills-in-manikonda');
+    fixture.detectChanges();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+    compiled.querySelector<HTMLButtonElement>('.site-visit-trigger')?.click();
+    fixture.detectChanges();
+
+    const dialog = compiled.querySelector('[role="dialog"]');
+    const locationSelect = compiled.querySelector<HTMLSelectElement>('select[name="location"]');
+    expect(dialog).not.toBeNull();
+    expect(compiled.querySelectorAll('select[name="location"] option')).toHaveLength(12);
+    expect(locationSelect?.value).toBe('Manikonda');
+    expect(dialog?.textContent).toContain('Book a Free Site Visit');
+    expect(router.url).toBe('/hyderabad/invisible-grills-in-manikonda');
+  });
+
+  it('should use the shared site visit dialog from the homepage', async () => {
+    const fixture = await renderApp();
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    compiled.querySelector<HTMLButtonElement>('.site-visit-link')?.click();
+    fixture.detectChanges();
+
+    const locationSelect = compiled.querySelector<HTMLSelectElement>('select[name="location"]');
+    expect(compiled.querySelector('[role="dialog"]')).not.toBeNull();
+    expect(compiled.querySelectorAll('select[name="location"] option')).toHaveLength(12);
+    expect(locationSelect?.value).toBe('');
+
+    compiled.querySelector<HTMLButtonElement>('.cancel-button')?.click();
+    fixture.detectChanges();
+    expect(compiled.querySelector('[role="dialog"]')).toBeNull();
+    expect(TestBed.inject(Router).url).toBe('/');
+  });
+
+  it('should stay on the current location when cancelling the site visit dialog', async () => {
+    const fixture = await renderApp();
+    const router = TestBed.inject(Router);
+    await router.navigateByUrl('/hyderabad/invisible-grills-in-manikonda');
+    fixture.detectChanges();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+    compiled.querySelector<HTMLButtonElement>('.site-visit-trigger')?.click();
+    fixture.detectChanges();
+    compiled.querySelector<HTMLButtonElement>('.cancel-button')?.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(router.url).toBe('/hyderabad/invisible-grills-in-manikonda');
+    expect(compiled.querySelector('[role="dialog"]')).toBeNull();
+    expect(compiled.querySelector('.location-hero h1')?.textContent).toContain('Manikonda');
+  });
+
+  it('should open WhatsApp with the completed site visit details', async () => {
+    const fixture = await renderApp();
+    const router = TestBed.inject(Router);
+    const openSpy = vi.spyOn(window, 'open').mockReturnValue(null);
+    await router.navigateByUrl('/hyderabad/invisible-grills-in-manikonda');
+    fixture.detectChanges();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+    compiled.querySelector<HTMLButtonElement>('.site-visit-trigger')?.click();
+    fixture.detectChanges();
+
+    const setField = (selector: string, value: string, eventName = 'input') => {
+      const field = compiled.querySelector<
+        HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+      >(selector);
+      if (!field) {
+        throw new Error(`Missing form field: ${selector}`);
+      }
+      field.value = value;
+      field.dispatchEvent(new Event(eventName, { bubbles: true }));
+    };
+
+    setField('input[name="name"]', 'Alex Morgan');
+    setField('input[name="age"]', '34');
+    setField('select[name="location"]', 'Narsingi', 'change');
+    setField('textarea[name="requirement"]', 'Balcony invisible grills');
+    setField('input[name="phone"]', '+919876543210');
+    compiled.querySelector<HTMLButtonElement>('.submit-button')?.click();
+    fixture.detectChanges();
+
+    expect(openSpy).toHaveBeenCalledOnce();
+    const whatsappUrl = new URL(String(openSpy.mock.calls[0][0]));
+    const message = whatsappUrl.searchParams.get('text') ?? '';
+    expect(whatsappUrl.hostname).toBe('wa.me');
+    expect(message).toContain('Name: Alex Morgan');
+    expect(message).toContain('Age: 34');
+    expect(message).toContain('Location: Narsingi');
+    expect(message).toContain('Requirement: Balcony invisible grills');
+    expect(message).toContain('Phone number: +919876543210');
+    expect(compiled.querySelector('[role="dialog"]')).toBeNull();
   });
 
   it('should render location-specific grill content for the remaining Hyderabad areas', async () => {

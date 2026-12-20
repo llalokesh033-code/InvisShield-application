@@ -7,7 +7,13 @@
 
   <section class="visit-section" aria-label="Book a site visit">
     <div class="visit-banner">
-      <strong>Book Your Free Site Visit Today</strong>
+      <button
+        class="site-visit-trigger"
+        type="button"
+        (click)="isSiteVisitDialogOpen = true"
+      >
+        Book Your Free Site Visit Today
+      </button>
       <a
         class="visit-contact whatsapp-contact"
         href="https://wa.me/917396203369?text=I%27d%20like%20to%20book%20a%20free%20site%20visit."
@@ -149,4 +155,13 @@
       }
     }
   </section>
+
+  @if (isSiteVisitDialogOpen) {
+    <app-site-visit-dialog
+      [locations]="locationNames"
+      [selectedLocation]="location.name"
+      (cancelled)="cancelSiteVisit()"
+      (submitted)="isSiteVisitDialogOpen = false"
+    />
+  }
 </article>
