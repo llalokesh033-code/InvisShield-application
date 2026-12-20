@@ -36,5 +36,117 @@
         </figure>
       }
     </div>
+
+    @if (location.details; as details) {
+      <section class="location-details" aria-labelledby="location-details-heading">
+        <div class="details-heading">
+          <h2 id="location-details-heading">{{ details.title }}</h2>
+          <a [href]="details.mapUrl" target="_blank" rel="noopener noreferrer">
+            View {{ location.name }} on Google Maps
+          </a>
+        </div>
+        @for (paragraph of details.paragraphs; track paragraph) {
+          <p>{{ paragraph }}</p>
+        }
+        @if (details.benefits?.length) {
+          <h3>{{ details.benefitsTitle }}</h3>
+          <ul class="benefit-list">
+            @for (benefit of details.benefits; track benefit.text) {
+              <li>
+                @if (benefit.icon) {
+                  <span class="benefit-icon" aria-hidden="true">{{ benefit.icon }}</span>
+                }
+                <span>{{ benefit.text }}</span>
+              </li>
+            }
+          </ul>
+        }
+        @if (details.closing) {
+          <p class="details-closing">{{ details.closing }}</p>
+        }
+      </section>
+
+      <div class="location-extra-sections">
+        @for (section of details.additionalSections ?? []; track section.title; let i = $index) {
+          <section
+            class="location-extra-section"
+            [attr.aria-labelledby]="'location-extra-heading-' + i"
+          >
+            <h2 [id]="'location-extra-heading-' + i">
+              <span aria-hidden="true">{{ section.icon }}</span>
+              {{ section.title }}
+            </h2>
+
+            @for (paragraph of section.paragraphs ?? []; track paragraph) {
+              <p>{{ paragraph }}</p>
+            }
+
+            @if (section.benefits?.length) {
+              <h3>{{ section.benefitsTitle }}</h3>
+              <ul class="benefit-list">
+                @for (benefit of section.benefits; track benefit.text) {
+                  <li>
+                    @if (benefit.icon) {
+                      <span class="benefit-icon" aria-hidden="true">{{ benefit.icon }}</span>
+                    }
+                    <span>{{ benefit.text }}</span>
+                  </li>
+                }
+              </ul>
+            }
+
+            @if (section.steps?.length) {
+              <ol class="installation-steps">
+                @for (step of section.steps; track step.title; let stepIndex = $index) {
+                  <li>
+                    <span class="step-number" aria-hidden="true">{{ stepIndex + 1 }}</span>
+                    <div>
+                      <h3>{{ step.title }}</h3>
+                      <p>{{ step.description }}</p>
+                    </div>
+                  </li>
+                }
+              </ol>
+            }
+
+            @if (section.faqs?.length) {
+              <div class="faq-list">
+                @for (faq of section.faqs; track faq.question) {
+                  <article>
+                    <h3>{{ faq.question }}</h3>
+                    <p>{{ faq.answer }}</p>
+                  </article>
+                }
+              </div>
+            }
+
+            @if (section.materialGroups?.length) {
+              <div class="material-groups">
+                @for (group of section.materialGroups; track group.title) {
+                  <section class="material-group" [attr.aria-label]="group.title">
+                    <h3>
+                      <span aria-hidden="true">{{ group.icon }}</span>
+                      {{ group.title }}
+                    </h3>
+                    <ul>
+                      @for (item of group.items; track item) {
+                        <li>{{ item }}</li>
+                      }
+                    </ul>
+                  </section>
+                }
+              </div>
+              @if (details.finalCallout) {
+                <p class="location-final-callout">{{ details.finalCallout }}</p>
+              }
+            }
+
+            @if (section.closing) {
+              <p class="details-closing">{{ section.closing }}</p>
+            }
+          </section>
+        }
+      </div>
+    }
   </section>
 </article>

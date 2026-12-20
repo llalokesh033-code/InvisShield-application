@@ -1,4 +1,5 @@
 import { AfterViewInit, Component, ElementRef, OnDestroy, ViewChild } from '@angular/core';
+import { HeroCarousel } from '../hero-carousel/hero-carousel';
 
 interface Builder {
   name: string;
@@ -9,6 +10,7 @@ interface Builder {
 
 @Component({
   selector: 'app-home-content',
+  imports: [HeroCarousel],
   templateUrl: './home-content.html',
   styleUrl: './home-content.css',
 })

@@ -71,12 +71,142 @@ describe('App', () => {
     expect(compiled.querySelectorAll('.location-gallery img')).toHaveLength(4);
   });
 
+  it('should show an automatic hero carousel without manual controls', async () => {
+    const fixture = await renderApp();
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    expect(compiled.querySelector('.hero-copy h1')?.getAttribute('aria-label')).toBe(
+      'Open views. Added safety.',
+    );
+    expect(compiled.querySelector('.hero-carousel button')).toBeNull();
+  });
+
   it('should provide unique descriptions for each Hyderabad location', () => {
     const descriptions = TestBed.inject(LocationContentService).locations.map(
       (location) => location.description,
     );
 
     expect(new Set(descriptions).size).toBe(descriptions.length);
+  });
+
+  it('should show Manikonda-only location details and additional content', async () => {
+    const fixture = await renderApp();
+    const router = TestBed.inject(Router);
+
+    await router.navigateByUrl('/hyderabad/invisible-grills-in-manikonda');
+    fixture.detectChanges();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('.location-details h2')?.textContent).toContain(
+      'Balcony Invisible Grills',
+    );
+    expect(compiled.querySelectorAll('.location-details .benefit-list li')).toHaveLength(5);
+    expect(compiled.querySelectorAll('.location-extra-section')).toHaveLength(5);
+    expect(compiled.textContent).toContain('Window Invisible Grills');
+    expect(compiled.textContent).toContain('Our Installation Process');
+    expect(compiled.textContent).toContain('Material Information');
+    expect(compiled.querySelector('.details-heading a')?.getAttribute('href')).toContain(
+      'google.com/maps',
+    );
+
+    await router.navigateByUrl('/hyderabad/invisible-grills-in-gachibowli');
+    fixture.detectChanges();
+    expect(compiled.querySelector('.location-extra-sections')).toBeNull();
+  });
+
+  it('should render Miyapur-specific grill content and map link', async () => {
+    const fixture = await renderApp();
+    const router = TestBed.inject(Router);
+
+    await router.navigateByUrl('/hyderabad/invisible-grills-in-miyapur');
+    fixture.detectChanges();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('.location-details h2')?.textContent).toContain(
+      'Invisible Grills in Miyapur',
+    );
+    expect(compiled.querySelectorAll('.location-extra-section')).toHaveLength(6);
+    expect(compiled.querySelectorAll('.location-extra-section .benefit-list li')).toHaveLength(
+      18,
+    );
+    expect(compiled.querySelector('.details-heading a')?.textContent).toContain('Miyapur');
+    expect(compiled.textContent).toContain('Contact InvisShield for invisible grill installation');
+
+    await router.navigateByUrl('/hyderabad/invisible-grills-in-gachibowli');
+    fixture.detectChanges();
+    expect(compiled.querySelector('.location-extra-sections')).toBeNull();
+  });
+
+  it('should render Nanakaramguda-specific grill content and map link', async () => {
+    const fixture = await renderApp();
+    const router = TestBed.inject(Router);
+
+    await router.navigateByUrl('/hyderabad/invisible-grills-in-nanakaramguda');
+    fixture.detectChanges();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('.location-details h2')?.textContent).toContain(
+      'Invisible Grills in Nanakaramguda',
+    );
+    expect(compiled.querySelectorAll('.location-extra-section')).toHaveLength(6);
+    expect(compiled.querySelectorAll('.location-extra-section .benefit-list li')).toHaveLength(
+      18,
+    );
+    expect(compiled.querySelector('.details-heading a')?.getAttribute('href')).toContain(
+      '4.Nanakaramguda',
+    );
+    expect(compiled.textContent).toContain(
+      'Choose InvisShield for invisible grills in Nanakaramguda.',
+    );
+  });
+
+  it('should render location-specific grill content for the remaining Hyderabad areas', async () => {
+    const fixture = await renderApp();
+    const router = TestBed.inject(Router);
+    const compiled = fixture.nativeElement as HTMLElement;
+    const locations = [
+      {
+        slug: 'financial-district',
+        title: 'Invisible Grills in Financial District',
+        mapQuery: '5.financial+district',
+        callout: 'Searching for invisible grills in Financial District',
+      },
+      {
+        slug: 'kokapet',
+        title: 'Invisible Grills in Kokapet',
+        mapQuery: '6.kokapet',
+        callout: 'Make your Kokapet home safer',
+      },
+      {
+        slug: 'kondapur',
+        title: 'Invisible Grills in Kondapur',
+        mapQuery: '7.kondapur',
+        callout: 'Need invisible grills in Kondapur?',
+      },
+      {
+        slug: 'madhapur',
+        title: 'Invisible Grills in Madhapur',
+        mapQuery: '8.+madhapur',
+        callout: 'Looking for invisible grills in Madhapur',
+      },
+    ];
+
+    for (const location of locations) {
+      await router.navigateByUrl(`/hyderabad/invisible-grills-in-${location.slug}`);
+      fixture.detectChanges();
+
+      expect(compiled.querySelector('.location-details h2')?.textContent).toContain(
+        location.title,
+      );
+      expect(compiled.querySelectorAll('.location-extra-section')).toHaveLength(6);
+      expect(compiled.querySelectorAll('.location-extra-section .benefit-list li')).toHaveLength(
+        18,
+      );
+      expect(compiled.querySelector('.details-heading a')?.getAttribute('href')).toContain(
+        location.mapQuery,
+      );
+      expect(compiled.textContent).toContain(location.callout);
+    }
   });
 
   it('should render at least ten builder logos and an inaccessible carousel copy', async () => {

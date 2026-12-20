@@ -1,0 +1,40 @@
+<section class="hero-carousel" role="region" aria-label="InvisShield highlights" aria-roledescription="carousel">
+  @for (slide of slides; track slide.image; let index = $index) {
+    @if (index === activeSlideIndex() || index === previousSlideIndex()) {
+      <div
+        class="hero-slide"
+        [class.active]="index === activeSlideIndex()"
+        [class.previous]="index === previousSlideIndex()"
+        [attr.aria-hidden]="index === activeSlideIndex() ? null : 'true'"
+      >
+        <img
+          class="hero-image"
+          [src]="slide.image"
+          [alt]="slide.imageAlt"
+          [style.object-position]="slide.imagePosition"
+        />
+        <div class="hero-overlay"></div>
+        <div class="hero-copy">
+          <p class="hero-eyebrow">
+            <span class="hero-mark" aria-hidden="true"></span>
+            InvisShield Grilles
+          </p>
+          <h1 [attr.aria-label]="slide.heading">
+            @for (word of slide.headingWords; track $index; let wordIndex = $index) {
+              <span
+                class="hero-word"
+                [class.highlighted]="word.highlighted"
+                [class.last-word]="wordIndex === slide.headingWords.length - 1"
+                [style.animation-delay]="wordIndex * 120 + 'ms'"
+              >{{ word.text }}</span>
+            }
+          </h1>
+          <p class="hero-context">
+            {{ slide.contextBefore }}<strong>{{ slide.contextHighlight }}</strong>{{ slide.contextAfter }}
+          </p>
+        </div>
+      </div>
+    }
+  }
+
+</section>
