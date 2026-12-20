@@ -187,6 +187,38 @@ describe('App', () => {
     expect(router.url).toBe('/about');
   });
 
+  it('should show all Our Works photos and filter by service', async () => {
+    const fixture = await renderApp();
+    const router = TestBed.inject(Router);
+
+    await router.navigateByUrl('/our-works');
+    fixture.detectChanges();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('.works-page h1')?.textContent).toContain('Good work.');
+    expect(compiled.querySelectorAll('.work-card')).toHaveLength(95);
+    expect(compiled.querySelectorAll('.works-category-chip')).toHaveLength(7);
+
+    const categoryFilters = [...compiled.querySelectorAll<HTMLButtonElement>('.works-category-chip')];
+    const windowGrillsFilter = categoryFilters.find((button) =>
+      button.textContent?.includes('Window Grills'),
+    );
+    windowGrillsFilter?.click();
+    fixture.detectChanges();
+    expect(compiled.querySelectorAll('.work-card')).toHaveLength(16);
+
+    const sportsNetsFilter = categoryFilters.find((button) =>
+      button.textContent?.includes('Sports Nets'),
+    );
+    sportsNetsFilter?.click();
+    fixture.detectChanges();
+    expect(compiled.querySelectorAll('.work-card')).toHaveLength(0);
+    expect(compiled.querySelector('.works-empty-state')?.textContent).toContain(
+      'cricket sports nets',
+    );
+    expect(router.url).toBe('/our-works');
+  });
+
   it('should render the Contact page details and service categories', async () => {
     const fixture = await renderApp();
     const router = TestBed.inject(Router);

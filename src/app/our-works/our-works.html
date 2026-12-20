@@ -1,0 +1,227 @@
+<main class="works-page">
+  <section class="works-hero" aria-labelledby="works-title">
+    <div class="works-hero-glow works-hero-glow-one" aria-hidden="true"></div>
+    <div class="works-hero-glow works-hero-glow-two" aria-hidden="true"></div>
+    <div class="works-hero-inner">
+      <div class="works-hero-copy">
+        <p class="works-eyebrow"><span></span> MADE FOR REAL HOMES</p>
+        <h1 id="works-title">Good work.<br /><span>Clear views.</span></h1>
+        <p class="works-hero-lead">
+          Take a closer look at the details, spaces, and installations that make everyday living
+          feel a little more secure.
+        </p>
+        <div class="works-hero-actions">
+          <a class="works-primary-action" href="#project-gallery">
+            Explore our projects <span aria-hidden="true">↓</span>
+          </a>
+          <button class="works-secondary-action" type="button" (click)="openSiteVisitDialog()">
+            Plan your site visit
+          </button>
+        </div>
+        <div class="works-proof">
+          <div>
+            <strong>{{ images.length }}</strong>
+            <span>project photos</span>
+          </div>
+          <i aria-hidden="true"></i>
+          <div>
+            <strong>{{ locations.length }}</strong>
+            <span>Hyderabad areas</span>
+          </div>
+          <i aria-hidden="true"></i>
+          <div>
+            <strong>6</strong>
+            <span>ways to protect</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="works-hero-collage" aria-label="A preview of recent InvisShield installations">
+        <div class="collage-glass-lines" aria-hidden="true"></div>
+        @for (image of heroImages; track image.src; let i = $index) {
+          <figure class="collage-photo collage-photo-{{ i + 1 }}">
+            <img [src]="image.src" [alt]="image.alt" />
+          </figure>
+        }
+        <div class="collage-caption"><span></span> BUILT AROUND YOUR VIEW</div>
+      </div>
+    </div>
+    <a class="works-scroll-cue" href="#project-gallery" aria-label="Scroll to project gallery">
+      <span></span>
+    </a>
+  </section>
+
+  <section class="works-gallery-section" id="project-gallery" aria-labelledby="gallery-title">
+    <div class="works-section-heading">
+      <div>
+        <p class="works-section-kicker">THE INVISSHIELD DIFFERENCE</p>
+        <h2 id="gallery-title">See what we’ve made possible.</h2>
+        <p>Every space is different. Every installation is planned to fit.</p>
+      </div>
+      <label class="location-filter">
+        <span aria-hidden="true">⌖</span>
+        <span class="visually-hidden">Filter by location</span>
+        <select [value]="activeLocation" (change)="setLocation($event)">
+          <option>All locations</option>
+          @for (location of locations; track location) {
+            <option [value]="location">{{ location }}</option>
+          }
+        </select>
+        <span class="filter-chevron" aria-hidden="true">⌄</span>
+      </label>
+    </div>
+
+    <div class="works-category-row" role="group" aria-label="Filter projects by service">
+      <button
+        class="works-category-chip"
+        [class.is-active]="activeCategory === 'all'"
+        [attr.aria-pressed]="activeCategory === 'all'"
+        type="button"
+        (click)="selectCategory('all')"
+      >
+        All projects <span>{{ imageCount('all') }}</span>
+      </button>
+      @for (category of categories; track category.id) {
+        <button
+          class="works-category-chip"
+          [class.is-active]="activeCategory === category.id"
+          [attr.aria-pressed]="activeCategory === category.id"
+          type="button"
+          (click)="selectCategory(category.id)"
+        >
+          {{ category.filterLabel }} <span>{{ imageCount(category.id) }}</span>
+        </button>
+      }
+    </div>
+
+    <div class="works-results-line" aria-live="polite">
+      <p><strong>{{ activeCategoryTitle }}</strong> <span>— {{ visibleImages.length }} photos</span></p>
+      <span class="works-results-mark"><i></i> Real installations. Real spaces.</span>
+    </div>
+
+    @if (visibleImages.length) {
+      <div class="works-masonry">
+        @for (image of visibleImages; track image.src; let i = $index) {
+          <button
+            class="work-card"
+            type="button"
+            [style.animation-delay.ms]="(i % 8) * 40"
+            [attr.aria-label]="'View ' + image.alt"
+            (click)="openLightbox(image)"
+          >
+            <span class="work-card-image-wrap">
+              <img
+                [src]="image.src"
+                [alt]="image.alt"
+                [attr.loading]="i < 8 ? 'eager' : 'lazy'"
+                decoding="async"
+              />
+              <span class="work-card-view" aria-hidden="true">View photo <b>↗</b></span>
+            </span>
+            <span class="work-card-caption">
+              <span>
+                <strong>{{ image.location }}</strong>
+                <small>{{ categoryLabels[image.category] }}</small>
+              </span>
+              <span class="work-card-arrow" aria-hidden="true">↗</span>
+            </span>
+          </button>
+        }
+      </div>
+    } @else {
+      <div class="works-empty-state">
+        <span class="empty-state-icon" aria-hidden="true">✳</span>
+        <p class="works-section-kicker">NEW WORKS COMING SOON</p>
+        <h3>
+          @if (activeCategory !== 'all' && activeLocation === 'All locations') {
+            We’re preparing our first {{ activeCategoryTitle.toLowerCase() }} gallery.
+          } @else if (activeCategory !== 'all') {
+            We don’t have {{ activeCategoryTitle.toLowerCase() }} photos from
+            {{ activeLocation }} yet.
+          } @else {
+            No projects found in {{ activeLocation }} just yet.
+          }
+        </h3>
+        <p>Our team can still help you plan the right solution for your space.</p>
+        <button
+          class="works-empty-action"
+          type="button"
+          (click)="openSiteVisitDialog(activeCategory === 'all' ? undefined : activeCategory)"
+        >
+          Talk to our team <span aria-hidden="true">↗</span>
+        </button>
+      </div>
+    }
+  </section>
+
+  <section class="works-bottom-cta" aria-labelledby="works-cta-title">
+    <div class="works-cta-pattern" aria-hidden="true"></div>
+    <div class="works-cta-content">
+      <p class="works-section-kicker">LET’S MAKE YOUR SPACE NEXT</p>
+      <h2 id="works-cta-title">A safer home can still feel wide open.</h2>
+      <p>Tell us what you’d like to protect. We’ll help you find a solution that fits.</p>
+      <button type="button" (click)="openSiteVisitDialog()">
+        Book a free site visit <span aria-hidden="true">↗</span>
+      </button>
+    </div>
+    <span class="works-cta-orbit works-cta-orbit-one" aria-hidden="true"></span>
+    <span class="works-cta-orbit works-cta-orbit-two" aria-hidden="true"></span>
+  </section>
+
+  @if (isLightboxOpen && activeImage) {
+    <div class="works-lightbox" (click)="closeLightbox()">
+      <div
+        class="works-lightbox-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Project photo preview"
+        (click)="$event.stopPropagation()"
+      >
+        <button
+          class="lightbox-close"
+          type="button"
+          aria-label="Close photo preview"
+          (click)="closeLightbox()"
+        >
+          ×
+        </button>
+        @if (lightboxImages.length > 1) {
+          <button
+            class="lightbox-nav lightbox-previous"
+            type="button"
+            aria-label="Previous photo"
+            (click)="moveLightbox(-1)"
+          >
+            ‹
+          </button>
+          <button
+            class="lightbox-nav lightbox-next"
+            type="button"
+            aria-label="Next photo"
+            (click)="moveLightbox(1)"
+          >
+            ›
+          </button>
+        }
+        <img [src]="activeImage.src" [alt]="activeImage.alt" />
+        <div class="lightbox-caption">
+          <div>
+            <strong>{{ activeImage.location }}</strong>
+            <span>{{ categoryLabels[activeImage.category] }}</span>
+          </div>
+          <small>{{ lightboxIndex + 1 }} / {{ lightboxImages.length }}</small>
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (isSiteVisitDialogOpen) {
+    <app-site-visit-dialog
+      [locations]="bookingLocations"
+      [selectedLocation]="''"
+      [selectedRequirement]="selectedRequirement"
+      (cancelled)="closeSiteVisitDialog()"
+      (submitted)="closeSiteVisitDialog()"
+    />
+  }
+</main>

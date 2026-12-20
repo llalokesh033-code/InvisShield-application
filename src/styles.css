@@ -1,5 +1,6 @@
 @import './app/about/about.css';
 @import './app/contact/contact.css';
+@import './app/our-works/our-works.css';
 
 * {
   box-sizing: border-box;

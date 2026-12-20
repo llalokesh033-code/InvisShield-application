@@ -13,7 +13,10 @@ export const routes: Routes = [
     component: LocationLanding,
     data: { locationSlug: slug },
   })),
-  { path: 'our-works', component: EmptyPage },
+  {
+    path: 'our-works',
+    loadComponent: () => import('./our-works/our-works').then(({ OurWorks }) => OurWorks),
+  },
   { path: 'about', component: About },
   { path: 'blog', component: EmptyPage },
   { path: 'contact', component: Contact },
