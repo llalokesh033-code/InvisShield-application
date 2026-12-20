@@ -21,6 +21,7 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 export class SiteVisitDialog implements OnInit, AfterViewInit {
   @Input({ required: true }) locations: readonly string[] = [];
   @Input({ required: true }) selectedLocation = '';
+  @Input() selectedRequirement = '';
   @Output() readonly cancelled = new EventEmitter<void>();
   @Output() readonly submitted = new EventEmitter<void>();
   @ViewChild('dialogPanel') private dialogPanel?: ElementRef<HTMLElement>;
@@ -52,6 +53,7 @@ export class SiteVisitDialog implements OnInit, AfterViewInit {
 
   ngOnInit(): void {
     this.form.controls.location.setValue(this.selectedLocation);
+    this.form.controls.requirement.setValue(this.selectedRequirement);
   }
 
   ngAfterViewInit(): void {

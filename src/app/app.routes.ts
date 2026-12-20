@@ -1,4 +1,6 @@
 import { Routes } from '@angular/router';
+import { About } from './about/about';
+import { Contact } from './contact/contact';
 import { EmptyPage } from './empty-page';
 import { HomeContent } from './home-content/home-content';
 import { LocationLanding } from './location-pages/location-landing';
@@ -12,7 +14,7 @@ export const routes: Routes = [
     data: { locationSlug: slug },
   })),
   { path: 'our-works', component: EmptyPage },
-  { path: 'about', component: EmptyPage },
+  { path: 'about', component: About },
   { path: 'blog', component: EmptyPage },
-  { path: 'contact', component: EmptyPage },
+  { path: 'contact', component: Contact },
 ];

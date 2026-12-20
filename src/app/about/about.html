@@ -1,0 +1,69 @@
+<main class="about-page">
+  <section class="about-intro" aria-labelledby="about-title">
+    <div class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 76 88">
+        <path d="M7 39 38 8l31 31v37H48V53a10 10 0 0 0-20 0v13a20 20 0 0 0 40 0" />
+      </svg>
+    </div>
+
+    <div class="about-copy">
+      <p class="about-eyebrow">ABOUT INVISSHIELD</p>
+      <h1 id="about-title">Invisible grills, thoughtfully made for modern homes.</h1>
+      <p>
+        InvisShield is a Hyderabad-based team specialising in invisible grills for balconies,
+        windows, and staircases.
+      </p>
+      <p>
+        We combine practical expertise, considered design, and careful installation to add an
+        extra safety layer without closing off the natural light and outside views that make a
+        home feel open.
+      </p>
+      <div class="mission-note">
+        <span>OUR MISSION</span>
+        <p>
+          Make every home safer without compromising its design. Each installation is planned for
+          its space, fitted neatly, and made to support everyday living.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="values-section" aria-labelledby="values-title">
+    <p class="values-eyebrow">THE INVISSHIELD PROMISE</p>
+    <h2 id="values-title">Made in India <span>with love</span><span aria-hidden="true"> ♥</span></h2>
+    <p class="values-intro">The details that make a difference in every installation.</p>
+
+    <div class="values-grid">
+      @for (value of values; track value.label; let i = $index) {
+        <button
+          class="value-card"
+          type="button"
+          [class.is-flipped]="flippedCards.has(i)"
+          [attr.aria-pressed]="flippedCards.has(i)"
+          [attr.aria-label]="
+            flippedCards.has(i)
+              ? value.title + '. ' + value.detail + ' Press to show summary.'
+              : value.title + '. ' + value.summary + ' Press to read more.'
+          "
+          (click)="toggleCard(i)"
+        >
+          <span class="value-card-inner">
+            <span class="value-face value-front" aria-hidden="true">
+              <span class="value-number">0{{ i + 1 }}</span>
+              <span class="value-label">{{ value.label }}</span>
+              <span class="value-title">{{ value.title }}</span>
+              <span class="value-summary">{{ value.summary }}</span>
+              <span class="flip-hint">Tap to discover <span aria-hidden="true">↗</span></span>
+            </span>
+            <span class="value-face value-back" aria-hidden="true">
+              <span class="value-label">WHY IT MATTERS</span>
+              <span class="value-title">{{ value.title }}</span>
+              <span class="value-detail">{{ value.detail }}</span>
+              <span class="flip-hint">Tap to flip back <span aria-hidden="true">↶</span></span>
+            </span>
+          </span>
+        </button>
+      }
+    </div>
+  </section>
+</main>

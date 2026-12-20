@@ -165,6 +165,62 @@ describe('App', () => {
     );
   });
 
+  it('should render the About page and allow its value cards to flip', async () => {
+    const fixture = await renderApp();
+    const router = TestBed.inject(Router);
+
+    await router.navigateByUrl('/about');
+    fixture.detectChanges();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('.about-page h1')?.textContent).toContain(
+      'Invisible grills, thoughtfully made for modern homes',
+    );
+    expect(compiled.querySelectorAll('.value-card')).toHaveLength(5);
+
+    const firstCard = compiled.querySelector<HTMLButtonElement>('.value-card');
+    expect(firstCard?.getAttribute('aria-pressed')).toBe('false');
+    firstCard?.click();
+    fixture.detectChanges();
+    expect(firstCard?.getAttribute('aria-pressed')).toBe('true');
+    expect(firstCard?.classList.contains('is-flipped')).toBe(true);
+    expect(router.url).toBe('/about');
+  });
+
+  it('should render the Contact page details and service categories', async () => {
+    const fixture = await renderApp();
+    const router = TestBed.inject(Router);
+
+    await router.navigateByUrl('/contact');
+    fixture.detectChanges();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('.contact-page h1')?.textContent).toContain(
+      'Open views.',
+    );
+    expect(compiled.querySelector('.phone-method')?.getAttribute('href')).toBe(
+      'tel:+917396203369',
+    );
+    expect(compiled.querySelector('.email-method')?.getAttribute('href')).toBe(
+      'mailto:invisshield369@gmail.com',
+    );
+    expect(compiled.querySelectorAll('.social-icons [role="img"]')).toHaveLength(3);
+    expect(compiled.querySelectorAll('.category-card')).toHaveLength(6);
+
+    compiled.querySelector<HTMLButtonElement>('.contact-book-button')?.click();
+    fixture.detectChanges();
+    expect(compiled.querySelector('[role="dialog"]')).not.toBeNull();
+    expect(compiled.querySelectorAll('select[name="location"] option')).toHaveLength(12);
+
+    compiled.querySelector<HTMLButtonElement>('.cancel-button')?.click();
+    fixture.detectChanges();
+    compiled.querySelector<HTMLButtonElement>('.category-action')?.click();
+    fixture.detectChanges();
+    expect(compiled.querySelector<HTMLTextAreaElement>('textarea[name="requirement"]')?.value).toBe(
+      'Balcony Invisible Grills',
+    );
+  });
+
   it('should open the site visit dialog with all locations and the current area selected', async () => {
     const fixture = await renderApp();
     const router = TestBed.inject(Router);
