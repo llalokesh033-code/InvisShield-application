@@ -577,6 +577,12 @@
   font-size: 10px;
 }
 
+.work-card-context {
+  color: #506257;
+  font-size: 10px;
+  line-height: 1.35;
+}
+
 .work-card-arrow {
   display: grid;
   width: 28px;
@@ -1078,6 +1084,10 @@
   }
 
   .work-card-caption small {
+    font-size: 9px;
+  }
+
+  .work-card-context {
     font-size: 9px;
   }
 

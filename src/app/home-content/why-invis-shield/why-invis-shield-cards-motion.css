@@ -1,0 +1,232 @@
+.why-card-grid {
+  perspective: 1400px;
+}
+
+.why-card {
+  transform-style: preserve-3d;
+  animation: why-card-enter 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition:
+    transform 500ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 350ms ease,
+    box-shadow 500ms ease,
+    background 350ms ease;
+}
+
+.why-card::before,
+.why-card::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 450ms ease,
+    transform 850ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.why-card::before {
+  transform: translateX(-130%) skewX(-18deg);
+  background: linear-gradient(
+    110deg,
+    transparent 34%,
+    rgb(255 255 255 / 85%) 49%,
+    transparent 64%
+  );
+}
+
+.why-card::after {
+  background:
+    radial-gradient(ellipse at 50% 110%, rgb(61 184 98 / 15%), transparent 58%),
+    linear-gradient(145deg, rgb(236 249 239 / 55%), transparent 55%);
+}
+
+.why-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.why-card:nth-of-type(2) {
+  --from-x: 0px;
+  --from-y: 120px;
+  --from-rotate-x: 12deg;
+  --from-rotate-y: 0deg;
+  animation-delay: 90ms;
+}
+
+.why-card:nth-of-type(3) {
+  --from-x: -150px;
+  --from-y: 90px;
+  --from-rotate-x: 9deg;
+  --from-rotate-y: 15deg;
+  animation-delay: 180ms;
+}
+
+.why-card:nth-of-type(4) {
+  --from-x: 150px;
+  --from-y: -90px;
+  --from-rotate-x: -9deg;
+  --from-rotate-y: -15deg;
+  animation-delay: 270ms;
+}
+
+.why-card:nth-of-type(5) {
+  --from-x: 0px;
+  --from-y: -120px;
+  --from-rotate-x: -12deg;
+  --from-rotate-y: 0deg;
+  animation-delay: 360ms;
+}
+
+.why-card:nth-of-type(6) {
+  --from-x: -150px;
+  --from-y: -90px;
+  --from-rotate-x: -9deg;
+  --from-rotate-y: 15deg;
+  animation-delay: 450ms;
+}
+
+.why-card:nth-of-type(1) {
+  --from-x: 150px;
+  --from-y: 90px;
+  --from-rotate-x: 9deg;
+  --from-rotate-y: -15deg;
+  animation-delay: 0ms;
+}
+
+.why-icon {
+  transition:
+    transform 500ms cubic-bezier(0.16, 1, 0.3, 1),
+    background 250ms ease,
+    color 250ms ease,
+    box-shadow 350ms ease;
+}
+
+.why-card-number {
+  transition:
+    color 300ms ease,
+    transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes why-card-enter {
+  from {
+    opacity: 0;
+    filter: blur(12px);
+    transform:
+      translate3d(var(--from-x, 0px), var(--from-y, 100px), -150px)
+      rotateX(var(--from-rotate-x, 10deg))
+      rotateY(var(--from-rotate-y, -12deg))
+      scale(0.72);
+  }
+
+  68% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate3d(0, -13px, 36px) rotateX(-3deg) rotateY(3deg) scale(1.07);
+  }
+
+  86% {
+    transform: translate3d(0, 4px, -6px) rotateX(1deg) rotateY(-1deg) scale(0.99);
+  }
+
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate3d(0, 0, 0) rotateX(0) rotateY(0) scale(1);
+  }
+}
+
+@keyframes why-card-reveal {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform:
+      translate3d(var(--from-x, 0px), var(--from-y, 100px), -150px)
+      rotateX(var(--from-rotate-x, 10deg))
+      rotateY(var(--from-rotate-y, -12deg))
+      scale(0.72);
+  }
+
+  68% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate3d(0, -13px, 36px) rotateX(-3deg) rotateY(3deg) scale(1.07);
+  }
+
+  86% {
+    transform: translate3d(0, 4px, -6px) rotateX(1deg) rotateY(-1deg) scale(0.99);
+  }
+
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate3d(0, 0, 0) rotateX(0) rotateY(0) scale(1);
+  }
+}
+
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 40%) {
+  .why-card {
+    animation-name: why-card-reveal;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+    animation-delay: 0s !important;
+    animation-duration: 1s;
+  }
+}
+
+@media (max-width: 760px) {
+  .why-card:nth-of-type(1),
+  .why-card:nth-of-type(3) {
+    --from-x: 40px;
+    --from-y: 65px;
+    --from-rotate-x: 8deg;
+    --from-rotate-y: -7deg;
+  }
+
+  .why-card:nth-of-type(2) {
+    --from-x: 0px;
+    --from-y: 75px;
+    --from-rotate-x: 9deg;
+    --from-rotate-y: 0deg;
+  }
+
+  .why-card:nth-of-type(3) {
+    --from-x: -40px;
+    --from-y: 65px;
+    --from-rotate-x: 8deg;
+    --from-rotate-y: 7deg;
+  }
+
+  .why-card:nth-of-type(4) {
+    --from-x: 40px;
+    --from-y: -65px;
+    --from-rotate-x: -8deg;
+    --from-rotate-y: -7deg;
+  }
+
+  .why-card:nth-of-type(5) {
+    --from-x: 0px;
+    --from-y: -75px;
+    --from-rotate-x: -9deg;
+    --from-rotate-y: 0deg;
+  }
+
+  .why-card:nth-of-type(6) {
+    --from-x: -40px;
+    --from-y: -65px;
+    --from-rotate-x: -8deg;
+    --from-rotate-y: 7deg;
+  }
+}
+
+@media (max-width: 480px) {
+  .why-card:nth-of-type(1),
+  .why-card:nth-of-type(4) {
+    --from-x: 18px;
+  }
+
+  .why-card:nth-of-type(3),
+  .why-card:nth-of-type(6) {
+    --from-x: -18px;
+  }
+}
+

@@ -44,6 +44,14 @@
   />
 }
 
+<div
+  #whySectionPlaceholder
+  class="why-section-placeholder"
+  [hidden]="isWhySectionLoaded"
+  aria-hidden="true"
+></div>
+<ng-container #whySectionOutlet />
+
 <section class="builders-section" aria-labelledby="builders-heading">
   <div class="builders-content">
     <h2 id="builders-heading"><span>Hyderabad's</span> Premium Builders</h2>
@@ -85,6 +93,34 @@
           </div>
         }
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="service-categories" aria-labelledby="service-categories-heading">
+  <div class="service-categories-content">
+    <p class="service-categories-eyebrow">Designed for your space</p>
+    <h2 id="service-categories-heading">Explore our solutions</h2>
+    <p class="service-categories-intro">
+      Thoughtful safety and utility solutions for balconies, windows, and everyday living.
+    </p>
+    <div class="service-category-grid">
+      @for (category of serviceCategories; track category.name; let index = $index) {
+        <article class="service-category-card">
+          <div class="service-category-image">
+            <img
+              [src]="category.image"
+              [alt]="category.alt"
+              width="640"
+              height="440"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="service-category-number">{{ index + 1 }}</span>
+          </div>
+          <h3>{{ category.name }}</h3>
+        </article>
+      }
     </div>
   </div>
 </section>

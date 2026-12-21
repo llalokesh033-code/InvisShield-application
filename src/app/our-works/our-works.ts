@@ -15,7 +15,7 @@ interface ServiceCategory {
   standalone: true,
   imports: [SiteVisitDialog],
   templateUrl: './our-works.html',
-  styleUrl: './our-works-motion.css',
+  styleUrls: ['./our-works-motion.css', './our-works-mobile-motion.css'],
 })
 export class OurWorks {
   private readonly locationContent = inject(LocationContentService);
@@ -93,6 +93,10 @@ export class OurWorks {
     }
 
     return this.categories.find(({ id }) => id === this.activeCategory)?.title ?? 'Selected projects';
+  }
+
+  protected categoryDescription(category: OurWorkCategoryId): string {
+    return this.categories.find(({ id }) => id === category)?.description ?? '';
   }
 
   protected get activeImage(): OurWorkImage | null {

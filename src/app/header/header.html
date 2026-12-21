@@ -2,11 +2,12 @@
   <div class="header-inner">
     <button
       class="menu-button"
+      [class.is-open]="isDrawerOpen"
       type="button"
-      aria-label="Open menu"
+      [attr.aria-label]="isDrawerOpen ? 'Close menu' : 'Open menu'"
       aria-controls="site-drawer"
       [attr.aria-expanded]="isDrawerOpen"
-      (click)="openDrawer()"
+      (click)="isDrawerOpen ? closeDrawer() : openDrawer()"
     >
       <span></span><span></span><span></span>
     </button>

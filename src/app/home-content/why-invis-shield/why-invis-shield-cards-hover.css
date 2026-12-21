@@ -1,0 +1,80 @@
+@media (hover: hover) and (pointer: fine) {
+  .why-card:hover {
+    z-index: 2;
+    transform: translate3d(0, -17px, 42px) rotateX(8deg) rotateY(-3deg) scale(1.07);
+    border-color: #42aa61;
+    background: #fff;
+    box-shadow:
+      0 38px 72px rgb(16 72 34 / 28%),
+      0 0 0 1px rgb(61 184 98 / 42%),
+      0 0 42px rgb(61 184 98 / 22%);
+    animation: why-card-charge 680ms ease-out;
+  }
+
+  .why-card:nth-of-type(even):hover {
+    background: linear-gradient(145deg, #218d47 0%, #146b34 100%);
+  }
+
+  .why-card:hover::before {
+    transform: translateX(130%) skewX(-18deg);
+    opacity: 1;
+  }
+
+  .why-card:hover::after {
+    opacity: 1;
+    animation: why-card-glow 900ms ease-in-out infinite alternate;
+  }
+
+  .why-card:hover .why-icon {
+    transform: translateY(-3px) rotate(-9deg) scale(1.12);
+    background: #188140;
+    color: #fff;
+    box-shadow: 0 0 0 6px rgb(33 139 70 / 11%);
+  }
+
+  .why-card:hover .why-card-number {
+    transform: translateY(-3px) rotate(12deg) scale(1.2);
+    border-color: #7bc58d;
+    background: #e8f7eb;
+    color: #176f35;
+  }
+
+  .why-card:nth-of-type(3n + 1):hover {
+    transform: translate3d(0, -17px, 42px) rotateX(8deg) rotateY(-7deg) scale(1.07);
+  }
+
+  .why-card:nth-of-type(3n):hover {
+    transform: translate3d(0, -17px, 42px) rotateX(8deg) rotateY(7deg) scale(1.07);
+  }
+
+  .why-card:hover .why-message-tail {
+    filter: drop-shadow(0 0 8px rgb(54 170 83 / 85%));
+  }
+}
+
+@keyframes why-card-charge {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+
+  28% {
+    filter: brightness(1.18) saturate(1.22);
+  }
+
+  62% {
+    filter: brightness(0.98) saturate(1.08);
+  }
+}
+
+@keyframes why-card-glow {
+  from {
+    opacity: 0.3;
+    transform: scale(0.97);
+  }
+
+  to {
+    opacity: 0.9;
+    transform: scale(1.03);
+  }
+}

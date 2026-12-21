@@ -1,0 +1,83 @@
+<div class="why-card-grid">
+  <svg class="why-brain-network" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M500 300C410 282 290 245 166 225" />
+    <path d="M500 300V225" />
+    <path d="M500 300C590 282 710 245 834 225" />
+    <path d="M500 300C410 318 290 355 166 375" />
+    <path d="M500 300V375" />
+    <path d="M500 300C590 318 710 355 834 375" />
+  </svg>
+  @for (point of points; track point.title; let i = $index) {
+    <article class="why-card" [class.why-card-upper]="i < 3" [class.why-card-lower]="i >= 3">
+      <div class="why-card-top">
+        <span class="why-icon" aria-hidden="true">
+          @switch (point.icon) {
+            @case ('clarity') {
+              <svg viewBox="0 0 48 48">
+                <path d="M24 5 39 11v11c0 10-6 17-15 21C15 39 9 32 9 22V11z" />
+                <path d="m17 24 5 5 10-11" />
+              </svg>
+            }
+            @case ('visit') {
+              <svg viewBox="0 0 48 48">
+                <path d="M24 42s14-13 14-24a14 14 0 1 0-28 0c0 11 14 24 14 24Z" />
+                <circle cx="24" cy="18" r="5" />
+                <path d="M7 42h34" />
+              </svg>
+            }
+            @case ('materials') {
+              <svg viewBox="0 0 48 48">
+                <path d="m24 5 5 4 7-1 2 7 5 5-4 6 1 7-7 2-5 5-6-4-7 1-2-7-5-5 4-6-1-7 7-2z" />
+                <path d="m17 24 5 5 10-11" />
+              </svg>
+            }
+            @case ('value') {
+              <svg viewBox="0 0 48 48">
+                <path d="M7 12h21v15H7zM28 17h7l6 7v3H28z" />
+                <circle cx="15" cy="33" r="4" />
+                <circle cx="34" cy="33" r="4" />
+                <path d="M12 19h11m-11 5h7" />
+              </svg>
+            }
+            @case ('promise') {
+              <svg viewBox="0 0 48 48">
+                <path d="M8 25h10l5 5h10a4 4 0 0 1 0 8H18l-8-5H5V22h8l10-7a5 5 0 0 1 7 2l-8 8" />
+                <path d="m27 14 3 3 6-7" />
+              </svg>
+            }
+            @case ('care') {
+              <svg viewBox="0 0 48 48">
+                <path d="M24 40S7 30 7 18a9 9 0 0 1 17-4 9 9 0 0 1 17 4c0 12-17 22-17 22Z" />
+                <path d="M16 24h5l3-6 4 12 3-6h5" />
+              </svg>
+            }
+          }
+        </span>
+        <span class="why-card-number">0{{ i + 1 }}</span>
+      </div>
+      <h3>{{ point.title }}</h3>
+      <p>{{ point.description }}</p>
+      @if (point.details) {
+        <ul>
+          @for (detail of point.details; track detail) {
+            <li>{{ detail }}</li>
+          }
+        </ul>
+      }
+      <span class="why-message-tail" aria-hidden="true"></span>
+    </article>
+    @if (i === 2) {
+      <div class="why-brain-hub" role="img" aria-label="InvisShield expertise connects these six promises">
+        <span class="why-brain-orbit" aria-hidden="true"></span>
+        <span class="why-brain-core">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M30 12a9 9 0 0 0-17 4 9 9 0 0 0-4 15 9 9 0 0 0 7 15 9 9 0 0 0 14 5V12Z" />
+            <path d="M34 12a9 9 0 0 1 17 4 9 9 0 0 1 4 15 9 9 0 0 1-7 15 9 9 0 0 1-14 5V12Z" />
+            <path d="M32 12v39M15 25h5a5 5 0 0 1 5 5v3m24-8h-5a5 5 0 0 0-5 5v3m-21 7h6a5 5 0 0 0 5-5v-2m24 7h-6a5 5 0 0 1-5-5v-2" />
+          </svg>
+        </span>
+        <span class="why-brain-label">OUR EXPERTISE</span>
+      </div>
+    }
+  }
+</div>

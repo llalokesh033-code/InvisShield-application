@@ -2,7 +2,11 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { App } from './app';
 import { routes } from './app.routes';
-import { LocationContentService } from './location-pages/location-content.service';
+import {
+  HYDERABAD_LOCATIONS,
+  LocationContentService,
+} from './location-pages/location-content.service';
+import { OUR_WORK_IMAGES } from './our-works/our-works-images';
 import { afterEach, vi } from 'vitest';
 
 describe('App', () => {
@@ -48,6 +52,66 @@ describe('App', () => {
     expect(compiled.querySelector('.location-label')?.textContent).toContain('Hyderabad');
   });
 
+  it('should toggle the animated menu button state', async () => {
+    const fixture = await renderApp();
+    const compiled = fixture.nativeElement as HTMLElement;
+    const menuButton = compiled.querySelector<HTMLButtonElement>('.menu-button');
+
+    expect(menuButton?.getAttribute('aria-label')).toBe('Open menu');
+    menuButton?.click();
+    fixture.detectChanges();
+    expect(menuButton?.classList.contains('is-open')).toBe(true);
+    expect(menuButton?.getAttribute('aria-label')).toBe('Close menu');
+
+    menuButton?.click();
+    fixture.detectChanges();
+    expect(menuButton?.classList.contains('is-open')).toBe(false);
+    expect(menuButton?.getAttribute('aria-label')).toBe('Open menu');
+  });
+
+  it('should show all six solution categories after the premium builders section', async () => {
+    const fixture = await renderApp();
+    const compiled = fixture.nativeElement as HTMLElement;
+    const buildersSection = compiled.querySelector('.builders-section');
+    const categoriesSection = compiled.querySelector('.service-categories');
+
+    expect(categoriesSection?.previousElementSibling).toBe(buildersSection);
+    expect(compiled.querySelectorAll('.service-category-card')).toHaveLength(6);
+    expect(
+      [...compiled.querySelectorAll('.service-category-card h3')].map((heading) =>
+        heading.textContent?.trim(),
+      ),
+    ).toEqual([
+      'Balcony Grills',
+      'Window Grills',
+      'Staircase Grills',
+      'Balcony Safety Nets',
+      'Cricket Nets',
+      'Cloth Hangers',
+    ]);
+    expect(
+      [...compiled.querySelectorAll('.service-category-card img')].every((image) =>
+        image.getAttribute('alt')?.length,
+      ),
+    ).toBe(true);
+  });
+
+  it('should render the shared footer with service-area and contact links', async () => {
+    const fixture = await renderApp();
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    expect(compiled.querySelector('app-footer')).not.toBeNull();
+    expect(compiled.querySelector('.footer-cta-link')?.getAttribute('href')).toBe('/contact');
+    expect(compiled.querySelector('.footer-contact a[href="tel:+917396203369"]')).not.toBeNull();
+    expect(compiled.querySelector('.footer-contact a[href="mailto:invisshield369@gmail.com"]')).not.toBeNull();
+    expect(
+      compiled.querySelector('.footer-locations a[href="/hyderabad/invisible-grills-in-gachibowli"]'),
+    ).not.toBeNull();
+    expect(compiled.querySelector('.footer-bottom')?.textContent).toContain(
+      `© ${new Date().getFullYear()} InvisShield`,
+    );
+  });
+
   it('should render the floating chatbot component', async () => {
     const fixture = await renderApp();
 
@@ -73,17 +137,85 @@ describe('App', () => {
     expect(compiled.querySelector('.site-drawer')).toBeNull();
     expect(compiled.querySelector('.welcome-section')).toBeNull();
     expect(compiled.querySelector('.location-hero h1')?.textContent).toContain('Gachibowli');
-    expect(compiled.querySelectorAll('.location-gallery img')).toHaveLength(4);
+    expect(compiled.querySelectorAll('.location-gallery img')).toHaveLength(
+      OUR_WORK_IMAGES.filter(({ location }) => location === 'Gochibowli').length,
+    );
   });
 
-  it('should show an automatic hero carousel without manual controls', async () => {
-    const fixture = await renderApp();
-    const compiled = fixture.nativeElement as HTMLElement;
+  it('should load the Why section on scroll and show the automatic hero carousel', async () => {
+    class ImmediateIntersectionObserver implements IntersectionObserver {
+      static observedTargets = 0;
+      readonly root: Element | Document | null = null;
+      readonly rootMargin = '';
+      readonly scrollMargin = '';
+      readonly thresholds: ReadonlyArray<number> = [];
 
-    expect(compiled.querySelector('.hero-copy h1')?.getAttribute('aria-label')).toBe(
-      'Open views. Added safety.',
-    );
-    expect(compiled.querySelector('.hero-carousel button')).toBeNull();
+      constructor(private readonly callback: IntersectionObserverCallback) {}
+
+      observe(target: Element): void {
+        ImmediateIntersectionObserver.observedTargets += 1;
+        const bounds = target.getBoundingClientRect();
+        this.callback(
+          [
+            {
+              boundingClientRect: bounds,
+              intersectionRatio: 1,
+              intersectionRect: bounds,
+              isIntersecting: true,
+              rootBounds: null,
+              target,
+              time: 0,
+            },
+          ],
+          this,
+        );
+      }
+
+      disconnect(): void {}
+
+      unobserve(): void {}
+
+      takeRecords(): IntersectionObserverEntry[] {
+        return [];
+      }
+    }
+
+    const observerDescriptor = Object.getOwnPropertyDescriptor(window, 'IntersectionObserver');
+    vi.stubGlobal('IntersectionObserver', ImmediateIntersectionObserver);
+    Object.defineProperty(window, 'IntersectionObserver', {
+      configurable: true,
+      value: ImmediateIntersectionObserver,
+    });
+    try {
+      const fixture = await renderApp();
+      const compiled = fixture.nativeElement as HTMLElement;
+
+      expect(compiled.querySelector('.why-section-placeholder')).not.toBeNull();
+      expect(ImmediateIntersectionObserver.observedTargets).toBeGreaterThan(0);
+      await vi.waitFor(() => {
+        fixture.detectChanges();
+        expect(compiled.querySelectorAll('.why-card')).toHaveLength(6);
+      });
+      expect(compiled.querySelector('.why-brain-hub')).not.toBeNull();
+      expect(compiled.querySelector('.why-project-photo')).toBeNull();
+      expect(compiled.querySelector('.hero-copy h1')?.getAttribute('aria-label')).toBe(
+        'Open views. Added safety.',
+      );
+      expect(compiled.querySelector('.hero-carousel button')).toBeNull();
+
+      compiled.querySelector<HTMLButtonElement>('.why-visit-banner button')?.click();
+      fixture.detectChanges();
+      expect(compiled.querySelector('[role="dialog"]')).not.toBeNull();
+      compiled.querySelector<HTMLButtonElement>('.cancel-button')?.click();
+      fixture.detectChanges();
+    } finally {
+      if (observerDescriptor) {
+        Object.defineProperty(window, 'IntersectionObserver', observerDescriptor);
+      } else {
+        Reflect.deleteProperty(window, 'IntersectionObserver');
+      }
+      vi.unstubAllGlobals();
+    }
   });
 
   it('should provide unique descriptions for each Hyderabad location', () => {
@@ -198,6 +330,10 @@ describe('App', () => {
     expect(compiled.querySelector('.works-page h1')?.textContent).toContain('Good work.');
     expect(compiled.querySelectorAll('.work-card')).toHaveLength(95);
     expect(compiled.querySelectorAll('.works-category-chip')).toHaveLength(7);
+    expect(compiled.querySelector('.work-card-context')?.textContent).toContain(
+      'Open views, with a more reassuring boundary.',
+    );
+    expect(compiled.querySelector('app-why-invis-shield')).toBeNull();
 
     const categoryFilters = [...compiled.querySelectorAll<HTMLButtonElement>('.works-category-chip')];
     const windowGrillsFilter = categoryFilters.find((button) =>
@@ -396,6 +532,32 @@ describe('App', () => {
         location.mapQuery,
       );
       expect(compiled.textContent).toContain(location.callout);
+    }
+  });
+
+  it('should show photos from each location folder on its location page', async () => {
+    const fixture = await renderApp();
+    const router = TestBed.inject(Router);
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    for (const location of HYDERABAD_LOCATIONS) {
+      const folderName = location.name === 'Gachibowli' ? 'Gochibowli' : location.name;
+      const expectedSources = OUR_WORK_IMAGES.filter(
+        (image) => image.location === folderName,
+      ).map(({ src }) => src);
+
+      await router.navigateByUrl(`/hyderabad/invisible-grills-in-${location.slug}`);
+      fixture.detectChanges();
+
+      const gallerySources = Array.from(
+        compiled.querySelectorAll<HTMLImageElement>('.location-gallery img'),
+        (image) => image.getAttribute('src'),
+      );
+
+      expect(gallerySources).toEqual(expectedSources);
+      expect(compiled.querySelector('.location-page .hero-image')?.getAttribute('src')).toBe(
+        expectedSources[0],
+      );
     }
   });
 

@@ -38,7 +38,13 @@
 }
 
 .work-card {
-  transition: transform 360ms cubic-bezier(0.2, 0.75, 0.25, 1);
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+  transition:
+    transform 520ms cubic-bezier(0.2, 0.85, 0.25, 1),
+    box-shadow 520ms ease,
+    border-color 300ms ease;
 }
 
 .work-card-image-wrap::after {
@@ -53,6 +59,30 @@
   );
   content: '';
   pointer-events: none;
+}
+
+.work-card-image-wrap::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 110%, rgb(34 173 83 / 36%), transparent 58%),
+    linear-gradient(180deg, transparent 48%, rgb(5 26 12 / 16%));
+  content: '';
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 450ms ease;
+}
+
+.work-card-image-wrap img {
+  transform: scale(1.015);
+  transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.work-card:focus-visible {
+  z-index: 2;
+  outline: 3px solid #39b768;
+  outline-offset: -3px;
 }
 
 .works-cta-orbit {
@@ -132,11 +162,13 @@
 @keyframes works-scroll-reveal {
   from {
     opacity: 0;
-    transform: translateY(34px) scale(0.96) rotateX(1.5deg);
+    filter: blur(8px);
+    transform: translateY(52px) scale(0.92) rotateX(7deg) rotateY(-3deg);
   }
 
   to {
     opacity: 1;
+    filter: blur(0);
     transform: translateY(0) scale(1) rotateX(0);
   }
 }
@@ -148,12 +180,34 @@
   }
 
   .work-card:hover {
-    transform: perspective(900px) translateY(-7px) rotateX(1.5deg) scale(1.01);
+    z-index: 2;
+    transform: perspective(1100px) translateY(-9px) rotateX(2.5deg) rotateY(-1deg) scale(1.018);
+    border-color: #77c98b;
+    box-shadow:
+      0 24px 48px rgb(10 54 25 / 25%),
+      0 0 0 1px rgb(73 194 104 / 38%);
   }
 
   .work-card:hover .work-card-image-wrap::after {
     transform: translateX(120%);
     transition: transform 850ms cubic-bezier(0.2, 0.65, 0.3, 1);
+  }
+
+  .work-card:hover .work-card-image-wrap::before,
+  .work-card:focus-visible .work-card-image-wrap::before {
+    opacity: 1;
+  }
+
+  .work-card:hover .work-card-image-wrap img,
+  .work-card:focus-visible .work-card-image-wrap img {
+    transform: scale(1.13) rotate(0.8deg);
+  }
+
+  .work-card:hover .work-card-arrow,
+  .work-card:focus-visible .work-card-arrow {
+    transform: rotate(45deg) scale(1.08);
+    background: #176f35;
+    color: #fff;
   }
 
   .lightbox-nav:hover,

@@ -116,12 +116,14 @@
                 [attr.loading]="i < 8 ? 'eager' : 'lazy'"
                 decoding="async"
               />
+              <span class="work-card-signal" aria-hidden="true"></span>
               <span class="work-card-view" aria-hidden="true">View photo <b>↗</b></span>
             </span>
             <span class="work-card-caption">
               <span>
                 <strong>{{ image.location }}</strong>
                 <small>{{ categoryLabels[image.category] }}</small>
+                <span class="work-card-context">{{ categoryDescription(image.category) }}</span>
               </span>
               <span class="work-card-arrow" aria-hidden="true">↗</span>
             </span>

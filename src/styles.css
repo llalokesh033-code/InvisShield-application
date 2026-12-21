@@ -1,5 +1,6 @@
 @import './app/about/about.css';
 @import './app/contact/contact.css';
+@import './app/home-content/home-categories.css';
 @import './app/our-works/our-works.css';
 
 * {
@@ -24,6 +25,59 @@ a {
   -webkit-tap-highlight-color: transparent;
 }
 
+.menu-button {
+  position: relative;
+  transition:
+    background 220ms ease,
+    transform 220ms ease;
+}
+
+.menu-button span {
+  position: absolute;
+  width: 23px;
+  height: 2px;
+  border-radius: 2px;
+  background: #09bd49;
+  transition:
+    transform 380ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 180ms ease,
+    width 220ms ease;
+}
+
+.menu-button span:nth-child(1) {
+  transform: translateY(-7px);
+}
+
+.menu-button span:nth-child(3) {
+  transform: translateY(7px);
+}
+
+.menu-button:hover {
+  background: #effaf2;
+}
+
+.menu-button:hover span {
+  width: 20px;
+}
+
+.menu-button.is-open span:nth-child(1) {
+  transform: rotate(45deg);
+}
+
+.menu-button.is-open span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0.2);
+}
+
+.menu-button.is-open span:nth-child(3) {
+  transform: rotate(-45deg);
+}
+
+.menu-button:focus-visible {
+  outline: 2px solid #078e39;
+  outline-offset: 3px;
+}
+
 .drawer-backdrop {
   position: fixed;
   z-index: 10;
@@ -33,6 +87,7 @@ a {
   border: 0;
   background: rgb(0 0 0 / 45%);
   cursor: pointer;
+  animation: drawer-backdrop-in 220ms ease-out both;
 }
 
 .site-drawer {
@@ -44,6 +99,7 @@ a {
   padding: 24px;
   background: #fff;
   box-shadow: 12px 0 36px rgb(0 0 0 / 12%);
+  animation: drawer-panel-in 360ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .drawer-heading {
@@ -52,13 +108,15 @@ a {
   align-items: center;
   justify-content: space-between;
   margin-bottom: 18px;
+  animation: drawer-item-in 360ms 50ms ease-out both;
 }
 
 .drawer-title {
   margin: 0 0 14px;
   color: #202020;
-  font-size: 23px;
-  font-weight: 700;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -0.035em;
 }
 
 .drawer-heading .drawer-title {
@@ -100,6 +158,54 @@ a {
   list-style: none;
 }
 
+.drawer-list li {
+  animation: drawer-item-in 380ms ease-out both;
+}
+
+.drawer-list li:nth-child(1) {
+  animation-delay: 80ms;
+}
+
+.drawer-list li:nth-child(2) {
+  animation-delay: 120ms;
+}
+
+.drawer-list li:nth-child(3) {
+  animation-delay: 160ms;
+}
+
+.drawer-list li:nth-child(4) {
+  animation-delay: 200ms;
+}
+
+.drawer-list li:nth-child(5) {
+  animation-delay: 240ms;
+}
+
+.drawer-list li:nth-child(6) {
+  animation-delay: 280ms;
+}
+
+.drawer-list li:nth-child(7) {
+  animation-delay: 320ms;
+}
+
+.drawer-list li:nth-child(8) {
+  animation-delay: 360ms;
+}
+
+.drawer-list li:nth-child(9) {
+  animation-delay: 400ms;
+}
+
+.drawer-list li:nth-child(10) {
+  animation-delay: 440ms;
+}
+
+.drawer-list li:nth-child(11) {
+  animation-delay: 480ms;
+}
+
 .drawer-link,
 .location-list a {
   display: flex;
@@ -109,11 +215,12 @@ a {
   justify-content: space-between;
   padding: 10px 12px;
   border: 0;
-  border-radius: 7px;
+  border-radius: 9px;
   background: transparent;
   color: #252525;
   font: inherit;
-  font-size: 17px;
+  font-size: 19px;
+  font-weight: 750;
   text-align: left;
   text-decoration: none;
   cursor: pointer;
@@ -126,12 +233,58 @@ a {
 }
 
 .location-list a {
-  min-height: 44px;
-  font-size: 15px;
+  min-height: 46px;
+  font-size: 16px;
+  font-weight: 700;
 }
 
 .mobile-contact-bar {
   display: none;
+}
+
+@keyframes drawer-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes drawer-panel-in {
+  from {
+    opacity: 0.75;
+    transform: translateX(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes drawer-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-button,
+  .menu-button span {
+    transition: none;
+  }
+
+  .drawer-backdrop,
+  .site-drawer,
+  .drawer-heading,
+  .drawer-list li {
+    animation: none;
+  }
 }
 
 .location-extra-sections {

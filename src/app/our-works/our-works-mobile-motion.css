@@ -1,0 +1,106 @@
+@keyframes works-mobile-scroll-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes works-mobile-signal-orbit {
+  to {
+    transform: rotate(360deg) translateX(30px);
+  }
+}
+
+@media (max-width: 640px) {
+  .work-card-image-wrap::before {
+    background:
+      radial-gradient(ellipse at 50% 110%, rgb(34 173 83 / 24%), transparent 58%),
+      linear-gradient(180deg, transparent 48%, rgb(5 26 12 / 16%)),
+      repeating-linear-gradient(
+        90deg,
+        transparent 0,
+        transparent 26px,
+        rgb(225 255 230 / 28%) 27px,
+        transparent 28px
+      );
+    opacity: 0.65;
+  }
+
+  .work-card-signal {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    left: 50%;
+    width: 7px;
+    height: 7px;
+    margin: -3.5px;
+    transform: rotate(0deg) translateX(30px);
+    border: 1px solid rgb(255 255 255 / 90%);
+    border-radius: 50%;
+    background: #83e79b;
+    box-shadow:
+      0 0 0 3px rgb(131 231 155 / 23%),
+      0 0 14px rgb(131 231 155 / 85%);
+    animation: works-mobile-signal-orbit 5s linear infinite;
+    pointer-events: none;
+  }
+
+  .work-card {
+    -webkit-tap-highlight-color: transparent;
+    transform-origin: center bottom;
+    transition:
+      box-shadow 180ms ease,
+      border-color 180ms ease;
+  }
+
+  .work-card:active {
+    border-color: #77c98b;
+    box-shadow:
+      0 12px 26px rgb(10 54 25 / 18%),
+      0 0 0 1px rgb(73 194 104 / 28%);
+  }
+
+  .work-card:active .work-card-image-wrap img {
+    transform: scale(1.055);
+  }
+
+  .work-card:active .work-card-arrow {
+    transform: rotate(45deg);
+    background: #176f35;
+    color: #fff;
+  }
+
+  .works-category-chip:active,
+  .works-primary-action:active,
+  .works-secondary-action:active {
+    transform: scale(0.97);
+  }
+}
+
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 40%) {
+  @media (max-width: 640px) {
+    .work-card {
+      animation-name: works-mobile-scroll-reveal;
+      animation-range: entry 0% entry 32%;
+      animation-duration: 700ms;
+    }
+  }
+}
+
+@media (max-width: 640px) and (prefers-reduced-motion: reduce) {
+  .work-card,
+  .work-card-image-wrap img,
+  .work-card-signal,
+  .work-card-arrow,
+  .works-category-chip,
+  .works-primary-action,
+  .works-secondary-action {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -273,7 +273,27 @@
 
 .value-back {
   transform: rotateY(180deg);
-  background: linear-gradient(145deg, #fff 0%, #f3fbf5 100%);
+  border-color: rgb(255 255 255 / 28%);
+  background: linear-gradient(145deg, #1d9a48 0%, #126b32 100%);
+}
+
+.value-back::before {
+  background: rgb(255 255 255 / 9%);
+}
+
+.value-back .value-label,
+.value-back .value-title,
+.value-back .value-detail {
+  color: #fff;
+}
+
+.value-back .value-detail {
+  color: rgb(255 255 255 / 86%);
+}
+
+.value-back .flip-hint,
+.value-back .flip-hint span {
+  color: rgb(255 255 255 / 78%);
 }
 
 .value-card:focus-visible {

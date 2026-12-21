@@ -1,0 +1,35 @@
+.why-card:nth-of-type(even) {
+  border-color: #176f35;
+  background: linear-gradient(145deg, #218d47 0%, #146b34 100%);
+  box-shadow: 0 12px 30px rgb(18 92 43 / 18%);
+}
+
+.why-card:nth-of-type(even) h3 {
+  color: #fff;
+}
+
+.why-card:nth-of-type(even) > p,
+.why-card:nth-of-type(even) ul {
+  color: rgb(255 255 255 / 82%);
+}
+
+.why-card:nth-of-type(even) li::before {
+  color: #c5f5ce;
+}
+
+.why-card:nth-of-type(even) .why-icon {
+  border-color: rgb(255 255 255 / 55%);
+  background: #fff;
+  color: #17743a;
+}
+
+.why-card:nth-of-type(even) .why-card-number {
+  border-color: rgb(255 255 255 / 45%);
+  background: rgb(255 255 255 / 14%);
+  color: #fff;
+}
+
+.why-card:nth-of-type(even) .why-message-tail {
+  background: #176f35;
+  filter: drop-shadow(1px 1px 0 #12592c);
+}

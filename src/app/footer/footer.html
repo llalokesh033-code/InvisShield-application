@@ -1,0 +1,72 @@
+<footer class="site-footer">
+  <div class="footer-inner">
+    <section class="footer-cta" aria-labelledby="footer-cta-title">
+      <div>
+        <p class="footer-kicker"><span></span> A LITTLE MORE PEACE OF MIND</p>
+        <h2 id="footer-cta-title">Keep the view.<br /><span>Add the reassurance.</span></h2>
+      </div>
+      <a class="footer-cta-link" routerLink="/contact">
+        Plan your free site visit <span aria-hidden="true">↗</span>
+      </a>
+      <span class="footer-cta-orbit" aria-hidden="true"></span>
+    </section>
+
+    <div class="footer-main">
+      <section class="footer-brand-column" aria-label="About InvisShield">
+        <a class="footer-brand" routerLink="/" aria-label="InvisShield home">
+          <svg class="footer-brand-mark" viewBox="0 0 76 88" aria-hidden="true">
+            <path d="M7 39 38 8l31 31v37H48V53a10 10 0 0 0-20 0v13a20 20 0 0 0 40 0" />
+          </svg>
+          <span>
+            <strong>InvisShield</strong>
+            <small>INVISIBLE GRILLES</small>
+          </span>
+        </a>
+        <p>
+          Thoughtful safety solutions for Hyderabad homes, designed to keep everyday views open.
+        </p>
+        <span class="footer-location"><span aria-hidden="true">⌖</span> Proudly serving Hyderabad</span>
+      </section>
+
+      <nav class="footer-links" aria-label="Explore InvisShield">
+        <h3>Explore</h3>
+        <a routerLink="/">Home</a>
+        <a routerLink="/our-works">Our works</a>
+        <a routerLink="/about">About us</a>
+        <a routerLink="/blog">Blog</a>
+        <a routerLink="/contact">Contact</a>
+      </nav>
+
+      <nav class="footer-locations" aria-label="Hyderabad service locations">
+        <h3>Find us around Hyderabad</h3>
+        <div>
+          @for (location of locations; track location.slug) {
+            <a [routerLink]="'/hyderabad/invisible-grills-in-' + location.slug">
+              {{ location.name }}
+            </a>
+          }
+        </div>
+      </nav>
+
+      <section class="footer-contact" aria-labelledby="footer-contact-title">
+        <h3 id="footer-contact-title">Let’s talk</h3>
+        <a href="tel:+917396203369">+91 73962 03369</a>
+        <a href="mailto:invisshield369@gmail.com">invisshield369@gmail.com</a>
+        <a
+          class="footer-whatsapp"
+          href="https://wa.me/917396203369"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Message us on WhatsApp <span aria-hidden="true">↗</span>
+        </a>
+      </section>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© {{ currentYear }} InvisShield. All rights reserved.</p>
+      <p>Made for safer homes and open views.</p>
+      <a href="#home">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>

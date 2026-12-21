@@ -1,4 +1,12 @@
-import { AfterViewInit, Component, ElementRef, OnDestroy, ViewChild, inject } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  OnDestroy,
+  ViewChild,
+  ViewContainerRef,
+  inject,
+} from '@angular/core';
 import { Router } from '@angular/router';
 import { HeroCarousel } from '../hero-carousel/hero-carousel';
 import { LocationContentService } from '../location-pages/location-content.service';
@@ -9,6 +17,12 @@ interface Builder {
   href: string;
   logo: string;
   darkBackground?: boolean;
+}
+
+interface ServiceCategory {
+  name: string;
+  image: string;
+  alt: string;
 }
 
 @Component({
@@ -24,6 +38,10 @@ export class HomeContent implements AfterViewInit, OnDestroy {
 
   protected readonly locationNames = this.locationContent.locations.map(({ name }) => name);
   protected isSiteVisitDialogOpen = false;
+  protected isWhySectionLoaded = false;
+  @ViewChild('whySectionPlaceholder') private whySectionPlaceholder?: ElementRef<HTMLElement>;
+  @ViewChild('whySectionOutlet', { read: ViewContainerRef })
+  private whySectionOutlet?: ViewContainerRef;
   protected readonly builders: Builder[] = [
     {
       name: 'Prestige Group',
@@ -78,12 +96,50 @@ export class HomeContent implements AfterViewInit, OnDestroy {
     },
   ];
 
+  protected readonly serviceCategories: ServiceCategory[] = [
+    {
+      name: 'Balcony Grills',
+      image: '/images/ourWork/Financial%20District/WhatsApp%20Image%202026-12-20%20at%2018.34.42.jpeg',
+      alt: 'Invisible grill installation on a high-rise balcony',
+    },
+    {
+      name: 'Window Grills',
+      image: '/images/ourWork/Financial%20District/WhatsApp%20Image%202026-12-20%20at%2018.35.40.jpeg',
+      alt: 'Invisible grill installation fitted to a window',
+    },
+    {
+      name: 'Staircase Grills',
+      image: '/images/ourWork/Financial%20District/WhatsApp%20Image%202026-12-20%20at%2018.35.41.jpeg',
+      alt: 'Invisible grill installation beside a staircase',
+    },
+    {
+      name: 'Balcony Safety Nets',
+      image: '/images/categories/balcony-safety-nets.svg',
+      alt: 'Illustration of a balcony protected with a safety net',
+    },
+    {
+      name: 'Cricket Nets',
+      image: '/images/categories/cricket-nets.svg',
+      alt: 'Illustration of a cricket practice net enclosure',
+    },
+    {
+      name: 'Cloth Hangers',
+      image: '/images/ourWork/Tellapur/WhatsApp%20Image%202026-12-20%20at%2018.35.07.jpeg',
+      alt: 'Retractable clothes hanger installed on a balcony',
+    },
+  ];
+
   protected readonly builderCopies = [false, true];
 
   private animationFrameId?: number;
   private lastFrameTime?: number;
+  private whySectionObserver?: IntersectionObserver;
+  private whySectionLoad?: Promise<void>;
+  private isDestroyed = false;
 
   ngAfterViewInit(): void {
+    this.observeWhySection();
+
     if (
       typeof window === 'undefined' ||
       typeof window.requestAnimationFrame !== 'function' ||
@@ -96,6 +152,9 @@ export class HomeContent implements AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.isDestroyed = true;
+    this.whySectionObserver?.disconnect();
+
     if (this.animationFrameId !== undefined && typeof window !== 'undefined') {
       window.cancelAnimationFrame(this.animationFrameId);
     }
@@ -104,6 +163,53 @@ export class HomeContent implements AfterViewInit, OnDestroy {
   protected cancelSiteVisit(): void {
     this.isSiteVisitDialogOpen = false;
     void this.router.navigateByUrl('/');
+  }
+
+  private observeWhySection(): void {
+    const placeholder = this.whySectionPlaceholder?.nativeElement;
+
+    if (!placeholder || typeof window === 'undefined') {
+      return;
+    }
+
+    if (typeof IntersectionObserver === 'undefined') {
+      void this.loadWhySection();
+      return;
+    }
+
+    this.whySectionObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries.some(({ isIntersecting }) => isIntersecting)) {
+          this.whySectionObserver?.disconnect();
+          this.whySectionObserver = undefined;
+          void this.loadWhySection();
+        }
+      },
+      { rootMargin: '550px 0px' },
+    );
+    this.whySectionObserver.observe(placeholder);
+  }
+
+  private loadWhySection(): Promise<void> {
+    this.whySectionLoad ??= import('./why-invis-shield/why-invis-shield').then(
+      ({ WhyInvisShield }) => {
+        if (this.isDestroyed) {
+          return;
+        }
+
+        if (!this.whySectionOutlet) {
+          throw new Error('Why section outlet is unavailable.');
+        }
+
+        const section = this.whySectionOutlet.createComponent(WhyInvisShield);
+        section.instance.visitRequested.subscribe(() => {
+          this.isSiteVisitDialogOpen = true;
+        });
+        this.isWhySectionLoaded = true;
+      },
+    );
+
+    return this.whySectionLoad;
   }
 
   private readonly scrollBuilders = (time: number): void => {
