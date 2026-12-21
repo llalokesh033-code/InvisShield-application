@@ -57,6 +57,7 @@ describe('App', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     const menuButton = compiled.querySelector<HTMLButtonElement>('.menu-button');
 
+    expect(menuButton?.querySelector('.menu-icon')).not.toBeNull();
     expect(menuButton?.getAttribute('aria-label')).toBe('Open menu');
     menuButton?.click();
     fixture.detectChanges();
@@ -67,6 +68,26 @@ describe('App', () => {
     fixture.detectChanges();
     expect(menuButton?.classList.contains('is-open')).toBe(false);
     expect(menuButton?.getAttribute('aria-label')).toBe('Open menu');
+  });
+
+  it('should open the drawer on hover and show phone and WhatsApp shortcuts', async () => {
+    const fixture = await renderApp();
+    const compiled = fixture.nativeElement as HTMLElement;
+    const menuButton = compiled.querySelector<HTMLButtonElement>('.menu-button');
+
+    menuButton?.dispatchEvent(new MouseEvent('mouseenter'));
+    fixture.detectChanges();
+    expect(compiled.querySelector('.site-drawer')).not.toBeNull();
+
+    menuButton?.click();
+    fixture.detectChanges();
+    expect(compiled.querySelector('.site-drawer')).not.toBeNull();
+
+    expect(compiled.querySelector('.drawer-contact-link[href="tel:+917396203369"]')).not.toBeNull();
+    expect(
+      compiled.querySelector('.drawer-contact-link[href="https://wa.me/917396203369"]'),
+    ).not.toBeNull();
+    expect(compiled.querySelectorAll('.drawer-contact-link svg')).toHaveLength(2);
   });
 
   it('should show all six solution categories after the premium builders section', async () => {
