@@ -24,9 +24,9 @@ interface HeroSlide {
 export class HeroCarousel implements AfterViewInit, OnDestroy {
   protected readonly slides: readonly HeroSlide[] = [
     {
-      image: '/images/hero/balcony-night-plant.png',
-      imageAlt: 'Balcony with invisible grilles overlooking the city at night',
-      imagePosition: 'center 52%',
+      image: '/images/ourWork/Financial%20District/WhatsApp%20Image%202026-12-20%20at%2018.36.05.jpeg',
+      imageAlt: 'Bright balcony with invisible grilles and a green city view',
+      imagePosition: 'center 54%',
       heading: 'Open views. Added safety.',
       headingWords: [
         { text: 'Open' },

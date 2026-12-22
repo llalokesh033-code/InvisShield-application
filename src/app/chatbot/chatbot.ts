@@ -80,11 +80,11 @@ export class Chatbot implements OnDestroy {
     const question = message.toLowerCase();
 
     if (/price|cost|quote|estimate/.test(question)) {
-      return 'Pricing depends on the size and layout of your space. Book a free site visit so our team can understand your requirements and provide an estimate.';
+      return 'Pricing depends on the size and layout of your space. Request a free measurement and quotation so our team can understand your requirements.';
     }
 
     if (/visit|appointment|book|schedule/.test(question)) {
-      return 'We can help arrange a free site visit in Hyderabad. Share your preferred time with our team to get started.';
+      return 'Our team can measure your space and prepare a quotation in Hyderabad. Contact us to arrange a convenient time.';
     }
 
     if (/balcony|window|grille|grill|invisible/.test(question)) {

@@ -5,6 +5,7 @@
 .welcome-section {
   padding: 34px 24px 42px;
   background: #fff8f5;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
   text-align: center;
 }
 
@@ -97,19 +98,23 @@ h1 {
 
 .site-visit-link {
   display: inline-flex;
-  min-height: 44px;
+  min-height: 48px;
   align-items: center;
   justify-content: center;
   gap: 10px;
   margin-top: 5px;
-  padding: 0 28px;
+  padding: 10px 24px;
   border: 0;
+  border-radius: 999px;
   background: #09bd49;
   color: #fff;
   font: inherit;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
   cursor: pointer;
+  transition:
+    background 160ms ease,
+    transform 160ms ease;
   transition:
     background 160ms ease,
     transform 160ms ease;

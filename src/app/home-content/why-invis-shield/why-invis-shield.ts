@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component } from '@angular/core';
 import { WhyInvisShieldCards } from './why-invis-shield-cards';
 
 @Component({
@@ -8,6 +8,4 @@ import { WhyInvisShieldCards } from './why-invis-shield-cards';
   templateUrl: './why-invis-shield.html',
   styleUrl: './why-invis-shield.css',
 })
-export class WhyInvisShield {
-  @Output() readonly visitRequested = new EventEmitter<void>();
-}
+export class WhyInvisShield {}

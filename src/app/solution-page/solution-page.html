@@ -1,0 +1,126 @@
+<article class="solution-page">
+  <section class="solution-hero" aria-labelledby="solution-title">
+    <img class="solution-hero-image" [src]="solution.image" [alt]="solution.alt" />
+    <div class="solution-hero-shade"></div>
+    <div class="solution-hero-content">
+      <a class="solution-back-link" routerLink="/">← Explore all solutions</a>
+      <p class="solution-eyebrow"><span></span> INVISSHIELD SOLUTIONS</p>
+      <h1 id="solution-title">{{ solution.name }}</h1>
+      <p>{{ solution.summary }}</p>
+      <button type="button" class="solution-primary-cta" (click)="openMeasurementDialog()">
+        Get Your Free Measurement &amp; Quotation
+        <span aria-hidden="true">↗</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="solution-section solution-description" aria-labelledby="solution-description-title">
+    <div class="solution-section-heading">
+      <p class="solution-section-kicker">01 / MADE TO FIT</p>
+      <h2 id="solution-description-title">A solution shaped around your space.</h2>
+    </div>
+    <p>{{ solution.description }}</p>
+  </section>
+
+  <section class="solution-section solution-installations" aria-labelledby="installation-title">
+    <div class="solution-section-heading">
+      <p class="solution-section-kicker">02 / FROM OUR PROJECTS</p>
+      <h2 id="installation-title">Installation photos</h2>
+      <p>Real project photos from our available installation gallery.</p>
+    </div>
+    @if (featuredPhotos.length) {
+      <div class="solution-photo-grid">
+        @for (photo of featuredPhotos; track photo.src; let index = $index) {
+          <figure [style.--photo-index]="index">
+            <img [src]="photo.src" [alt]="photo.alt" loading="lazy" decoding="async" />
+            <figcaption>{{ photo.location }}</figcaption>
+          </figure>
+        }
+      </div>
+    } @else {
+      <p class="solution-empty-state">
+        Installation photographs for this solution will be added when real project photos are
+        available.
+      </p>
+    }
+  </section>
+
+  <section class="solution-section solution-benefits" aria-labelledby="benefits-title">
+    <div class="solution-section-heading">
+      <p class="solution-section-kicker">03 / WHY IT WORKS</p>
+      <h2 id="benefits-title">Benefits &amp; features</h2>
+    </div>
+    <ul class="solution-benefit-list">
+      @for (benefit of solution.benefits; track benefit; let index = $index) {
+        <li [style.--benefit-index]="index">
+          <span aria-hidden="true">0{{ index + 1 }}</span>
+          <p>{{ benefit }}</p>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section class="solution-section solution-specifications" aria-labelledby="specifications-title">
+    <div class="solution-section-heading">
+      <p class="solution-section-kicker">04 / DETAILS THAT MATTER</p>
+      <h2 id="specifications-title">Available materials &amp; specifications</h2>
+      <p>Final choices are confirmed for your site and included in your quotation.</p>
+    </div>
+    <div class="solution-specification-grid">
+      @for (specification of solution.specifications; track specification.name) {
+        <article>
+          <span aria-hidden="true"></span>
+          <h3>{{ specification.name }}</h3>
+          <p>{{ specification.detail }}</p>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="solution-section solution-projects" aria-labelledby="projects-title">
+    <div class="solution-section-heading">
+      <p class="solution-section-kicker">05 / BUILT IN REAL HOMES</p>
+      <h2 id="projects-title">Installation projects</h2>
+      <p>Browse examples from the locations where this solution has been photographed.</p>
+    </div>
+    @if (projects.length) {
+      <div class="solution-project-grid">
+        @for (project of projects; track project.location) {
+          <figure>
+            <img [src]="project.src" [alt]="project.alt" loading="lazy" decoding="async" />
+            <figcaption>
+              <span>INVISSHIELD PROJECT</span>
+              <strong>{{ project.location }}</strong>
+            </figcaption>
+          </figure>
+        }
+      </div>
+      <a class="solution-project-link" routerLink="/our-works">
+        Explore all installation projects <span aria-hidden="true">↗</span>
+      </a>
+    } @else {
+      <p class="solution-empty-state">
+        Completed project photos for this solution will appear here as they become available.
+      </p>
+    }
+  </section>
+
+  <section class="solution-final-cta" aria-labelledby="solution-cta-title">
+    <p class="solution-section-kicker">06 / LET’S PLAN YOUR PROJECT</p>
+    <h2 id="solution-cta-title">A clearer quote starts with a proper measurement.</h2>
+    <p>Tell us about your space and our team will help you plan the next step.</p>
+    <button type="button" (click)="openMeasurementDialog()">
+      Get Your Free Measurement &amp; Quotation <span aria-hidden="true">↗</span>
+    </button>
+  </section>
+</article>
+
+@if (isMeasurementDialogOpen) {
+  <app-site-visit-dialog
+    [locations]="locationNames"
+    [selectedLocation]="''"
+    [selectedRequirement]="solution.name"
+    (cancelled)="closeMeasurementDialog()"
+    (submitted)="closeMeasurementDialog()"
+  />
+}

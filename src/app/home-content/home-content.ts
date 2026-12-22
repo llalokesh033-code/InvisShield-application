@@ -7,10 +7,11 @@ import {
   ViewContainerRef,
   inject,
 } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { HeroCarousel } from '../hero-carousel/hero-carousel';
 import { LocationContentService } from '../location-pages/location-content.service';
 import { SiteVisitDialog } from '../site-visit-dialog/site-visit-dialog';
+import { SERVICE_SOLUTIONS } from './service-solutions';
 
 interface Builder {
   name: string;
@@ -19,15 +20,9 @@ interface Builder {
   darkBackground?: boolean;
 }
 
-interface ServiceCategory {
-  name: string;
-  image: string;
-  alt: string;
-}
-
 @Component({
   selector: 'app-home-content',
-  imports: [HeroCarousel, SiteVisitDialog],
+  imports: [HeroCarousel, RouterLink, SiteVisitDialog],
   templateUrl: './home-content.html',
   styleUrl: './home-content.css',
 })
@@ -96,38 +91,21 @@ export class HomeContent implements AfterViewInit, OnDestroy {
     },
   ];
 
-  protected readonly serviceCategories: ServiceCategory[] = [
+  protected readonly serviceCategories = SERVICE_SOLUTIONS;
+  protected readonly videoHighlights = [
     {
-      name: 'Balcony Grills',
-      image: '/images/ourWork/Financial%20District/WhatsApp%20Image%202026-12-20%20at%2018.34.42.jpeg',
-      alt: 'Invisible grill installation on a high-rise balcony',
+      title: 'Balcony grill installation',
+      image:
+        '/images/ourWork/Financial%20District/WhatsApp%20Image%202026-12-20%20at%2018.35.42.jpeg',
+      alt: 'Invisible grill installation on a residential balcony',
     },
     {
-      name: 'Window Grills',
-      image: '/images/ourWork/Financial%20District/WhatsApp%20Image%202026-12-20%20at%2018.35.40.jpeg',
-      alt: 'Invisible grill installation fitted to a window',
+      title: 'Window grill installation',
+      image:
+        '/images/ourWork/Financial%20District/WhatsApp%20Image%202026-12-20%20at%2018.35.40.jpeg',
+      alt: 'Invisible grill system fitted to a residential window',
     },
-    {
-      name: 'Staircase Grills',
-      image: '/images/ourWork/Financial%20District/WhatsApp%20Image%202026-12-20%20at%2018.35.41.jpeg',
-      alt: 'Invisible grill installation beside a staircase',
-    },
-    {
-      name: 'Balcony Safety Nets',
-      image: '/images/categories/balcony-safety-nets.svg',
-      alt: 'Illustration of a balcony protected with a safety net',
-    },
-    {
-      name: 'Cricket Nets',
-      image: '/images/categories/cricket-nets.svg',
-      alt: 'Illustration of a cricket practice net enclosure',
-    },
-    {
-      name: 'Cloth Hangers',
-      image: '/images/ourWork/Tellapur/WhatsApp%20Image%202026-12-20%20at%2018.35.07.jpeg',
-      alt: 'Retractable clothes hanger installed on a balcony',
-    },
-  ];
+  ] as const;
 
   protected readonly builderCopies = [false, true];
 
@@ -202,9 +180,6 @@ export class HomeContent implements AfterViewInit, OnDestroy {
         }
 
         const section = this.whySectionOutlet.createComponent(WhyInvisShield);
-        section.instance.visitRequested.subscribe(() => {
-          this.isSiteVisitDialogOpen = true;
-        });
         this.isWhySectionLoaded = true;
       },
     );

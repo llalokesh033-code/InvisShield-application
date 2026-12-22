@@ -115,6 +115,36 @@ describe('App', () => {
         image.getAttribute('alt')?.length,
       ),
     ).toBe(true);
+    expect(compiled.querySelectorAll('.service-category-card[href^="/solutions/"]')).toHaveLength(6);
+    expect(compiled.querySelector('.service-categories')?.nextElementSibling?.classList.contains(
+      'why-section-placeholder',
+    )).toBe(true);
+  });
+
+  it('should render a solution page with project photos and a prefilled measurement request', async () => {
+    const fixture = await renderApp();
+    const router = TestBed.inject(Router);
+    await router.navigateByUrl('/solutions/window-grills');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('.solution-page h1')?.textContent).toContain('Window Invisible Grills');
+    expect(compiled.querySelector('#installation-title')?.textContent).toContain('Installation photos');
+    expect(compiled.querySelectorAll('.solution-photo-grid figure').length).toBeGreaterThan(0);
+    expect(compiled.querySelector('#benefits-title')).not.toBeNull();
+    expect(compiled.querySelector('#specifications-title')).not.toBeNull();
+    expect(compiled.querySelector('#projects-title')).not.toBeNull();
+
+    compiled.querySelector<HTMLButtonElement>('.solution-final-cta button')?.click();
+    fixture.detectChanges();
+    expect(compiled.querySelector('[role="dialog"]')?.textContent).toContain(
+      'Get Your Free Measurement & Quotation',
+    );
+    expect(compiled.querySelector<HTMLTextAreaElement>('textarea[name="requirement"]')?.value).toBe(
+      'Window Invisible Grills',
+    );
   });
 
   it('should render the shared footer with service-area and contact links', async () => {
@@ -224,11 +254,7 @@ describe('App', () => {
       );
       expect(compiled.querySelector('.hero-carousel button')).toBeNull();
 
-      compiled.querySelector<HTMLButtonElement>('.why-visit-banner button')?.click();
-      fixture.detectChanges();
-      expect(compiled.querySelector('[role="dialog"]')).not.toBeNull();
-      compiled.querySelector<HTMLButtonElement>('.cancel-button')?.click();
-      fixture.detectChanges();
+      expect(compiled.querySelector('.why-visit-banner')).toBeNull();
     } finally {
       if (observerDescriptor) {
         Object.defineProperty(window, 'IntersectionObserver', observerDescriptor);
@@ -425,7 +451,7 @@ describe('App', () => {
     expect(dialog).not.toBeNull();
     expect(compiled.querySelectorAll('select[name="location"] option')).toHaveLength(12);
     expect(locationSelect?.value).toBe('Manikonda');
-    expect(dialog?.textContent).toContain('Book a Free Site Visit');
+    expect(dialog?.textContent).toContain('Get Your Free Measurement & Quotation');
     expect(router.url).toBe('/hyderabad/invisible-grills-in-manikonda');
   });
 

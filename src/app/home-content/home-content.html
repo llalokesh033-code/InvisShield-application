@@ -19,14 +19,15 @@
       safety layer while keeping your space feeling open.
     </p>
     <p class="welcome-copy">
-      Talk with our team about a solution for your home and book a free site visit in Hyderabad.
+      Talk with our team about a solution for your home and get a free measurement and quotation
+      in Hyderabad.
     </p>
     <button
       class="site-visit-link"
       type="button"
       (click)="isSiteVisitDialogOpen = true"
     >
-      Book a Free Site Visit
+      Get Your Free Measurement &amp; Quotation
       <svg viewBox="0 0 20 20" aria-hidden="true">
         <path d="M4 10h11M10 5l5 5-5 5" />
       </svg>
@@ -43,14 +44,6 @@
     (submitted)="isSiteVisitDialogOpen = false"
   />
 }
-
-<div
-  #whySectionPlaceholder
-  class="why-section-placeholder"
-  [hidden]="isWhySectionLoaded"
-  aria-hidden="true"
-></div>
-<ng-container #whySectionOutlet />
 
 <section class="builders-section" aria-labelledby="builders-heading">
   <div class="builders-content">
@@ -99,14 +92,21 @@
 
 <section class="service-categories" aria-labelledby="service-categories-heading">
   <div class="service-categories-content">
-    <p class="service-categories-eyebrow">Designed for your space</p>
-    <h2 id="service-categories-heading">Explore our solutions</h2>
+    <div class="service-categories-title">
+      <span aria-hidden="true"></span>
+      <h2 id="service-categories-heading">Our Services</h2>
+      <span aria-hidden="true"></span>
+    </div>
     <p class="service-categories-intro">
-      Thoughtful safety and utility solutions for balconies, windows, and everyday living.
+      Complete safety solutions for your home
     </p>
     <div class="service-category-grid">
       @for (category of serviceCategories; track category.name; let index = $index) {
-        <article class="service-category-card">
+        <a
+          class="service-category-card"
+          [routerLink]="'/solutions/' + category.slug"
+          [attr.aria-label]="'Explore ' + category.name"
+        >
           <div class="service-category-image">
             <img
               [src]="category.image"
@@ -116,11 +116,101 @@
               loading="lazy"
               decoding="async"
             />
-            <span class="service-category-number">{{ index + 1 }}</span>
+            <span class="service-category-number">0{{ index + 1 }}</span>
           </div>
-          <h3>{{ category.name }}</h3>
-        </article>
+          <div class="service-category-copy">
+            <span class="service-category-icon" aria-hidden="true">
+              @switch (category.icon) {
+                @case ('balcony') {
+                  <svg viewBox="0 0 48 48">
+                    <path d="M7 18h34M10 19v20m7-20v20m7-20v20m7-20v20m7-20v20M5 41h38M14 18V8h20v10" />
+                  </svg>
+                }
+                @case ('window') {
+                  <svg viewBox="0 0 48 48">
+                    <rect x="7" y="5" width="34" height="38" rx="2" />
+                    <path d="M24 5v38M7 24h34" />
+                  </svg>
+                }
+                @case ('staircase') {
+                  <svg viewBox="0 0 48 48">
+                    <path d="M7 41h34M9 40V30h9V20h10V10h11v30M12 34h4m6-10h4m6-10h4" />
+                  </svg>
+                }
+                @case ('safety-net') {
+                  <svg viewBox="0 0 48 48">
+                    <path d="M8 7v34h32V7M8 16h32M8 25h32M8 34h32M17 7v34m8-34v34m8-34v34" />
+                  </svg>
+                }
+                @case ('cricket-net') {
+                  <svg viewBox="0 0 48 48">
+                    <path d="M8 9v31h32V9M8 17h32M8 25h32M8 33h32M16 9v31m8-31v31m8-31v31" />
+                    <path d="m31 11 7 7-14 14-4-4z" />
+                  </svg>
+                }
+                @case ('hanger') {
+                  <svg viewBox="0 0 48 48">
+                    <path d="M24 8a6 6 0 0 1 6 6c0 3-3 4-5 6l-2 2M8 31l16-9 16 9-4 5H12zM12 36v5m8-5v5m8-5v5m8-5v5M7 42h34" />
+                  </svg>
+                }
+              }
+            </span>
+            <h3>{{ category.cardTitle }}</h3>
+            <span class="service-category-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
       }
+    </div>
+  </div>
+</section>
+
+<div
+  #whySectionPlaceholder
+  class="why-section-placeholder"
+  [hidden]="isWhySectionLoaded"
+  aria-hidden="true"
+></div>
+<ng-container #whySectionOutlet />
+
+<section class="home-proof-section" aria-labelledby="home-proof-title">
+  <div class="home-proof-content">
+    <p class="home-proof-eyebrow">SEE THE CARE UP CLOSE</p>
+    <h2 id="home-proof-title">Real spaces. Thoughtful work.</h2>
+    <div class="home-proof-grid">
+      <div class="home-video-grid" aria-label="Installation videos coming soon">
+        @for (video of videoHighlights; track video.title) {
+          <article class="home-video-card">
+            <img [src]="video.image" [alt]="video.alt" loading="lazy" decoding="async" />
+            <span class="home-video-shade"></span>
+            <span class="home-video-play" aria-hidden="true">▶</span>
+            <div class="home-video-caption">
+              <span>VIDEO COMING SOON</span>
+              <strong>{{ video.title }}</strong>
+            </div>
+          </article>
+        }
+      </div>
+
+      <article class="google-review-preview">
+        <div class="google-review-heading">
+          <span class="google-review-mark" aria-hidden="true">G</span>
+          <span>
+            <strong>Google review</strong>
+            <small>Preview — add verified review content</small>
+          </span>
+        </div>
+        <div class="google-review-stars" aria-hidden="true">★★★★★</div>
+        <blockquote>
+          Verified customer review text will appear here once supplied.
+        </blockquote>
+        <a
+          href="https://www.google.com/search?q=InvisShield+Grilles+Hyderabad+reviews"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Find InvisShield on Google <span aria-hidden="true">↗</span>
+        </a>
+      </article>
     </div>
   </div>
 </section>

@@ -105,7 +105,7 @@ export class SiteVisitDialog implements OnInit, AfterViewInit {
     }
 
     const message = [
-      'Hello InvisShield, I would like to book a free site visit.',
+      'Hello InvisShield, I would like to request a free measurement and quotation.',
       `Name: ${name?.trim()}`,
       `Age: ${age}`,
       `Location: ${location}`,
