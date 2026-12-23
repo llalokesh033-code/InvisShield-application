@@ -140,7 +140,7 @@ describe('App', () => {
     compiled.querySelector<HTMLButtonElement>('.solution-final-cta button')?.click();
     fixture.detectChanges();
     expect(compiled.querySelector('[role="dialog"]')?.textContent).toContain(
-      'Get Your Free Measurement & Quotation',
+      'Get Your Free Quotation',
     );
     expect(compiled.querySelector<HTMLTextAreaElement>('textarea[name="requirement"]')?.value).toBe(
       'Window Invisible Grills',
@@ -451,7 +451,7 @@ describe('App', () => {
     expect(dialog).not.toBeNull();
     expect(compiled.querySelectorAll('select[name="location"] option')).toHaveLength(12);
     expect(locationSelect?.value).toBe('Manikonda');
-    expect(dialog?.textContent).toContain('Get Your Free Measurement & Quotation');
+    expect(dialog?.textContent).toContain('Get Your Free Quotation');
     expect(router.url).toBe('/hyderabad/invisible-grills-in-manikonda');
   });
 

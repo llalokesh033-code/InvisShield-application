@@ -111,6 +111,15 @@ export class OurWorks {
     ).length;
   }
 
+  protected downloadFilename(image: OurWorkImage): string {
+    const filename = image.src.split('/').pop()?.split(/[?#]/)[0] ?? 'invisshield-project';
+    try {
+      return decodeURIComponent(filename);
+    } catch {
+      return filename;
+    }
+  }
+
   protected selectCategory(category: OurWorkCategoryId | 'all'): void {
     this.activeCategory = category;
     this.closeLightbox();

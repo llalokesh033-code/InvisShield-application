@@ -1,16 +1,29 @@
 <article class="solution-page">
+  <div class="solution-scroll-progress" aria-hidden="true"><span></span></div>
   <section class="solution-hero" aria-labelledby="solution-title">
     <img class="solution-hero-image" [src]="solution.image" [alt]="solution.alt" />
     <div class="solution-hero-shade"></div>
     <div class="solution-hero-content">
-      <a class="solution-back-link" routerLink="/">← Explore all solutions</a>
-      <p class="solution-eyebrow"><span></span> INVISSHIELD SOLUTIONS</p>
-      <h1 id="solution-title">{{ solution.name }}</h1>
-      <p>{{ solution.summary }}</p>
-      <button type="button" class="solution-primary-cta" (click)="openMeasurementDialog()">
-        Get Your Free Measurement &amp; Quotation
-        <span aria-hidden="true">↗</span>
-      </button>
+      <div class="solution-hero-copy">
+        <a class="solution-back-link" routerLink="/">← Explore all solutions</a>
+        <p class="solution-eyebrow"><span></span> {{ solution.name }}</p>
+        <h1 id="solution-title">Why {{ solution.name }}?</h1>
+        <div class="solution-hero-answers">
+          @for (benefit of solution.benefits; track benefit; let index = $index) {
+            <article>
+              <span aria-hidden="true">0{{ index + 1 }}</span>
+              <div>
+                <p>Answer</p>
+                <h2>{{ benefit }}</h2>
+              </div>
+            </article>
+          }
+        </div>
+        <button type="button" class="solution-primary-cta" (click)="openMeasurementDialog()">
+          Get Your Free Quotation
+          <span aria-hidden="true">↗</span>
+        </button>
+      </div>
     </div>
   </section>
 
@@ -45,20 +58,142 @@
     }
   </section>
 
-  <section class="solution-section solution-benefits" aria-labelledby="benefits-title">
-    <div class="solution-section-heading">
-      <p class="solution-section-kicker">03 / WHY IT WORKS</p>
-      <h2 id="benefits-title">Benefits &amp; features</h2>
-    </div>
-    <ul class="solution-benefit-list">
-      @for (benefit of solution.benefits; track benefit; let index = $index) {
-        <li [style.--benefit-index]="index">
-          <span aria-hidden="true">0{{ index + 1 }}</span>
-          <p>{{ benefit }}</p>
-        </li>
-      }
-    </ul>
-  </section>
+  @if (solution.id === 'balcony-grills' || solution.id === 'window-grills' || solution.id === 'staircase-grills') {
+    <section class="solution-section solution-comparison" aria-labelledby="comparison-title">
+      <div class="solution-section-heading">
+        <p class="solution-section-kicker">03 / SIDE-BY-SIDE DIFFERENCE</p>
+        <h2 id="comparison-title">Traditional MS grills vs invisible grills</h2>
+        <p>Both protect an opening, but they do it very differently.</p>
+      </div>
+      <div class="solution-comparison-table" role="table" aria-label="Comparison between invisible grills and traditional mild steel grills">
+        <div class="solution-comparison-row solution-comparison-head" role="row">
+          <div role="columnheader">Feature</div>
+          <div role="columnheader">Invisible grills</div>
+          <div role="columnheader">Traditional MS grills</div>
+        </div>
+        <div class="solution-comparison-row" role="row">
+          <div role="rowheader">View &amp; light</div>
+          <div>Almost unobstructed</div>
+          <div>Bars block part of the view</div>
+        </div>
+        <div class="solution-comparison-row" role="row">
+          <div role="rowheader">Child safety</div>
+          <div>Good when spacing and tension are right</div>
+          <div>Good, if the gaps are small enough</div>
+        </div>
+        <div class="solution-comparison-row" role="row">
+          <div role="rowheader">Rust &amp; repainting</div>
+          <div>Stainless cable — no painting</div>
+          <div>Needs repainting; rust stains walls</div>
+        </div>
+        <div class="solution-comparison-row" role="row">
+          <div role="rowheader">Look on the building</div>
+          <div>Minimal and modern</div>
+          <div>Heavy; can clash with the facade</div>
+        </div>
+        <div class="solution-comparison-row" role="row">
+          <div role="rowheader">Forced entry</div>
+          <div>Not designed as an anti-burglary barrier</div>
+          <div>A strong deterrent when well made</div>
+        </div>
+        <div class="solution-comparison-row" role="row">
+          <div role="rowheader">Weight on structure</div>
+          <div>Very light</div>
+          <div>Heavy</div>
+        </div>
+      </div>
+    </section>
+  }
+
+  @if (solution.id === 'balcony-safety-nets') {
+    <section class="solution-section solution-comparison" aria-labelledby="comparison-title">
+      <div class="solution-section-heading">
+        <p class="solution-section-kicker">03 / SIDE-BY-SIDE DIFFERENCE</p>
+        <h2 id="comparison-title">Balcony safety nets vs rigid balcony barriers</h2>
+        <p>Both can cover an opening, but the approach and finish are different.</p>
+      </div>
+      <div class="solution-comparison-table" role="table" aria-label="Comparison between balcony safety nets and rigid balcony barriers">
+        <div class="solution-comparison-row solution-comparison-head" role="row">
+          <div role="columnheader">Feature</div>
+          <div role="columnheader">Safety net</div>
+          <div role="columnheader">Rigid barrier</div>
+        </div>
+        @for (row of [
+          ['Primary feel', 'Flexible, lightweight barrier', 'Solid, fixed barrier'],
+          ['View & airflow', 'Usually less visually intrusive', 'Can depend on the bar or panel design'],
+          ['Coverage', 'Planned around the measured opening', 'Custom panel or grill layout'],
+          ['Maintenance', 'Inspect regularly for damage and tension', 'Check coatings, joints and fixings'],
+          ['Best consideration', 'Suitable where a net system is preferred', 'Suitable where a rigid barrier is preferred']
+        ]; track row[0]) {
+          <div class="solution-comparison-row" role="row">
+            <div role="rowheader">{{ row[0] }}</div>
+            <div>{{ row[1] }}</div>
+            <div>{{ row[2] }}</div>
+          </div>
+        }
+      </div>
+    </section>
+  }
+
+  @if (solution.id === 'cricket-nets') {
+    <section class="solution-section solution-comparison" aria-labelledby="comparison-title">
+      <div class="solution-section-heading">
+        <p class="solution-section-kicker">03 / SIDE-BY-SIDE DIFFERENCE</p>
+        <h2 id="comparison-title">Cricket practice nets vs open practice areas</h2>
+        <p>Consider the available space, ball control and setup before choosing.</p>
+      </div>
+      <div class="solution-comparison-table" role="table" aria-label="Comparison between cricket nets and open practice areas">
+        <div class="solution-comparison-row solution-comparison-head" role="row">
+          <div role="columnheader">Feature</div>
+          <div role="columnheader">Cricket net</div>
+          <div role="columnheader">Open practice area</div>
+        </div>
+        @for (row of [
+          ['Ball containment', 'Netting helps contain practice shots', 'Ball retrieval depends on the surrounding area'],
+          ['Space planning', 'Dimensions can be planned for the available site', 'Usually needs more clear open space'],
+          ['Practice repeatability', 'Defined, consistent practice enclosure', 'May vary with space and surroundings'],
+          ['Setup', 'Frame or fixing approach selected for the site', 'Minimal structure, but less defined boundaries'],
+          ['Consideration', 'Plan access, netting and support carefully', 'Check safety and ball travel around the area']
+        ]; track row[0]) {
+          <div class="solution-comparison-row" role="row">
+            <div role="rowheader">{{ row[0] }}</div>
+            <div>{{ row[1] }}</div>
+            <div>{{ row[2] }}</div>
+          </div>
+        }
+      </div>
+    </section>
+  }
+
+  @if (solution.id === 'cloth-hangers') {
+    <section class="solution-section solution-comparison" aria-labelledby="comparison-title">
+      <div class="solution-section-heading">
+        <p class="solution-section-kicker">03 / SIDE-BY-SIDE DIFFERENCE</p>
+        <h2 id="comparison-title">Ceiling or wall cloth hangers vs floor drying</h2>
+        <p>A useful comparison for balancing space, capacity and everyday convenience.</p>
+      </div>
+      <div class="solution-comparison-table" role="table" aria-label="Comparison between cloth hangers and floor drying">
+        <div class="solution-comparison-row solution-comparison-head" role="row">
+          <div role="columnheader">Feature</div>
+          <div role="columnheader">Mounted cloth hanger</div>
+          <div role="columnheader">Floor drying</div>
+        </div>
+        @for (row of [
+          ['Floor area', 'Keeps the floor area clear', 'Uses floor or stand space'],
+          ['Mounting', 'Requires suitable wall or ceiling support', 'Usually no permanent mounting'],
+          ['Capacity', 'Depends on hanger model and available span', 'Depends on rack or stand size'],
+          ['Convenience', 'Can be raised or lowered on suitable models', 'Items can be moved between locations'],
+          ['Planning', 'Check clearances and mounting surface', 'Check floor stability and available footprint']
+        ]; track row[0]) {
+          <div class="solution-comparison-row" role="row">
+            <div role="rowheader">{{ row[0] }}</div>
+            <div>{{ row[1] }}</div>
+            <div>{{ row[2] }}</div>
+          </div>
+        }
+      </div>
+    </section>
+  }
 
   <section class="solution-section solution-specifications" aria-labelledby="specifications-title">
     <div class="solution-section-heading">
@@ -77,42 +212,6 @@
     </div>
   </section>
 
-  <section class="solution-section solution-projects" aria-labelledby="projects-title">
-    <div class="solution-section-heading">
-      <p class="solution-section-kicker">05 / BUILT IN REAL HOMES</p>
-      <h2 id="projects-title">Installation projects</h2>
-      <p>Browse examples from the locations where this solution has been photographed.</p>
-    </div>
-    @if (projects.length) {
-      <div class="solution-project-grid">
-        @for (project of projects; track project.location) {
-          <figure>
-            <img [src]="project.src" [alt]="project.alt" loading="lazy" decoding="async" />
-            <figcaption>
-              <span>INVISSHIELD PROJECT</span>
-              <strong>{{ project.location }}</strong>
-            </figcaption>
-          </figure>
-        }
-      </div>
-      <a class="solution-project-link" routerLink="/our-works">
-        Explore all installation projects <span aria-hidden="true">↗</span>
-      </a>
-    } @else {
-      <p class="solution-empty-state">
-        Completed project photos for this solution will appear here as they become available.
-      </p>
-    }
-  </section>
-
-  <section class="solution-final-cta" aria-labelledby="solution-cta-title">
-    <p class="solution-section-kicker">06 / LET’S PLAN YOUR PROJECT</p>
-    <h2 id="solution-cta-title">A clearer quote starts with a proper measurement.</h2>
-    <p>Tell us about your space and our team will help you plan the next step.</p>
-    <button type="button" (click)="openMeasurementDialog()">
-      Get Your Free Measurement &amp; Quotation <span aria-hidden="true">↗</span>
-    </button>
-  </section>
 </article>
 
 @if (isMeasurementDialogOpen) {

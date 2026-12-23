@@ -89,8 +89,8 @@ export const SERVICE_SOLUTIONS: readonly ServiceSolution[] = [
     slug: 'balcony-safety-nets',
     name: 'Balcony Safety Nets',
     cardTitle: 'Balcony Safety Nets',
-    image: '/images/categories/balcony-safety-nets.svg',
-    alt: 'Illustration of a balcony opening protected by a safety net',
+    image: '/images/solutions/balcony-safety-net.png',
+    alt: 'Balcony covered with safety netting overlooking the city',
     summary: 'A net barrier planned to suit the opening, intended use, and fixing points.',
     description:
       'Balcony safety nets can be considered for openings where a net-style barrier is preferred. The area, mesh, edge support, and fixing method should be confirmed for the property and intended use before installation.',
@@ -120,8 +120,8 @@ export const SERVICE_SOLUTIONS: readonly ServiceSolution[] = [
     slug: 'cricket-nets',
     name: 'Cricket Nets',
     cardTitle: 'Cricket Nets',
-    image: '/images/categories/cricket-nets.svg',
-    alt: 'Illustration of an enclosed cricket practice net',
+    image: '/images/solutions/cricket-net.png',
+    alt: 'Cricket practice net installation',
     summary: 'A practice enclosure planned around your available space and playing needs.',
     description:
       'Cricket net installations are planned around the practice area, access, and surrounding structures. We can assess the space and discuss the netting and support arrangement before preparing a quotation.',

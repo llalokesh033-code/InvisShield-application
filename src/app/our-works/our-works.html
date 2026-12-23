@@ -15,7 +15,7 @@
             Explore our projects <span aria-hidden="true">↓</span>
           </a>
           <button class="works-secondary-action" type="button" (click)="openSiteVisitDialog()">
-            Get Your Free Measurement &amp; Quotation
+            Get Your Free Quotation
           </button>
         </div>
         <div class="works-proof">
@@ -58,17 +58,19 @@
         <h2 id="gallery-title">See what we’ve made possible.</h2>
         <p>Every space is different. Every installation is planned to fit.</p>
       </div>
-      <label class="location-filter">
-        <span aria-hidden="true">⌖</span>
-        <span class="visually-hidden">Filter by location</span>
-        <select [value]="activeLocation" (change)="setLocation($event)">
-          <option>All locations</option>
-          @for (location of locations; track location) {
-            <option [value]="location">{{ location }}</option>
-          }
-        </select>
-        <span class="filter-chevron" aria-hidden="true">⌄</span>
-      </label>
+      <div class="works-gallery-actions">
+        <label class="location-filter">
+          <span aria-hidden="true">⌖</span>
+          <span class="visually-hidden">Filter by location</span>
+          <select [value]="activeLocation" (change)="setLocation($event)">
+            <option>All locations</option>
+            @for (location of locations; track location) {
+              <option [value]="location">{{ location }}</option>
+            }
+          </select>
+          <span class="filter-chevron" aria-hidden="true">⌄</span>
+        </label>
+      </div>
     </div>
 
     <div class="works-category-row" role="group" aria-label="Filter projects by service">
@@ -102,32 +104,47 @@
     @if (visibleImages.length) {
       <div class="works-masonry">
         @for (image of visibleImages; track image.src; let i = $index) {
-          <button
+          <article
             class="work-card"
-            type="button"
             [style.animation-delay.ms]="(i % 8) * 40"
-            [attr.aria-label]="'View ' + image.alt"
-            (click)="openLightbox(image)"
           >
-            <span class="work-card-image-wrap">
-              <img
-                [src]="image.src"
-                [alt]="image.alt"
-                [attr.loading]="i < 8 ? 'eager' : 'lazy'"
-                decoding="async"
-              />
-              <span class="work-card-signal" aria-hidden="true"></span>
-              <span class="work-card-view" aria-hidden="true">View photo <b>↗</b></span>
-            </span>
-            <span class="work-card-caption">
-              <span>
-                <strong>{{ image.location }}</strong>
-                <small>{{ categoryLabels[image.category] }}</small>
-                <span class="work-card-context">{{ categoryDescription(image.category) }}</span>
+            <button
+              class="work-card-open"
+              type="button"
+              [attr.aria-label]="'View ' + image.alt"
+              (click)="openLightbox(image)"
+            >
+              <span class="work-card-image-wrap">
+                <img
+                  [src]="image.src"
+                  [alt]="image.alt"
+                  [attr.loading]="i < 8 ? 'eager' : 'lazy'"
+                  decoding="async"
+                />
+                <span class="work-card-signal" aria-hidden="true"></span>
+                <span class="work-card-view" aria-hidden="true">View photo <b>↗</b></span>
               </span>
-              <span class="work-card-arrow" aria-hidden="true">↗</span>
-            </span>
-          </button>
+              <span class="work-card-caption">
+                <span>
+                  <strong>{{ image.location }}</strong>
+                  <small>{{ categoryLabels[image.category] }}</small>
+                  <span class="work-card-context">{{ categoryDescription(image.category) }}</span>
+                </span>
+                <span class="work-card-arrow" aria-hidden="true">↗</span>
+              </span>
+            </button>
+            <a
+              class="work-card-download"
+              [href]="image.src"
+              [download]="downloadFilename(image)"
+              [attr.aria-label]="'Download ' + image.alt"
+              title="Download image"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14" />
+              </svg>
+            </a>
+          </article>
         }
       </div>
     } @else {
@@ -163,7 +180,7 @@
       <h2 id="works-cta-title">A safer home can still feel wide open.</h2>
       <p>Tell us what you’d like to protect. We’ll help you find a solution that fits.</p>
       <button type="button" (click)="openSiteVisitDialog()">
-        Get Your Free Measurement &amp; Quotation <span aria-hidden="true">↗</span>
+        Get Your Free Quotation <span aria-hidden="true">↗</span>
       </button>
     </div>
     <span class="works-cta-orbit works-cta-orbit-one" aria-hidden="true"></span>
