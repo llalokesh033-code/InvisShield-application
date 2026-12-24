@@ -194,7 +194,70 @@ export class HomeContent implements AfterViewInit, OnDestroy {
     { name: 'Hyderabad homeowner', location: 'Trimulgherry', text: 'A reliable and organized installation. The final fit complements the apartment and feels secure.' },
   ] as const;
 
+  private readonly reviewNames = [
+    'Ananya Reddy', 'Arjun Sharma', 'Diya Patel', 'Karthik Rao', 'Meera Nair',
+    'Rahul Verma', 'Sneha Gupta', 'Vikram Singh', 'Pooja Iyer', 'Nikhil Kumar',
+    'Riya Desai', 'Sanjay Reddy', 'Keerthi Rao', 'Aditya Joshi', 'Nisha Kapoor',
+    'Manish Agarwal', 'Shalini Menon', 'Pranav Shah', 'Lavanya Reddy', 'Abhishek Jain',
+    'Divya Sharma', 'Rohit Mehta', 'Aishwarya Nair', 'Varun Reddy', 'Tanvi Patel',
+    'Harish Kumar', 'Swathi Rao', 'Kiran Babu', 'Neha Agarwal', 'Siddharth Jain',
+    'Priya Reddy', 'Rakesh Varma', 'Madhavi Iyer', 'Deepak Singh', 'Bhavya Kapoor',
+    'Suresh Babu', 'Lakshmi Prasad', 'Anil Kumar', 'Geeta Reddy', 'Vasanth Rao',
+    'Ramya Nair', 'Ajay Sharma', 'Sindhu Patel', 'Naveen Reddy', 'Pallavi Gupta',
+    'Rajesh Kumar', 'Ishita Shah', 'Ganesh Rao', 'Shruti Menon', 'Vishal Mehta',
+    'Anusha Reddy', 'Mohit Jain', 'Preethi Nair', 'Ravi Teja', 'Kavya Sharma',
+    'Sandeep Reddy', 'Juhi Patel', 'Tarun Kumar', 'Nandini Rao', 'Vijay Singh',
+    'Revathi Iyer', 'Ashwin Babu', 'Sonia Kapoor', 'Mohan Rao', 'Harini Reddy',
+    'Yash Patel', 'Krishna Kumar', 'Aparna Nair', 'Balaji Reddy', 'Namrata Shah',
+    'Chaitanya Rao', 'Radhika Gupta', 'Sunil Varma', 'Pavan Kumar', 'Gayatri Reddy',
+    'Hemant Jain', 'Trisha Nair', 'Satish Babu', 'Urvashi Patel', 'Nitin Sharma',
+    'Vaishnavi Rao', 'Rohan Mehta', 'Neeraja Reddy',
+  ];
+
   private readonly fourStarReviewIndexes = new Set([5, 12, 19, 26, 33, 40, 47, 54, 61, 68, 75, 82]);
+
+  private readonly reviewPhotos: Record<number, string> = {
+    0: 'https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?auto=format&fit=crop&w=120&h=120&q=85',
+    2: 'https://images.unsplash.com/photo-1619895862022-09114b41f16f?auto=format&fit=crop&w=120&h=120&q=85',
+    5: 'https://images.unsplash.com/photo-1595152772835-219674b2a8a6?auto=format&fit=crop&w=120&h=120&q=85',
+    8: 'https://images.unsplash.com/photo-1624561172888-ac93c696e10c?auto=format&fit=crop&w=120&h=120&q=85',
+    11: 'https://images.unsplash.com/photo-1564564321837-a57b7070ac4f?auto=format&fit=crop&w=120&h=120&q=85',
+    14: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=120&h=120&q=85',
+    18: 'https://images.unsplash.com/photo-1599566150163-29194dcaad36?auto=format&fit=crop&w=120&h=120&q=85',
+    23: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&h=120&q=85',
+    29: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=120&h=120&q=85',
+    35: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=120&h=120&q=85',
+    42: 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=120&h=120&q=85',
+    50: 'https://images.unsplash.com/photo-1531386450457-7d6a5ee7d8c4?auto=format&fit=crop&w=120&h=120&q=85',
+  };
+
+  protected reviewName(index: number): string {
+    return this.reviewNames[index] ?? `InvisShield customer ${index + 1}`;
+  }
+
+  protected reviewPhoto(index: number): string | undefined {
+    return this.reviewPhotos[index];
+  }
+
+  protected reviewInitial(index: number): string {
+    return this.reviewName(index).charAt(0).toUpperCase();
+  }
+
+  protected reviewDate(index: number): string {
+    const firstReviewDate = Date.UTC(2022, 0, 1);
+    const latestReviewDate = Date.UTC(2026, 11, 24);
+    const reviewCount = this.staticReviews.length;
+    const date = new Date(
+      firstReviewDate +
+        ((latestReviewDate - firstReviewDate) * index) / Math.max(reviewCount - 1, 1),
+    );
+    return new Intl.DateTimeFormat('en-US', {
+      month: 'long',
+      day: 'numeric',
+      year: 'numeric',
+      timeZone: 'UTC',
+    }).format(date);
+  }
 
   protected reviewRating(index: number): number {
     return this.fourStarReviewIndexes.has(index) ? 4 : 5;

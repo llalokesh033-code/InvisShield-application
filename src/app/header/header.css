@@ -162,9 +162,10 @@
 
 .brand-tagline b {
   font-family: "Syne", Arial, sans-serif;
-  font-size: 10px;
+  font-size: 8px;
   font-weight: 700;
-  letter-spacing: 0.46em;
+  letter-spacing: 0.28em;
+  white-space: nowrap;
   animation: brand-tagline-text-loop 3.8s 180ms cubic-bezier(0.2, 0.75, 0.3, 1) infinite;
 }
 

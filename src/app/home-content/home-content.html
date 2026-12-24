@@ -221,16 +221,29 @@
         <div class="google-review-grid" tabindex="0" aria-label="Scrollable customer reviews">
           @for (review of staticReviews; track $index; let reviewIndex = $index) {
             <div class="google-review-card">
+              <div class="google-review-card-header">
+                @if (reviewPhoto(reviewIndex); as photo) {
+                  <img class="google-review-avatar" [src]="photo" [alt]="reviewName(reviewIndex)" referrerpolicy="no-referrer" />
+                } @else {
+                  <span class="google-review-avatar" aria-hidden="true">{{ reviewInitial(reviewIndex) }}</span>
+                }
+                <div class="google-review-author">
+                  <strong>{{ reviewName(reviewIndex) }}</strong>
+                  <span>{{ review.location }}, Hyderabad · {{ reviewDate(reviewIndex) }}</span>
+                </div>
+                <svg class="google-review-logo" viewBox="0 0 24 24" aria-label="Google">
+                  <path fill="#4285F4" d="M21.35 12.2c0-.71-.06-1.39-.18-2.05H12v3.88h5.25a4.49 4.49 0 0 1-1.95 2.95v2.45h3.16c1.85-1.7 2.89-4.21 2.89-7.23Z"/>
+                  <path fill="#34A853" d="M12 21.75c2.64 0 4.86-.87 6.46-2.37l-3.16-2.45c-.87.58-1.99.93-3.3.93-2.55 0-4.71-1.72-5.48-4.04H3.25v2.53A9.75 9.75 0 0 0 12 21.75Z"/>
+                  <path fill="#FBBC05" d="M6.52 13.82A5.87 5.87 0 0 1 6.21 12c0-.63.11-1.24.31-1.82V7.65H3.25A9.75 9.75 0 0 0 2.25 12c0 1.58.38 3.07 1 4.35l3.27-2.53Z"/>
+                  <path fill="#EA4335" d="M12 6.14c1.44 0 2.73.5 3.75 1.47l2.81-2.81A9.39 9.39 0 0 0 12 2.25a9.75 9.75 0 0 0-8.75 5.4l3.27 2.53C7.29 7.86 9.45 6.14 12 6.14Z"/>
+                </svg>
+              </div>
               <div class="google-review-stars" [attr.aria-label]="reviewAriaLabel(reviewIndex)">
                 @for (star of [1, 2, 3, 4, 5]; track star) {
                   <span [class.empty]="star > reviewRating(reviewIndex)" aria-hidden="true">★</span>
                 }
               </div>
               <blockquote>{{ review.text }}</blockquote>
-              <div class="google-review-author">
-                <strong>{{ review.name }}</strong>
-                <span>{{ review.location }}</span>
-              </div>
             </div>
           }
         </div>
