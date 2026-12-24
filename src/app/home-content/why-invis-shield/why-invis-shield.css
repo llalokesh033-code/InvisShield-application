@@ -61,6 +61,71 @@
   margin-top: 32px;
 }
 
+.why-expertise {
+  margin-top: 34px;
+  padding: 20px 22px 18px;
+  border: 1px solid #e1ebe3;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 12px 34px rgb(24 58 34 / 7%);
+  text-align: center;
+}
+
+.why-expertise h3 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin: 0 0 18px;
+  color: #126d32;
+  font-size: clamp(24px, 3.5vw, 38px);
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.why-expertise h3::before,
+.why-expertise h3::after {
+  width: clamp(55px, 10vw, 120px);
+  border-top: 2px solid #198342;
+  content: '';
+}
+
+.why-expertise-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.why-expertise-item {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: 1fr;
+  place-items: center;
+  gap: 7px;
+  min-height: 112px;
+  border-right: 1px solid #b8cbbb;
+  color: #126d32;
+}
+
+.why-expertise-item:last-child {
+  border-right: 0;
+}
+
+.why-expertise-item svg {
+  width: 46px;
+  height: 46px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.6;
+}
+
+.why-expertise-item strong {
+  color: #1b2d20;
+  font-size: 15px;
+  line-height: 1.05;
+}
+
 @keyframes why-heading-arrive {
   from {
     opacity: 0;
@@ -90,6 +155,32 @@
   .why-invis-shield {
     padding: 68px 19px;
   }
+
+  .why-expertise {
+    padding: 18px 14px 16px;
+  }
+
+  .why-expertise-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .why-expertise-item {
+    border-right: 1px solid #d0ddd2;
+    border-bottom: 1px solid #d0ddd2;
+  }
+
+  .why-expertise-item:nth-child(3) {
+    border-right: 0;
+  }
+
+  .why-expertise-item:nth-child(4),
+  .why-expertise-item:nth-child(5) {
+    border-bottom: 0;
+  }
+
+  .why-expertise-item:nth-child(5) {
+    grid-column: 2;
+  }
 }
 
 @media (max-width: 480px) {
@@ -100,6 +191,42 @@
 
   .why-heading h2 {
     font-size: clamp(28px, 8vw, 36px);
+  }
+
+  .why-expertise h3 {
+    gap: 10px;
+  }
+
+  .why-expertise h3::before,
+  .why-expertise h3::after {
+    width: 34px;
+  }
+
+  .why-expertise-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .why-expertise-item,
+  .why-expertise-item:nth-child(3),
+  .why-expertise-item:nth-child(5) {
+    grid-column: auto;
+    border-right: 1px solid #d0ddd2;
+  }
+
+  .why-expertise-item:nth-child(even) {
+    border-right: 0;
+  }
+
+  .why-expertise-item:nth-child(4) {
+    border-bottom: 1px solid #d0ddd2;
+  }
+
+  .why-expertise-item:last-child {
+    grid-column: 1 / -1;
+    width: 50%;
+    justify-self: center;
+    border-right: 0;
+    border-bottom: 0;
   }
 
 }

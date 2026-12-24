@@ -2,10 +2,17 @@
 
 <section class="welcome-section" aria-labelledby="welcome-heading">
   <div class="welcome-content">
-    <p class="eyebrow">Invisible Grilles in Hyderabad</p>
-    <h1 id="welcome-heading">Welcome to InvisShield</h1>
+    <h1 id="welcome-heading">Welcome to InvisShield, Invisible Grills in Hyderabad</h1>
     <div class="company-signature" aria-label="InvisShield Grilles">
       <svg viewBox="0 0 76 88" aria-hidden="true">
+        <defs>
+          <linearGradient id="welcome-brand-mark-finish" gradientUnits="userSpaceOnUse" x1="10" y1="8" x2="66" y2="80">
+            <stop offset="0" stop-color="#34383b" />
+            <stop offset=".58" stop-color="#34383b" />
+            <stop offset=".59" stop-color="#09bd49" />
+            <stop offset="1" stop-color="#09bd49" />
+          </linearGradient>
+        </defs>
         <path d="M7 39 38 8l31 31v37H48V53a10 10 0 0 0-20 0v13a20 20 0 0 0 40 0" />
       </svg>
       <span class="signature-copy">
@@ -14,9 +21,9 @@
       </span>
     </div>
     <p class="welcome-copy">
-      Enjoy open views and everyday peace of mind with InvisShield's custom invisible grilles.
-      Designed for balconies, windows, and high-rise homes, our grille solutions add a discreet
-      safety layer while keeping your space feeling open.
+      Enjoy open views and everyday peace of mind with InvisShield Grilles, 
+      offering premium invisible grills in Hyderabad. Designed for balcony invisible grills, 
+      windows invisible grills, and high-rise homes, our grille solutions add a discreet safety layer while keeping your space feeling open.
     </p>
     <p class="welcome-copy">
       Talk with our team about a solution for your home and get a free measurement and quotation
@@ -108,14 +115,16 @@
           [attr.aria-label]="'Explore ' + category.name"
         >
           <div class="service-category-image">
-            <img
-              [src]="category.image"
-              [alt]="category.alt"
-              width="640"
-              height="440"
-              loading="lazy"
-              decoding="async"
-            />
+            @for (image of [activeCategoryImage(category)]; track image) {
+              <img
+                [src]="image"
+                [alt]="category.alt"
+                width="640"
+                height="440"
+                loading="lazy"
+                decoding="async"
+              />
+            }
             <span class="service-category-number">0{{ index + 1 }}</span>
           </div>
           <div class="service-category-copy">
@@ -155,7 +164,10 @@
                 }
               }
             </span>
-            <h3>{{ category.cardTitle }}</h3>
+            <div class="service-category-text">
+              <h3>{{ category.cardTitle }}</h3>
+              <p>{{ category.cardDescription }}</p>
+            </div>
             <span class="service-category-arrow" aria-hidden="true">→</span>
           </div>
         </a>
@@ -177,14 +189,21 @@
     <p class="home-proof-eyebrow">SEE THE CARE UP CLOSE</p>
     <h2 id="home-proof-title">Real spaces. Thoughtful work.</h2>
     <div class="home-proof-grid">
-      <div class="home-video-grid" aria-label="Installation videos coming soon">
-        @for (video of videoHighlights; track video.title) {
+      <div class="home-video-grid" aria-label="InvisShield installation video">
+        @for (video of homeVideos; track video.src) {
           <article class="home-video-card">
-            <img [src]="video.image" [alt]="video.alt" loading="lazy" decoding="async" />
-            <span class="home-video-shade"></span>
-            <span class="home-video-play" aria-hidden="true">▶</span>
+            <video
+              [src]="video.src"
+              autoplay
+              muted
+              loop
+              playsinline
+              controls
+              preload="metadata"
+              [attr.aria-label]="video.title"
+            ></video>
             <div class="home-video-caption">
-              <span>VIDEO COMING SOON</span>
+              <span>INSTALLATION HIGHLIGHT</span>
               <strong>{{ video.title }}</strong>
             </div>
           </article>
@@ -195,21 +214,33 @@
         <div class="google-review-heading">
           <span class="google-review-mark" aria-hidden="true">G</span>
           <span>
-            <strong>Google review</strong>
-            <small>Preview — add verified review content</small>
+            <strong>Customer reviews <em>{{ staticReviews.length }}</em></strong>
           </span>
         </div>
-        <div class="google-review-stars" aria-hidden="true">★★★★★</div>
-        <blockquote>
-          Verified customer review text will appear here once supplied.
-        </blockquote>
-        <a
+        <p class="google-review-scroll-hint">Swipe or scroll to see more reviews</p>
+        <div class="google-review-grid" tabindex="0" aria-label="Scrollable customer reviews">
+          @for (review of staticReviews; track $index; let reviewIndex = $index) {
+            <div class="google-review-card">
+              <div class="google-review-stars" [attr.aria-label]="reviewAriaLabel(reviewIndex)">
+                @for (star of [1, 2, 3, 4, 5]; track star) {
+                  <span [class.empty]="star > reviewRating(reviewIndex)" aria-hidden="true">★</span>
+                }
+              </div>
+              <blockquote>{{ review.text }}</blockquote>
+              <div class="google-review-author">
+                <strong>{{ review.name }}</strong>
+                <span>{{ review.location }}</span>
+              </div>
+            </div>
+          }
+        </div>
+        <!-- <a
           href="https://www.google.com/search?q=InvisShield+Grilles+Hyderabad+reviews"
           target="_blank"
           rel="noopener noreferrer"
         >
           Find InvisShield on Google <span aria-hidden="true">↗</span>
-        </a>
+        </a> -->
       </article>
     </div>
   </div>

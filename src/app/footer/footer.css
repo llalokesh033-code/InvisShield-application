@@ -138,7 +138,7 @@
   width: 35px;
   height: 42px;
   fill: none;
-  stroke: #9de3a5;
+  stroke: url("#footer-brand-mark-finish");
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: 5;
@@ -149,16 +149,39 @@
   gap: 2px;
 }
 
-.footer-brand strong {
+.footer-brand-name {
+  display: block;
+  color: #d9dddf;
+  font-family: "Syne", "Arial Black", Arial, sans-serif;
   font-size: 19px;
-  letter-spacing: -0.045em;
+  font-weight: 800;
+  letter-spacing: -0.07em;
+  line-height: 0.82;
+  white-space: nowrap;
+}
+
+.footer-brand-name > span {
+  display: inline-block;
+  transform: scaleX(0.94);
+  transform-origin: right bottom;
+}
+
+.footer-brand-name b {
+  display: inline-block;
+  color: #09bd49;
+  letter-spacing: -0.075em;
+  transform: skewX(-7deg);
+  transform-origin: bottom left;
+  margin-left: 0.015em;
+  padding: 0 0.09em 0.06em 0.02em;
 }
 
 .footer-brand small {
+  font-family: "Syne", Arial, sans-serif;
   color: #9bc9a2;
   font-size: 8px;
   font-weight: 800;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.46em;
 }
 
 .footer-brand-column > p {

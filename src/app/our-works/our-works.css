@@ -3,6 +3,14 @@
   background: #f7faf7;
   color: #15291b;
   font-family: Arial, Helvetica, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.works-page img {
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .works-hero {
@@ -228,6 +236,7 @@
 }
 
 .collage-photo {
+  position: relative;
   min-width: 0;
   min-height: 0;
   overflow: hidden;
@@ -518,10 +527,12 @@
   width: 38px;
   height: 38px;
   place-items: center;
+  padding: 0;
   border: 1px solid rgb(255 255 255 / 45%);
   border-radius: 50%;
   background: rgb(12 35 19 / 78%);
   color: #fff;
+  cursor: pointer;
   backdrop-filter: blur(8px);
   transition: transform 180ms ease, background 180ms ease;
 }

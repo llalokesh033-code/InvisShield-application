@@ -71,6 +71,22 @@
     padding: 36px 2px 28px;
   }
 
+  .footer-brand-column {
+    grid-column: 1 / -1;
+  }
+
+  .footer-brand {
+    max-width: 100%;
+  }
+
+  .footer-brand-column > p {
+    max-width: 420px;
+  }
+
+  .footer-links {
+    padding-top: 4px;
+  }
+
   .footer-locations,
   .footer-contact {
     grid-column: 1 / -1;
@@ -96,6 +112,32 @@
 
   .footer-bottom p:nth-child(2) {
     display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-main {
+    gap: 26px 14px;
+  }
+
+  .footer-brand {
+    gap: 8px;
+  }
+
+  .footer-brand-mark {
+    flex: 0 0 auto;
+  }
+
+  .footer-brand-copy {
+    min-width: 0;
+  }
+
+  .footer-brand-name {
+    font-size: clamp(17px, 5.2vw, 20px);
+  }
+
+  .footer-brand small {
+    white-space: nowrap;
   }
 }
 

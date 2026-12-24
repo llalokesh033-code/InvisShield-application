@@ -120,6 +120,62 @@ export class OurWorks {
     }
   }
 
+  protected async downloadImage(image: OurWorkImage): Promise<void> {
+    try {
+      const response = await fetch(image.src);
+      if (!response.ok) {
+        throw new Error(`Unable to load image: ${response.status}`);
+      }
+
+      const sourceBlob = await response.blob();
+      const sourceUrl = URL.createObjectURL(sourceBlob);
+      const sourceImage = new Image();
+      sourceImage.src = sourceUrl;
+      await sourceImage.decode();
+
+      const canvas = document.createElement('canvas');
+      canvas.width = sourceImage.naturalWidth;
+      canvas.height = sourceImage.naturalHeight;
+      const context = canvas.getContext('2d');
+      if (!context) {
+        throw new Error('Canvas is unavailable');
+      }
+
+      context.drawImage(sourceImage, 0, 0);
+      const fontSize = Math.max(34, Math.round(canvas.width * 0.058));
+      const text = '© InvisShield';
+      context.font = `700 ${fontSize}px Arial, sans-serif`;
+      context.textAlign = 'center';
+      context.textBaseline = 'middle';
+
+      context.save();
+      context.translate(canvas.width * 0.5, canvas.height * 0.5);
+      context.rotate(-Math.atan2(canvas.height, canvas.width));
+      context.fillStyle = 'rgba(255, 255, 255, 0.34)';
+      context.shadowColor = 'rgba(0, 0, 0, 0.22)';
+      context.shadowBlur = Math.max(1, fontSize * 0.08);
+      context.fillText(text, 0, 0);
+      context.restore();
+
+      URL.revokeObjectURL(sourceUrl);
+      const outputBlob = await new Promise<Blob>((resolve, reject) => {
+        canvas.toBlob(
+          (blob) => (blob ? resolve(blob) : reject(new Error('Unable to create download'))),
+          'image/png',
+        );
+      });
+      const downloadUrl = URL.createObjectURL(outputBlob);
+      const link = document.createElement('a');
+      const baseName = this.downloadFilename(image).replace(/\.[^.]+$/, '') || 'invisshield-project';
+      link.href = downloadUrl;
+      link.download = `${baseName}-invisshield.png`;
+      link.click();
+      URL.revokeObjectURL(downloadUrl);
+    } catch {
+      window.open(image.src, '_blank', 'noopener,noreferrer');
+    }
+  }
+
   protected selectCategory(category: OurWorkCategoryId | 'all'): void {
     this.activeCategory = category;
     this.closeLightbox();
@@ -171,16 +227,40 @@ export class OurWorks {
 
   @HostListener('document:keydown', ['$event'])
   protected handleKeydown(event: KeyboardEvent): void {
-    if (!this.isLightboxOpen) {
+    const screenshotShortcut =
+      event.key === 'PrintScreen' ||
+      ((event.ctrlKey || event.metaKey) && ['s', 'p'].includes(event.key.toLowerCase())) ||
+      (event.metaKey && event.shiftKey && ['3', '4', '5', '6'].includes(event.key));
+
+    if (screenshotShortcut) {
+      event.preventDefault();
+      event.stopPropagation();
       return;
     }
 
-    if (event.key === 'Escape') {
+    if (this.isLightboxOpen && event.key === 'Escape') {
       this.closeLightbox();
-    } else if (event.key === 'ArrowLeft') {
+    } else if (this.isLightboxOpen && event.key === 'ArrowLeft') {
       this.moveLightbox(-1);
-    } else if (event.key === 'ArrowRight') {
+    } else if (this.isLightboxOpen && event.key === 'ArrowRight') {
       this.moveLightbox(1);
     }
+  }
+
+  @HostListener('document:contextmenu', ['$event'])
+  protected preventContextMenu(event: MouseEvent): void {
+    event.preventDefault();
+  }
+
+  @HostListener('document:dragstart', ['$event'])
+  protected preventDrag(event: DragEvent): void {
+    if (event.target instanceof HTMLImageElement) {
+      event.preventDefault();
+    }
+  }
+
+  @HostListener('document:copy', ['$event'])
+  protected preventCopy(event: ClipboardEvent): void {
+    event.preventDefault();
   }
 }

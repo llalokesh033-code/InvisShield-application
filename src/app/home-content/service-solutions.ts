@@ -5,7 +5,10 @@ export interface ServiceSolution {
   readonly slug: string;
   readonly name: string;
   readonly cardTitle: string;
+  readonly cardDescription: string;
+  readonly seoSentence: string;
   readonly image: string;
+  readonly galleryImages: readonly string[];
   readonly alt: string;
   readonly summary: string;
   readonly description: string;
@@ -35,7 +38,15 @@ export const SERVICE_SOLUTIONS: readonly ServiceSolution[] = [
     slug: 'balcony-grills',
     name: 'Balcony Invisible Grills',
     cardTitle: 'Balcony Grills',
+    cardDescription: 'Child Safety Invisible Grills in Hyderabad',
+    seoSentence: 'Choose Balcony Invisible Grills for a discreet, made-to-measure safety solution that keeps your balcony views open.',
     image: '/images/ourWork/Financial%20District/WhatsApp%20Image%202026-12-20%20at%2018.36.05.jpeg',
+    galleryImages: [
+      '/images/ourWork/Financial%20District/WhatsApp%20Image%202026-12-20%20at%2018.36.05.jpeg',
+      '/images/ourWork/Financial%20District/WhatsApp%20Image%202026-12-20%20at%2018.35.42.jpeg',
+      '/images/ourWork/Manikonda/WhatsApp%20Image%202026-12-20%20at%2018.35.50.jpeg',
+      '/images/ourWork/Narsingi/WhatsApp%20Image%202026-12-20%20at%2018.35.33.jpeg',
+    ],
     alt: 'Invisible grill cables fitted to a high-rise balcony',
     summary: 'A discreet cable barrier designed around your balcony and the view beyond it.',
     description:
@@ -53,7 +64,15 @@ export const SERVICE_SOLUTIONS: readonly ServiceSolution[] = [
     slug: 'window-grills',
     name: 'Window Invisible Grills',
     cardTitle: 'Window Grills',
+    cardDescription: 'Modern Window Invisible Grills',
+    seoSentence: 'Our Invisible Window Grills provide a slim, modern safety barrier while preserving natural light and clear window views.',
     image: '/images/ourWork/Financial%20District/WhatsApp%20Image%202026-12-20%20at%2018.35.40.jpeg',
+    galleryImages: [
+      '/images/ourWork/Financial%20District/WhatsApp%20Image%202026-12-20%20at%2018.35.40.jpeg',
+      '/images/ourWork/Narsingi/WhatsApp%20Image%202026-12-20%20at%2018.35.21.jpeg',
+      '/images/ourWork/Tellapur/WhatsApp%20Image%202026-12-20%20at%2018.34.45.jpeg',
+      '/images/ourWork/Kondapur/WhatsApp%20Image%202026-12-20%20at%2018.35.39.jpeg',
+    ],
     alt: 'Window opening protected with fine invisible grill cables',
     summary: 'A measured window-grill layout that keeps light and sightlines in focus.',
     description:
@@ -71,7 +90,15 @@ export const SERVICE_SOLUTIONS: readonly ServiceSolution[] = [
     slug: 'staircase-grills',
     name: 'Staircase Invisible Grills',
     cardTitle: 'Staircase Grills',
+    cardDescription: 'Safe & Stylish Staircase Invisible Grills',
+    seoSentence: 'Staircase Safety Grills offer a strong, streamlined barrier planned around your staircase layout and fixing surfaces.',
     image: '/images/ourWork/Financial%20District/WhatsApp%20Image%202026-12-20%20at%2018.35.41.jpeg',
+    galleryImages: [
+      '/images/ourWork/Financial%20District/WhatsApp%20Image%202026-12-20%20at%2018.35.41.jpeg',
+      '/images/ourWork/Tellapur/WhatsApp%20Image%202026-12-20%20at%2018.36.19.jpeg',
+      '/images/ourWork/Narsingi/WhatsApp%20Image%202026-12-20%20at%2018.34.51.jpeg',
+      '/images/ourWork/Miyapur/WhatsApp%20Image%202026-12-20%20at%2018.35.49.jpeg',
+    ],
     alt: 'Staircase fitted with a fine vertical invisible grill system',
     summary: 'A cable system planned for staircase edges, landings, and open gaps.',
     description:
@@ -89,7 +116,12 @@ export const SERVICE_SOLUTIONS: readonly ServiceSolution[] = [
     slug: 'balcony-safety-nets',
     name: 'Balcony Safety Nets',
     cardTitle: 'Balcony Safety Nets',
+    cardDescription: 'High Rise Apartments',
+    seoSentence: 'We provide Balcony Safety Nets Hyderabad homeowners can use for a measured net barrier suited to the balcony opening.',
     image: '/images/solutions/balcony-safety-net.png',
+    galleryImages: [
+      '/images/solutions/balcony-safety-net.png',
+    ],
     alt: 'Balcony covered with safety netting overlooking the city',
     summary: 'A net barrier planned to suit the opening, intended use, and fixing points.',
     description:
@@ -120,7 +152,12 @@ export const SERVICE_SOLUTIONS: readonly ServiceSolution[] = [
     slug: 'cricket-nets',
     name: 'Cricket Nets',
     cardTitle: 'Cricket Nets',
+    cardDescription: 'Professional Cricket Practice Nets',
+    seoSentence: 'Our Cricket Net Installation Hyderabad service plans the practice area, enclosure, support, and fixing details around your available space.',
     image: '/images/solutions/cricket-net.png',
+    galleryImages: [
+      '/images/solutions/cricket-net.png',
+    ],
     alt: 'Cricket practice net installation',
     summary: 'A practice enclosure planned around your available space and playing needs.',
     description:
@@ -151,7 +188,12 @@ export const SERVICE_SOLUTIONS: readonly ServiceSolution[] = [
     slug: 'cloth-hangers',
     name: 'Cloth Hangers',
     cardTitle: 'Cloth Hangers',
+    cardDescription: 'Smart & Durable Cloth Hangers',
+    seoSentence: 'Choose Ceiling Cloth Hangers Hyderabad residents can use to create a practical, durable drying area in balconies and utility spaces.',
     image: '/images/ourWork/Tellapur/WhatsApp%20Image%202026-12-20%20at%2018.35.07.jpeg',
+    galleryImages: [
+      '/images/ourWork/Tellapur/WhatsApp%20Image%202026-12-20%20at%2018.35.07.jpeg',
+    ],
     alt: 'Cloth hanger installation mounted in a residential balcony',
     summary: 'A practical ceiling or wall-mounted drying solution measured for your space.',
     description:

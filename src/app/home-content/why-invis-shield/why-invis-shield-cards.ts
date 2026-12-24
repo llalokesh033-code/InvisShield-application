@@ -27,36 +27,41 @@ export class WhyInvisShieldCards {
       description:
         'We explain the available options, materials, and installation plan before work begins.',
       icon: 'clarity',
+      details: ['Clear options before you decide'],
     },
     {
       title: 'A site visit that listens',
       description:
         'We assess your openings, understand your priorities, and recommend a suitable layout.',
       icon: 'visit',
+      details: ['Recommendations based on your space'],
     },
     {
       title: 'Materials chosen with care',
       description:
         'We discuss cable and fitting options for your space, use, and preferred finish.',
       icon: 'materials',
+      details: ['Options matched to your requirements'],
     },
     {
       title: 'Compare the complete solution',
       description: 'A quote is easier to compare when the details are clear:',
       icon: 'value',
-      details: ['Cable grade and thickness', 'Spacing and layout', 'Tracks, anchors, and fitting'],
+      details: ['Cable grade and thickness'],
     },
     {
       title: 'A promise you can check',
       description:
         'Know what is included, what to expect on installation day, and what gets checked at handover.',
       icon: 'promise',
+      details: ['What is included is confirmed'],
     },
     {
       title: 'Here from first visit to final fit',
       description:
         'Our team keeps you informed through measuring, planning, installation, and final inspection.',
       icon: 'care',
+      details: ['Support through measuring'],
     },
   ];
 }

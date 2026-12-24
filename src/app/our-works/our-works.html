@@ -133,17 +133,17 @@
                 <span class="work-card-arrow" aria-hidden="true">↗</span>
               </span>
             </button>
-            <a
+            <button
               class="work-card-download"
-              [href]="image.src"
-              [download]="downloadFilename(image)"
+              type="button"
               [attr.aria-label]="'Download ' + image.alt"
               title="Download image"
+              (click)="downloadImage(image)"
             >
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14" />
               </svg>
-            </a>
+            </button>
           </article>
         }
       </div>
