@@ -198,13 +198,31 @@
               muted
               loop
               playsinline
-              controls
               preload="metadata"
               [attr.aria-label]="video.title"
+              (error)="handleVideoError($event)"
             ></video>
-            <div class="home-video-caption">
-              <span>INSTALLATION HIGHLIGHT</span>
-              <strong>{{ video.title }}</strong>
+            <div class="home-video-brand-watermark" aria-hidden="true">
+              <svg class="home-video-brand-mark" viewBox="0 0 76 88">
+                <path d="M7 39 38 8l31 31v37H48V53a10 10 0 0 0-20 0v13a20 20 0 0 0 40 0" />
+              </svg>
+              <span class="home-video-brand-copy">
+                <b><span>Invis</span><strong>Shield</strong></b>
+                <small>© INVISIBLE GRILLES</small>
+              </span>
+            </div>
+            <div class="home-video-controls">
+              <button type="button" aria-label="Pause video" (click)="toggleVideo($event)">Ⅱ</button>
+              <button type="button" aria-label="Unmute video" (click)="toggleVideoMute($event)">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M11 5 6.7 8.5H3v7h3.7L11 19V5Zm4.2 3.1a5.5 5.5 0 0 1 0 7.8m2.8-10.6a9.3 9.3 0 0 1 0 13.4" />
+                </svg>
+              </button>
+              <button type="button" aria-label="View video fullscreen" (click)="toggleVideoFullscreen($event)">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M8 3H3v5M16 3h5v5M8 21H3v-5m13 5h5v-5" />
+                </svg>
+              </button>
             </div>
           </article>
         }

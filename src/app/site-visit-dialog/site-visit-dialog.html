@@ -61,16 +61,34 @@
 
         <label>
           <span>Location</span>
-          <select name="location" formControlName="location" required>
+          <select name="location" formControlName="location" required (change)="onLocationChange()">
             <option value="" disabled>Select a location</option>
             @for (location of locations; track location) {
               <option [value]="location">{{ location }}</option>
             }
+            <option value="Others">Others</option>
           </select>
           @if (form.controls.location.touched && form.controls.location.invalid) {
             <small class="field-error">Choose a location.</small>
           }
         </label>
+
+        @if (form.controls.location.value === 'Others') {
+          <label>
+            <span>Other location</span>
+            <input
+              type="text"
+              name="otherLocation"
+              formControlName="otherLocation"
+              maxlength="100"
+              placeholder="Enter your location"
+              required
+            />
+            @if (form.controls.otherLocation.touched && form.controls.otherLocation.invalid) {
+              <small class="field-error">Enter your location.</small>
+            }
+          </label>
+        }
 
         <label>
           <span>Phone number</span>

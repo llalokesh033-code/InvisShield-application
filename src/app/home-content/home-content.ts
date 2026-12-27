@@ -13,6 +13,7 @@ import { HeroCarousel } from '../hero-carousel/hero-carousel';
 import { LocationContentService } from '../location-pages/location-content.service';
 import { SiteVisitDialog } from '../site-visit-dialog/site-visit-dialog';
 import { SERVICE_SOLUTIONS } from './service-solutions';
+import { ErrorNotificationService } from '../shared/error-notification.service';
 
 interface Builder {
   name: string;
@@ -30,6 +31,7 @@ interface Builder {
 export class HomeContent implements AfterViewInit, OnDestroy {
   private readonly router = inject(Router);
   private readonly locationContent = inject(LocationContentService);
+  private readonly errorNotifications = inject(ErrorNotificationService);
   @ViewChild('builderCarousel') private builderCarousel?: ElementRef<HTMLElement>;
 
   protected readonly locationNames = this.locationContent.locations.map(({ name }) => name);
@@ -97,14 +99,6 @@ export class HomeContent implements AfterViewInit, OnDestroy {
     {
       src: '/videos/README.mp4',
       title: 'InvisShield Grilles',
-    },
-    {
-      src: '/videos/video-2.mp4',
-      title: 'Installation highlight',
-    },
-    {
-      src: '/videos/video-3.mp4',
-      title: 'Installation highlight',
     },
   ] as const;
 
@@ -276,9 +270,16 @@ export class HomeContent implements AfterViewInit, OnDestroy {
   private categoryImageTimer?: number;
   private readonly categoryImageIndexes = signal<Record<string, number>>({});
   private isDestroyed = false;
+  private readonly handleVideoFullscreenChange = (): void => {
+    this.isVideoFullscreen.set(document.fullscreenElement !== null);
+  };
+  protected readonly isVideoFullscreen = signal(false);
 
   ngAfterViewInit(): void {
     this.observeWhySection();
+    if (typeof document !== 'undefined') {
+      document.addEventListener('fullscreenchange', this.handleVideoFullscreenChange);
+    }
     if (typeof window !== 'undefined') {
       this.categoryImageTimer = window.setInterval(() => {
         const nextIndexes = { ...this.categoryImageIndexes() };
@@ -304,6 +305,9 @@ export class HomeContent implements AfterViewInit, OnDestroy {
   ngOnDestroy(): void {
     this.isDestroyed = true;
     this.whySectionObserver?.disconnect();
+    if (typeof document !== 'undefined') {
+      document.removeEventListener('fullscreenchange', this.handleVideoFullscreenChange);
+    }
 
     if (this.animationFrameId !== undefined && typeof window !== 'undefined') {
       window.cancelAnimationFrame(this.animationFrameId);
@@ -326,6 +330,61 @@ export class HomeContent implements AfterViewInit, OnDestroy {
     void this.router.navigateByUrl('/');
   }
 
+  protected toggleVideo(event: Event): void {
+    const button = event.currentTarget as HTMLButtonElement;
+    const video = button.closest('.home-video-card')?.querySelector('video');
+    if (!(video instanceof HTMLVideoElement)) return;
+
+    if (video.paused) {
+      void video.play().then(() => {
+        button.textContent = 'Ⅱ';
+        button.setAttribute('aria-label', 'Pause video');
+      }).catch(() => {
+        this.errorNotifications.show('This video could not be played. Please try again.');
+      });
+    } else {
+      video.pause();
+      button.textContent = '▶';
+      button.setAttribute('aria-label', 'Play video');
+    }
+  }
+
+  protected handleVideoError(event: Event): void {
+    const video = event.currentTarget as HTMLVideoElement;
+    if (video.error) {
+      this.errorNotifications.show('A video could not be loaded. Please refresh the page.');
+    }
+  }
+
+  protected toggleVideoMute(event: Event): void {
+    const button = event.currentTarget as HTMLButtonElement;
+    const video = button.closest('.home-video-card')?.querySelector('video');
+    if (!(video instanceof HTMLVideoElement)) return;
+
+    video.muted = !video.muted;
+    button.setAttribute('aria-label', video.muted ? 'Unmute video' : 'Mute video');
+  }
+
+  protected toggleVideoFullscreen(event: Event): void {
+    const button = event.currentTarget as HTMLButtonElement;
+    const card = button.closest('.home-video-card');
+    if (!(card instanceof HTMLElement)) return;
+
+    if (document.fullscreenElement === card) {
+      void document.exitFullscreen().catch(() => {
+        this.errorNotifications.show('Fullscreen could not be exited.');
+      });
+    } else if (document.fullscreenElement) {
+      void document.exitFullscreen()
+        .then(() => card.requestFullscreen())
+        .catch(() => this.errorNotifications.show('Fullscreen is not available in this browser.'));
+    } else {
+      void card.requestFullscreen().catch(() => {
+        this.errorNotifications.show('Fullscreen is not available in this browser.');
+      });
+    }
+  }
+
   private observeWhySection(): void {
     const placeholder = this.whySectionPlaceholder?.nativeElement;
 
@@ -334,7 +393,9 @@ export class HomeContent implements AfterViewInit, OnDestroy {
     }
 
     if (typeof IntersectionObserver === 'undefined') {
-      void this.loadWhySection();
+      void this.loadWhySection().catch(() => {
+        this.errorNotifications.show('Additional home content could not be loaded.');
+      });
       return;
     }
 
@@ -343,7 +404,9 @@ export class HomeContent implements AfterViewInit, OnDestroy {
         if (entries.some(({ isIntersecting }) => isIntersecting)) {
           this.whySectionObserver?.disconnect();
           this.whySectionObserver = undefined;
-          void this.loadWhySection();
+          void this.loadWhySection().catch(() => {
+            this.errorNotifications.show('Additional home content could not be loaded.');
+          });
         }
       },
       { rootMargin: '550px 0px' },

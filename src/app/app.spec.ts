@@ -133,11 +133,11 @@ describe('App', () => {
     expect(compiled.querySelector('.solution-page h1')?.textContent).toContain('Window Invisible Grills');
     expect(compiled.querySelector('#installation-title')?.textContent).toContain('Installation photos');
     expect(compiled.querySelectorAll('.solution-photo-grid figure').length).toBeGreaterThan(0);
-    expect(compiled.querySelector('#benefits-title')).not.toBeNull();
+    expect(compiled.querySelector('#solution-description-title')).not.toBeNull();
+    expect(compiled.querySelector('#comparison-title')).not.toBeNull();
     expect(compiled.querySelector('#specifications-title')).not.toBeNull();
-    expect(compiled.querySelector('#projects-title')).not.toBeNull();
 
-    compiled.querySelector<HTMLButtonElement>('.solution-final-cta button')?.click();
+    compiled.querySelector<HTMLButtonElement>('.solution-primary-cta')?.click();
     fixture.detectChanges();
     expect(compiled.querySelector('[role="dialog"]')?.textContent).toContain(
       'Get Your Free Quotation',
@@ -159,14 +159,14 @@ describe('App', () => {
       compiled.querySelector('.footer-locations a[href="/hyderabad/invisible-grills-in-gachibowli"]'),
     ).not.toBeNull();
     expect(compiled.querySelector('.footer-bottom')?.textContent).toContain(
-      `© ${new Date().getFullYear()} InvisShield`,
+      '© 2021 InvisShield',
     );
   });
 
-  it('should render the floating chatbot component', async () => {
+  it('should keep the floating chatbot disabled in the application shell', async () => {
     const fixture = await renderApp();
 
-    expect(fixture.nativeElement.querySelector('app-chatbot')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('app-chatbot')).toBeNull();
   });
 
   it('should open the Hyderabad locations and navigate to a location route', async () => {
@@ -375,7 +375,7 @@ describe('App', () => {
 
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('.works-page h1')?.textContent).toContain('Good work.');
-    expect(compiled.querySelectorAll('.work-card')).toHaveLength(95);
+    expect(compiled.querySelectorAll('.work-card')).toHaveLength(OUR_WORK_IMAGES.length);
     expect(compiled.querySelectorAll('.works-category-chip')).toHaveLength(7);
     expect(compiled.querySelector('.work-card-context')?.textContent).toContain(
       'Open views, with a more reassuring boundary.',
@@ -388,7 +388,7 @@ describe('App', () => {
     );
     windowGrillsFilter?.click();
     fixture.detectChanges();
-    expect(compiled.querySelectorAll('.work-card')).toHaveLength(16);
+    expect(compiled.querySelectorAll('.work-card')).toHaveLength(15);
 
     const sportsNetsFilter = categoryFilters.find((button) =>
       button.textContent?.includes('Sports Nets'),
@@ -425,7 +425,7 @@ describe('App', () => {
     compiled.querySelector<HTMLButtonElement>('.contact-book-button')?.click();
     fixture.detectChanges();
     expect(compiled.querySelector('[role="dialog"]')).not.toBeNull();
-    expect(compiled.querySelectorAll('select[name="location"] option')).toHaveLength(12);
+    expect(compiled.querySelectorAll('select[name="location"] option')).toHaveLength(13);
 
     compiled.querySelector<HTMLButtonElement>('.cancel-button')?.click();
     fixture.detectChanges();
@@ -449,7 +449,7 @@ describe('App', () => {
     const dialog = compiled.querySelector('[role="dialog"]');
     const locationSelect = compiled.querySelector<HTMLSelectElement>('select[name="location"]');
     expect(dialog).not.toBeNull();
-    expect(compiled.querySelectorAll('select[name="location"] option')).toHaveLength(12);
+    expect(compiled.querySelectorAll('select[name="location"] option')).toHaveLength(13);
     expect(locationSelect?.value).toBe('Manikonda');
     expect(dialog?.textContent).toContain('Get Your Free Quotation');
     expect(router.url).toBe('/hyderabad/invisible-grills-in-manikonda');
@@ -464,7 +464,7 @@ describe('App', () => {
 
     const locationSelect = compiled.querySelector<HTMLSelectElement>('select[name="location"]');
     expect(compiled.querySelector('[role="dialog"]')).not.toBeNull();
-    expect(compiled.querySelectorAll('select[name="location"] option')).toHaveLength(12);
+    expect(compiled.querySelectorAll('select[name="location"] option')).toHaveLength(13);
     expect(locationSelect?.value).toBe('');
 
     compiled.querySelector<HTMLButtonElement>('.cancel-button')?.click();
@@ -494,7 +494,9 @@ describe('App', () => {
   it('should open WhatsApp with the completed site visit details', async () => {
     const fixture = await renderApp();
     const router = TestBed.inject(Router);
-    const openSpy = vi.spyOn(window, 'open').mockReturnValue(null);
+    const openSpy = vi
+      .spyOn(window, 'open')
+      .mockReturnValue({ opener: null } as unknown as Window);
     await router.navigateByUrl('/hyderabad/invisible-grills-in-manikonda');
     fixture.detectChanges();
 

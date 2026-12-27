@@ -7,6 +7,7 @@ import {
   inject,
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
+import { ErrorNotificationService } from '../shared/error-notification.service';
 
 interface BloggerPost {
   title: string;
@@ -38,6 +39,7 @@ export class Blog implements OnInit {
   private readonly platformId = inject(PLATFORM_ID);
   private readonly ngZone = inject(NgZone);
   private readonly changeDetectorRef = inject(ChangeDetectorRef);
+  private readonly errorNotifications = inject(ErrorNotificationService);
   protected readonly bloggerUrl = 'https://invisshieldinvisblegrills.blogspot.com';
   protected isLoading = false;
   protected isLiveFeed = false;
@@ -59,7 +61,7 @@ export class Blog implements OnInit {
     const script = document.createElement('script');
     let settled = false;
 
-    const finish = () => {
+    const finish = (hasError = false) => {
       if (settled) {
         return;
       }
@@ -71,6 +73,9 @@ export class Blog implements OnInit {
         this.isLoading = false;
         this.changeDetectorRef.detectChanges();
       });
+      if (hasError) {
+        this.errorNotifications.show('The Blogger feed could not be loaded. Please try again later.');
+      }
     };
 
     browserWindow[callbackName] = (data: { feed?: { entry?: readonly FeedEntry[] } }) => {
@@ -94,8 +99,8 @@ export class Blog implements OnInit {
       script.remove();
     };
 
-    script.onerror = finish;
-    window.setTimeout(finish, 6000);
+    script.onerror = () => finish(true);
+    window.setTimeout(() => finish(true), 6000);
     script.src =
       `${this.bloggerUrl}/feeds/posts/default?alt=json-in-script&max-results=100&callback=${callbackName}`;
     document.head.append(script);

@@ -11,5 +11,4 @@ import { HYDERABAD_LOCATIONS } from '../location-pages/location-content.service'
 })
 export class Footer {
   protected readonly locations = HYDERABAD_LOCATIONS;
-  protected readonly currentYear = new Date().getFullYear();
 }

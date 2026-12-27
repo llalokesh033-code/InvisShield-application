@@ -8,8 +8,10 @@ import {
   OnInit,
   Output,
   ViewChild,
+  inject,
 } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { ErrorNotificationService } from '../shared/error-notification.service';
 
 @Component({
   selector: 'app-site-visit-dialog',
@@ -19,6 +21,7 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
   styleUrl: './site-visit-dialog.css',
 })
 export class SiteVisitDialog implements OnInit, AfterViewInit {
+  private readonly errorNotifications = inject(ErrorNotificationService);
   @Input({ required: true }) locations: readonly string[] = [];
   @Input({ required: true }) selectedLocation = '';
   @Input() selectedRequirement = '';
@@ -39,6 +42,10 @@ export class SiteVisitDialog implements OnInit, AfterViewInit {
       Validators.max(120),
     ]),
     location: new FormControl('', Validators.required),
+    otherLocation: new FormControl('', [
+      Validators.maxLength(100),
+      Validators.pattern(/^(?:\s*\S.*)?$/),
+    ]),
     requirement: new FormControl('', [
       Validators.required,
       Validators.maxLength(1000),
@@ -54,6 +61,29 @@ export class SiteVisitDialog implements OnInit, AfterViewInit {
   ngOnInit(): void {
     this.form.controls.location.setValue(this.selectedLocation);
     this.form.controls.requirement.setValue(this.selectedRequirement);
+    this.updateOtherLocationValidator();
+  }
+
+  protected onLocationChange(): void {
+    this.updateOtherLocationValidator();
+  }
+
+  private updateOtherLocationValidator(): void {
+    const otherLocation = this.form.controls.otherLocation;
+    if (this.form.controls.location.value === 'Others') {
+      otherLocation.setValidators([
+        Validators.required,
+        Validators.maxLength(100),
+        Validators.pattern(/\S/),
+      ]);
+    } else {
+      otherLocation.setValidators([
+        Validators.maxLength(100),
+        Validators.pattern(/^(?:\s*\S.*)?$/),
+      ]);
+      otherLocation.setValue('');
+    }
+    otherLocation.updateValueAndValidity();
   }
 
   ngAfterViewInit(): void {
@@ -97,7 +127,9 @@ export class SiteVisitDialog implements OnInit, AfterViewInit {
       return;
     }
 
-    const { name, age, location, requirement, phone } = this.form.getRawValue();
+    const { name, age, location, otherLocation, requirement, phone } = this.form.getRawValue();
+    const locationName =
+      location === 'Others' ? otherLocation?.trim() : location;
 
     if (age === null) {
       this.form.controls.age.markAsTouched();
@@ -108,14 +140,24 @@ export class SiteVisitDialog implements OnInit, AfterViewInit {
       'Hello InvisShield, I would like to request a free measurement and quotation.',
       `Name: ${name?.trim()}`,
       `Age: ${age}`,
-      `Location: ${location}`,
+      `Location: ${locationName}`,
       `Requirement: ${requirement?.trim()}`,
       `Phone number: ${phone?.trim()}`,
     ].join('\n');
     const whatsappUrl = `https://wa.me/917396203369?text=${encodeURIComponent(message)}`;
 
     if (typeof window !== 'undefined') {
-      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+      try {
+        const opened = window.open(whatsappUrl, '_blank');
+        if (!opened) {
+          this.errorNotifications.show('WhatsApp did not open. Allow pop-ups or use the phone link.');
+          return;
+        }
+        opened.opener = null;
+      } catch {
+        this.errorNotifications.show('Unable to open WhatsApp. Please try again or call us.');
+        return;
+      }
     }
 
     this.submitted.emit();

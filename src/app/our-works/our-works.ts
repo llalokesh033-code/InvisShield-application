@@ -1,6 +1,7 @@
 import { Component, HostListener, inject } from '@angular/core';
 import { LocationContentService } from '../location-pages/location-content.service';
 import { SiteVisitDialog } from '../site-visit-dialog/site-visit-dialog';
+import { ErrorNotificationService } from '../shared/error-notification.service';
 import { OUR_WORK_IMAGES, OurWorkCategoryId, OurWorkImage } from './our-works-images';
 
 interface ServiceCategory {
@@ -18,6 +19,7 @@ interface ServiceCategory {
   styleUrls: ['./our-works-motion.css', './our-works-mobile-motion.css'],
 })
 export class OurWorks {
+  private readonly errorNotifications = inject(ErrorNotificationService);
   private readonly locationContent = inject(LocationContentService);
 
   protected readonly images = OUR_WORK_IMAGES;
@@ -172,7 +174,12 @@ export class OurWorks {
       link.click();
       URL.revokeObjectURL(downloadUrl);
     } catch {
-      window.open(image.src, '_blank', 'noopener,noreferrer');
+      this.errorNotifications.show('The protected image download failed. Opening the original image instead.');
+      try {
+        window.open(image.src, '_blank');
+      } catch {
+        this.errorNotifications.show('Unable to open or download this image.');
+      }
     }
   }
 

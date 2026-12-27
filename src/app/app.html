@@ -3,4 +3,14 @@
   <router-outlet />
 </main>
 <app-footer />
+@if (errorMessage()) {
+  <div class="app-error-notification" role="alert" aria-live="assertive">
+    <span>{{ errorMessage() }}</span>
+    <div class="app-error-actions">
+      <button type="button" class="app-error-share app-error-whatsapp" (click)="shareErrorWhatsApp()">WhatsApp</button>
+      <button type="button" class="app-error-share app-error-email" (click)="shareErrorEmail()">Email</button>
+      <button type="button" aria-label="Dismiss notification" (click)="dismissError()">×</button>
+    </div>
+  </div>
+}
 <!-- <app-chatbot /> -->
