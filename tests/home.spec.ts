@@ -12,11 +12,11 @@ test('renders primary home content', async ({ page }) => {
 });
 
 test('renders video cards and branding watermark', async ({ page }) => {
-  const videoGrid = page.getByLabel('InvisShield installation video');
+  const videoGrid = page.getByLabel('InvisShield installation video', { exact: true });
   await expect(videoGrid).toBeVisible();
-  await expect(videoGrid.locator('video')).toHaveCount(1);
-  await expect(videoGrid.locator('.home-video-brand-watermark')).toHaveCount(1);
-  await expect(videoGrid.locator('.home-video-brand-copy')).toHaveCount(1);
+  await expect(videoGrid.locator('video')).toHaveCount(3);
+  await expect(videoGrid.locator('.home-video-brand-watermark')).toHaveCount(3);
+  await expect(videoGrid.locator('.home-video-brand-copy')).toHaveCount(3);
 });
 
 test('video play and mute controls work', async ({ page }) => {
@@ -33,8 +33,13 @@ test('video play and mute controls work', async ({ page }) => {
   await firstCard.getByRole('button', { name: 'Play video' }).click();
   await expect(firstCard.getByRole('button', { name: 'Pause video' })).toBeVisible();
 
-  await firstCard.getByRole('button', { name: 'Unmute video' }).click();
+  const soundButton = firstCard.getByRole('button', { name: 'Unmute video' });
+  const mutedIcon = await soundButton.locator('svg path').nth(1).getAttribute('d');
+  await soundButton.click();
   await expect(firstCard.getByRole('button', { name: 'Mute video' })).toBeVisible();
+  const soundOnIcon = await firstCard.locator('.home-video-controls button').nth(1)
+    .locator('svg path').nth(1).getAttribute('d');
+  expect(soundOnIcon).not.toBe(mutedIcon);
   await expect.poll(() => video.evaluate((element: HTMLVideoElement) => element.muted)).toBe(false);
 });
 

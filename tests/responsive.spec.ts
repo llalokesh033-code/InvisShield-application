@@ -15,7 +15,7 @@ test('mobile home layout and menu are usable', async ({ page }) => {
 
 test('mobile video grid remains accessible', async ({ page }) => {
   await page.goto('/');
-  const videoGrid = page.getByLabel('InvisShield installation video');
+  const videoGrid = page.getByLabel('InvisShield installation video', { exact: true });
   await expect(videoGrid).toBeVisible();
-  await expect(videoGrid.locator('video')).toHaveCount(1);
+  await expect(videoGrid.locator('video')).toHaveCount(3);
 });

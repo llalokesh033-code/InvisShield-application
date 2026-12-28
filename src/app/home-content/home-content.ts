@@ -97,8 +97,16 @@ export class HomeContent implements AfterViewInit, OnDestroy {
   protected readonly serviceCategories = SERVICE_SOLUTIONS;
   protected readonly homeVideos = [
     {
-      src: '/videos/README.mp4',
-      title: 'InvisShield Grilles',
+      src: '/videos/README1.MP4',
+      title: 'InvisShield installation video 1',
+    },
+    {
+      src: '/videos/README2.MP4',
+      title: 'InvisShield installation video 2',
+    },
+    {
+      src: '/videos/README3.MP4',
+      title: 'InvisShield installation video 3',
     },
   ] as const;
 
@@ -269,6 +277,7 @@ export class HomeContent implements AfterViewInit, OnDestroy {
   private whySectionLoad?: Promise<void>;
   private categoryImageTimer?: number;
   private readonly categoryImageIndexes = signal<Record<string, number>>({});
+  private readonly videoMutedStates = signal<Record<string, boolean>>({});
   private isDestroyed = false;
   private readonly handleVideoFullscreenChange = (): void => {
     this.isVideoFullscreen.set(document.fullscreenElement !== null);
@@ -362,7 +371,14 @@ export class HomeContent implements AfterViewInit, OnDestroy {
     if (!(video instanceof HTMLVideoElement)) return;
 
     video.muted = !video.muted;
-    button.setAttribute('aria-label', video.muted ? 'Unmute video' : 'Mute video');
+    const source = video.getAttribute('src');
+    if (source) {
+      this.videoMutedStates.update((states) => ({ ...states, [source]: video.muted }));
+    }
+  }
+
+  protected isVideoMuted(source: string): boolean {
+    return this.videoMutedStates()[source] ?? true;
   }
 
   protected toggleVideoFullscreen(event: Event): void {

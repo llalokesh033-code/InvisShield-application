@@ -213,9 +213,18 @@
             </div>
             <div class="home-video-controls">
               <button type="button" aria-label="Pause video" (click)="toggleVideo($event)">Ⅱ</button>
-              <button type="button" aria-label="Unmute video" (click)="toggleVideoMute($event)">
+              <button
+                type="button"
+                [attr.aria-label]="isVideoMuted(video.src) ? 'Unmute video' : 'Mute video'"
+                (click)="toggleVideoMute($event)"
+              >
                 <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M11 5 6.7 8.5H3v7h3.7L11 19V5Zm4.2 3.1a5.5 5.5 0 0 1 0 7.8m2.8-10.6a9.3 9.3 0 0 1 0 13.4" />
+                  <path d="M11 5 6.7 8.5H3v7h3.7L11 19V5Z" />
+                  @if (isVideoMuted(video.src)) {
+                    <path d="m16 9 5 6m0-6-5 6" />
+                  } @else {
+                    <path d="M15.2 8.1a5.5 5.5 0 0 1 0 7.8m2.8-10.6a9.3 9.3 0 0 1 0 13.4" />
+                  }
                 </svg>
               </button>
               <button type="button" aria-label="View video fullscreen" (click)="toggleVideoFullscreen($event)">
