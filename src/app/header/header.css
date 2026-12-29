@@ -33,6 +33,123 @@
   border-radius: 13px;
   background: #f4fbf6;
   cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.menu-button:hover {
+  border-color: #111;
+  background: #fff;
+  box-shadow: 0 3px 10px rgb(0 0 0 / 12%);
+  transform: translateY(-1px);
+}
+
+.menu-button:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 3px;
+}
+
+.menu-icon {
+  width: 29px;
+  height: 29px;
+  overflow: visible;
+}
+
+.menu-shield {
+  fill: none;
+  stroke: #111;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform-box: view-box;
+  transform-origin: 16px 16px;
+  transition:
+    opacity 260ms ease,
+    transform 260ms ease;
+  animation: menu-shield-pulse 3s ease-in-out infinite;
+}
+
+.menu-line {
+  fill: none;
+  stroke: #111;
+  stroke-width: 2.3;
+  stroke-linecap: round;
+  transform-box: view-box;
+  transform-origin: 16px 16px;
+  transition:
+    transform 260ms cubic-bezier(0.2, 0.75, 0.3, 1),
+    opacity 180ms ease;
+}
+
+.menu-line-top {
+  transform-origin: 16px 10.5px;
+  animation: menu-slat-top 2.4s ease-in-out infinite;
+}
+
+.menu-line-middle {
+  transform-origin: 16px 16px;
+}
+
+.menu-line-bottom {
+  transform-origin: 16px 21.5px;
+  animation: menu-slat-bottom 2.4s 200ms ease-in-out infinite;
+}
+
+.menu-button.is-open .menu-shield {
+  opacity: 0;
+  transform: scale(0.72) rotate(-24deg);
+}
+
+.menu-button.is-open .menu-line {
+  animation: none;
+}
+
+.menu-button.is-open .menu-line-top {
+  transform: translateY(5.5px) rotate(45deg);
+}
+
+.menu-button.is-open .menu-line-middle {
+  opacity: 0;
+  transform: scaleX(0.2);
+}
+
+.menu-button.is-open .menu-line-bottom {
+  transform: translateY(-5.5px) rotate(-45deg);
+}
+
+@keyframes menu-shield-pulse {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes menu-slat-top {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0);
+  }
+  50% {
+    transform: translateX(1px) rotate(5deg);
+  }
+}
+
+@keyframes menu-slat-bottom {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0);
+  }
+  50% {
+    transform: translateX(-1px) rotate(-5deg);
+  }
 }
 
 .brand {
@@ -52,7 +169,19 @@
   stroke-width: 8;
   stroke-linecap: round;
   stroke-linejoin: round;
-  filter: none;
+  filter: drop-shadow(0 2px 2px rgb(9 189 73 / 12%));
+  transform-origin: center;
+  animation: brand-mark-float 4s ease-in-out infinite;
+}
+
+.brand:hover .brand-mark {
+  filter: drop-shadow(0 3px 7px rgb(9 189 73 / 32%));
+  animation-duration: 1.5s;
+}
+
+.brand:hover .brand-name > span,
+.brand:hover .brand-name strong {
+  animation-duration: 2s;
 }
 
 .brand-copy {
@@ -136,12 +265,39 @@
   }
 }
 
+@keyframes brand-mark-float {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-2px) scale(1.025);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .brand-name > span,
   .brand-name strong,
   .brand-tagline i,
-  .brand-tagline b {
+  .brand-tagline b,
+  .brand-mark {
     animation: none;
+  }
+
+  .brand:hover .brand-name > span,
+  .brand:hover .brand-name strong {
+    animation-duration: inherit;
+  }
+
+  .menu-shield,
+  .menu-line {
+    animation: none;
+  }
+
+  .menu-shield,
+  .menu-line,
+  .menu-button {
+    transition: none;
   }
 }
 

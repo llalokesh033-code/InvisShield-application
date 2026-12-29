@@ -12,6 +12,9 @@
           [src]="slide.image"
           [alt]="slide.imageAlt"
           [style.object-position]="slide.imagePosition"
+          [attr.loading]="index === 0 ? 'eager' : 'lazy'"
+          [attr.fetchpriority]="index === activeSlideIndex() ? 'high' : 'auto'"
+          decoding="async"
         />
         <div class="hero-overlay"></div>
         <div class="hero-copy">

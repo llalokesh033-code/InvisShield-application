@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnDestroy, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { LocationContentService, LocationPageContent } from './location-content.service';
 import { SiteVisitDialog } from '../site-visit-dialog/site-visit-dialog';
@@ -12,16 +12,23 @@ function normalizeLocationName(name: string): string {
   return name.replace(/\s+/g, '').toLowerCase();
 }
 
+type LocationPageView = LocationPageContent & {
+  heroImage: string;
+  images: readonly { src: string; alt: string }[];
+};
+
 @Component({
   selector: 'app-location-landing',
   imports: [SiteVisitDialog],
   templateUrl: './location-landing.html',
   styleUrl: './location-landing.css',
 })
-export class LocationLanding {
+export class LocationLanding implements AfterViewInit, OnDestroy {
   private readonly route = inject(ActivatedRoute);
   private readonly content = inject(LocationContentService);
-  protected readonly location: LocationPageContent;
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private revealObserver?: IntersectionObserver;
+  protected readonly location: LocationPageView;
   protected readonly locationNames = this.content.locations.map(({ name }) => name);
   protected isSiteVisitDialogOpen = false;
 
@@ -53,6 +60,52 @@ export class LocationLanding {
       heroImage: projectImages[0].src,
       images: projectImages,
     };
+  }
+
+  ngAfterViewInit(): void {
+    if (
+      typeof window === 'undefined' ||
+      !('IntersectionObserver' in window) ||
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
+
+    const root = this.host.nativeElement.querySelector<HTMLElement>('.location-page');
+    if (!root) {
+      return;
+    }
+
+    const targets = root.querySelectorAll<HTMLElement>(
+      '.location-hero h1, .location-seo-sentence, .visit-banner, .location-description, ' +
+        '.location-gallery figure, .location-details, .location-extra-section, .location-final-callout',
+    );
+    if (!targets.length) {
+      return;
+    }
+
+    root.classList.add('location-motion-ready');
+    targets.forEach((target, index) => {
+      target.classList.add('location-motion-reveal');
+      target.style.setProperty('--location-reveal-delay', `${Math.min(index, 5) * 55}ms`);
+    });
+
+    this.revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('location-motion-visible');
+            this.revealObserver?.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
+    );
+    targets.forEach((target) => this.revealObserver?.observe(target));
+  }
+
+  ngOnDestroy(): void {
+    this.revealObserver?.disconnect();
   }
 
   protected cancelSiteVisit(): void {

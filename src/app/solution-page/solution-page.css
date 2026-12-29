@@ -341,6 +341,15 @@
   background: #20ae4b;
 }
 
+.motion-ready .solution-specification-grid span {
+  transform: scaleX(0.25);
+  transition: transform 760ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.motion-ready .solution-specification-grid .is-motion-visible span {
+  transform: scaleX(1);
+}
+
 .solution-specification-grid h3 {
   margin: 0 0 8px;
   color: #183922;
@@ -535,6 +544,11 @@
     transform 780ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+.solution-page.motion-ready .solution-specification-grid .motion-reveal {
+  transform: perspective(760px) rotateX(-22deg) translateY(58px) scale(0.84);
+  transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
 .solution-page.motion-ready .motion-reveal.is-motion-visible {
   opacity: 1;
   filter: blur(0);
@@ -545,20 +559,15 @@
   animation: none;
 }
 
-.solution-page.motion-ready .solution-photo-grid .motion-reveal:nth-child(2),
-.solution-page.motion-ready .solution-project-grid .motion-reveal:nth-child(2),
-.solution-page.motion-ready .solution-specification-grid .motion-reveal:nth-child(2) {
+.solution-page.motion-ready :is(.solution-photo-grid, .solution-project-grid, .solution-specification-grid) .motion-reveal:nth-child(2) {
   transition-delay: 90ms;
 }
 
-.solution-page.motion-ready .solution-photo-grid .motion-reveal:nth-child(3),
-.solution-page.motion-ready .solution-project-grid .motion-reveal:nth-child(3),
-.solution-page.motion-ready .solution-specification-grid .motion-reveal:nth-child(3) {
+.solution-page.motion-ready :is(.solution-photo-grid, .solution-project-grid, .solution-specification-grid) .motion-reveal:nth-child(3) {
   transition-delay: 180ms;
 }
 
-.solution-page.motion-ready .solution-photo-grid .motion-reveal:nth-child(4),
-.solution-page.motion-ready .solution-project-grid .motion-reveal:nth-child(4) {
+.solution-page.motion-ready :is(.solution-photo-grid, .solution-project-grid, .solution-specification-grid) .motion-reveal:nth-child(4) {
   transition-delay: 270ms;
 }
 
@@ -644,8 +653,12 @@
   }
 
   .solution-description {
-    grid-template-columns: 1fr;
-    gap: 23px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .solution-description > .solution-seo-sentence {
+    grid-column: 1;
   }
 
   .solution-photo-grid {

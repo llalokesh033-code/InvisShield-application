@@ -14,6 +14,7 @@ import { LocationContentService } from '../location-pages/location-content.servi
 import { SiteVisitDialog } from '../site-visit-dialog/site-visit-dialog';
 import { SERVICE_SOLUTIONS } from './service-solutions';
 import { ErrorNotificationService } from '../shared/error-notification.service';
+import { INSTALLATION_VIDEOS } from '../shared/installation-videos';
 
 interface Builder {
   name: string;
@@ -33,6 +34,7 @@ export class HomeContent implements AfterViewInit, OnDestroy {
   private readonly locationContent = inject(LocationContentService);
   private readonly errorNotifications = inject(ErrorNotificationService);
   @ViewChild('builderCarousel') private builderCarousel?: ElementRef<HTMLElement>;
+  @ViewChild('homeVideoGrid') private homeVideoGrid?: ElementRef<HTMLElement>;
 
   protected readonly locationNames = this.locationContent.locations.map(({ name }) => name);
   protected isSiteVisitDialogOpen = false;
@@ -95,20 +97,7 @@ export class HomeContent implements AfterViewInit, OnDestroy {
   ];
 
   protected readonly serviceCategories = SERVICE_SOLUTIONS;
-  protected readonly homeVideos = [
-    {
-      src: '/videos/README1.MP4',
-      title: 'InvisShield installation video 1',
-    },
-    {
-      src: '/videos/README2.MP4',
-      title: 'InvisShield installation video 2',
-    },
-    {
-      src: '/videos/README3.MP4',
-      title: 'InvisShield installation video 3',
-    },
-  ] as const;
+  protected readonly homeVideos = INSTALLATION_VIDEOS;
 
   protected readonly staticReviews = [
     { name: 'Hyderabad homeowner', location: 'Gachibowli', text: 'The balcony installation was neat and well planned. The team explained the options clearly and completed the work professionally.' },
@@ -274,10 +263,14 @@ export class HomeContent implements AfterViewInit, OnDestroy {
   private animationFrameId?: number;
   private lastFrameTime?: number;
   private whySectionObserver?: IntersectionObserver;
+  private builderCarouselObserver?: IntersectionObserver;
+  private videoPlaybackObserver?: IntersectionObserver;
   private whySectionLoad?: Promise<void>;
   private categoryImageTimer?: number;
   private readonly categoryImageIndexes = signal<Record<string, number>>({});
   private readonly videoMutedStates = signal<Record<string, boolean>>({});
+  private readonly videoPlayingStates = signal<Record<string, boolean>>({});
+  private readonly userSelectedAudioSource = signal<string | undefined>(undefined);
   private isDestroyed = false;
   private readonly handleVideoFullscreenChange = (): void => {
     this.isVideoFullscreen.set(document.fullscreenElement !== null);
@@ -286,6 +279,7 @@ export class HomeContent implements AfterViewInit, OnDestroy {
 
   ngAfterViewInit(): void {
     this.observeWhySection();
+    this.observeHomeVideos();
     if (typeof document !== 'undefined') {
       document.addEventListener('fullscreenchange', this.handleVideoFullscreenChange);
     }
@@ -300,20 +294,38 @@ export class HomeContent implements AfterViewInit, OnDestroy {
       }, 3200);
     }
 
-    if (
-      typeof window === 'undefined' ||
-      typeof window.requestAnimationFrame !== 'function' ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
+    if (typeof window === 'undefined' || typeof window.requestAnimationFrame !== 'function') {
       return;
     }
 
-    this.animationFrameId = window.requestAnimationFrame(this.scrollBuilders);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+
+    const carousel = this.builderCarousel?.nativeElement;
+    if (!carousel || typeof IntersectionObserver === 'undefined') {
+      this.animationFrameId = window.requestAnimationFrame(this.scrollBuilders);
+      return;
+    }
+
+    this.builderCarouselObserver = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && this.animationFrameId === undefined) {
+        this.lastFrameTime = undefined;
+        this.animationFrameId = window.requestAnimationFrame(this.scrollBuilders);
+      } else if (!entry.isIntersecting && this.animationFrameId !== undefined) {
+        window.cancelAnimationFrame(this.animationFrameId);
+        this.animationFrameId = undefined;
+        this.lastFrameTime = undefined;
+      }
+    });
+    this.builderCarouselObserver.observe(carousel);
   }
 
   ngOnDestroy(): void {
     this.isDestroyed = true;
     this.whySectionObserver?.disconnect();
+    this.builderCarouselObserver?.disconnect();
+    this.videoPlaybackObserver?.disconnect();
     if (typeof document !== 'undefined') {
       document.removeEventListener('fullscreenchange', this.handleVideoFullscreenChange);
     }
@@ -346,16 +358,28 @@ export class HomeContent implements AfterViewInit, OnDestroy {
 
     if (video.paused) {
       void video.play().then(() => {
-        button.textContent = 'Ⅱ';
-        button.setAttribute('aria-label', 'Pause video');
+        const source = video.getAttribute('src');
+        if (source) {
+          this.videoPlayingStates.update((states) => ({ ...states, [source]: true }));
+        }
       }).catch(() => {
+        const source = video.getAttribute('src');
+        if (source) {
+          this.videoPlayingStates.update((states) => ({ ...states, [source]: false }));
+        }
         this.errorNotifications.show('This video could not be played. Please try again.');
       });
     } else {
       video.pause();
-      button.textContent = '▶';
-      button.setAttribute('aria-label', 'Play video');
+      const source = video.getAttribute('src');
+      if (source) {
+        this.videoPlayingStates.update((states) => ({ ...states, [source]: false }));
+      }
     }
+  }
+
+  protected isVideoPlaying(source: string): boolean {
+    return this.videoPlayingStates()[source] ?? false;
   }
 
   protected handleVideoError(event: Event): void {
@@ -370,10 +394,30 @@ export class HomeContent implements AfterViewInit, OnDestroy {
     const video = button.closest('.home-video-card')?.querySelector('video');
     if (!(video instanceof HTMLVideoElement)) return;
 
-    video.muted = !video.muted;
+    const shouldUnmute = video.muted;
+    const grid = button.closest('.home-video-grid');
+    const mutedStates: Record<string, boolean> = {};
+
+    grid?.querySelectorAll('video').forEach((otherVideo) => {
+      const source = otherVideo.getAttribute('src');
+      if (!source) return;
+
+      otherVideo.muted = otherVideo === video ? !shouldUnmute : true;
+      mutedStates[source] = otherVideo.muted;
+    });
+
+    if (!grid) {
+      video.muted = !shouldUnmute;
+      const source = video.getAttribute('src');
+      if (source) mutedStates[source] = video.muted;
+    }
+
+    this.videoMutedStates.update((states) => ({ ...states, ...mutedStates }));
     const source = video.getAttribute('src');
-    if (source) {
-      this.videoMutedStates.update((states) => ({ ...states, [source]: video.muted }));
+    if (shouldUnmute && source) {
+      this.userSelectedAudioSource.set(source);
+    } else if (this.userSelectedAudioSource() === source) {
+      this.userSelectedAudioSource.set(undefined);
     }
   }
 
@@ -399,6 +443,50 @@ export class HomeContent implements AfterViewInit, OnDestroy {
         this.errorNotifications.show('Fullscreen is not available in this browser.');
       });
     }
+  }
+
+  private observeHomeVideos(): void {
+    const grid = this.homeVideoGrid?.nativeElement;
+    if (!grid || typeof IntersectionObserver === 'undefined') {
+      return;
+    }
+
+    this.videoPlaybackObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const video = entry.target.querySelector('video');
+          if (!(video instanceof HTMLVideoElement)) continue;
+
+          const source = video.getAttribute('src');
+          if (!source) continue;
+
+          if (entry.isIntersecting) {
+            if (this.userSelectedAudioSource() !== source) {
+              video.muted = true;
+              this.videoMutedStates.update((states) => ({ ...states, [source]: true }));
+            }
+            void video.play().then(() => {
+              this.videoPlayingStates.update((states) => ({ ...states, [source]: true }));
+            }).catch(() => {
+              this.videoPlayingStates.update((states) => ({ ...states, [source]: false }));
+            });
+          } else {
+            video.pause();
+            video.muted = true;
+            this.videoMutedStates.update((states) => ({ ...states, [source]: true }));
+            this.videoPlayingStates.update((states) => ({ ...states, [source]: false }));
+            if (this.userSelectedAudioSource() === source) {
+              this.userSelectedAudioSource.set(undefined);
+            }
+          }
+        }
+      },
+      { threshold: 0.35 },
+    );
+
+    grid.querySelectorAll('.home-video-card').forEach((card) => {
+      this.videoPlaybackObserver?.observe(card);
+    });
   }
 
   private observeWhySection(): void {

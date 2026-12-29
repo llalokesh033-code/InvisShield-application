@@ -24,6 +24,7 @@ const routes = [
   '/hyderabad/invisible-grills-in-narsingi',
   '/hyderabad/invisible-grills-in-nallagandla',
 ];
+const locationRoutes = routes.filter((route) => route.startsWith('/hyderabad/'));
 
 for (const route of routes) {
   test(`loads ${route} without application errors`, async ({ page }) => {
@@ -39,3 +40,28 @@ for (const route of routes) {
     expect(consoleErrors).toEqual([]);
   });
 }
+
+test('all location page project images load successfully', async ({ page }) => {
+  for (const route of locationRoutes) {
+    await page.goto(route, { waitUntil: 'domcontentloaded' });
+    const brokenImages = await page.locator('.location-page img').evaluateAll(async (images) => {
+      await Promise.all(
+        images.map(async (image) => {
+          const element = image as HTMLImageElement;
+          element.loading = 'eager';
+          try {
+            await element.decode();
+          } catch {
+            return;
+          }
+        }),
+      );
+      return images
+        .map((image) => image as HTMLImageElement)
+        .filter((image) => image.naturalWidth === 0)
+        .map((image) => image.currentSrc);
+    });
+
+    expect(brokenImages, `broken images on ${route}`).toEqual([]);
+  }
+});

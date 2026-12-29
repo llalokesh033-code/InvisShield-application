@@ -1,5 +1,28 @@
 import { test, expect } from '@playwright/test';
 
+test('menu icon is black and the brand mark animates', async ({ page }) => {
+  await page.goto('/');
+
+  const menuButton = page.getByRole('button', { name: 'Open menu' });
+  const menuLines = menuButton.locator('.menu-line');
+  const menuLine = menuButton.locator('.menu-line-top');
+  await expect(menuLines).toHaveCount(3);
+  await expect(menuButton.locator('.menu-shield')).toHaveCount(1);
+  await expect.poll(() =>
+    menuLine.evaluate((line) => getComputedStyle(line).stroke)
+  ).toBe('rgb(17, 17, 17)');
+  const menuShapes = await menuLines.evaluateAll((lines) =>
+    lines.map((line) => line.getAttribute('d'))
+  );
+  expect(new Set(menuShapes).size).toBe(3);
+  await expect.poll(() =>
+    page.locator('.brand-mark').evaluate((mark) => getComputedStyle(mark).animationName)
+  ).toContain('brand-mark-float');
+
+  await menuButton.click();
+  await expect(page.locator('.menu-button')).toHaveClass(/is-open/);
+});
+
 test('main drawer navigation reaches primary pages', async ({ page }) => {
   await page.goto('/');
 

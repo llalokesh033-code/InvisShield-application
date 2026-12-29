@@ -384,6 +384,11 @@
   cursor: pointer;
 }
 
+.location-filter select:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
 .filter-chevron {
   color: #637568;
   pointer-events: none;
@@ -484,6 +489,13 @@
   column-gap: 17px;
 }
 
+.works-video-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 17px;
+}
+
 .work-card {
   display: inline-block;
   position: relative;
@@ -503,6 +515,87 @@
     transform 220ms ease,
     box-shadow 220ms ease,
     border-color 220ms ease;
+}
+
+.work-video-card {
+  display: block;
+  width: auto;
+  margin: 0;
+  break-inside: auto;
+}
+
+.work-video-frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: #0b2113;
+}
+
+.work-video-frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #0b2113;
+}
+
+.work-video-watermark {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  display: flex;
+  max-width: calc(100% - 24px);
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  transform: translateX(-50%);
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: 999px;
+  background: rgb(12 35 19 / 70%);
+  color: #fff;
+  pointer-events: none;
+  backdrop-filter: blur(7px);
+}
+
+.work-video-watermark > svg {
+  width: 19px;
+  height: 22px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: #fff;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 5;
+}
+
+.work-video-watermark > span {
+  display: grid;
+  gap: 3px;
+}
+
+.work-video-watermark b {
+  font-family: "Syne", "Arial Black", Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.07em;
+  line-height: 0.9;
+  white-space: nowrap;
+}
+
+.work-video-watermark b span {
+  color: #fff;
+}
+
+.work-video-watermark b strong {
+  color: #79e38b;
+}
+
+.work-video-watermark small {
+  color: rgb(255 255 255 / 78%);
+  font-size: 6px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
 }
 
 .work-card-open {
@@ -1037,6 +1130,10 @@
   .works-masonry {
     column-count: 3;
   }
+
+  .works-video-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 700px) {
@@ -1137,6 +1234,11 @@
   .works-masonry {
     column-count: 2;
     column-gap: 11px;
+  }
+
+  .works-video-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
   }
 
   .work-card {

@@ -36,11 +36,6 @@ export class SiteVisitDialog implements OnInit, AfterViewInit {
       Validators.maxLength(100),
       Validators.pattern(/\S/),
     ]),
-    age: new FormControl<number | null>(null, [
-      Validators.required,
-      Validators.min(1),
-      Validators.max(120),
-    ]),
     location: new FormControl('', Validators.required),
     otherLocation: new FormControl('', [
       Validators.maxLength(100),
@@ -127,19 +122,13 @@ export class SiteVisitDialog implements OnInit, AfterViewInit {
       return;
     }
 
-    const { name, age, location, otherLocation, requirement, phone } = this.form.getRawValue();
+    const { name, location, otherLocation, requirement, phone } = this.form.getRawValue();
     const locationName =
       location === 'Others' ? otherLocation?.trim() : location;
-
-    if (age === null) {
-      this.form.controls.age.markAsTouched();
-      return;
-    }
 
     const message = [
       'Hello InvisShield, I would like to request a free measurement and quotation.',
       `Name: ${name?.trim()}`,
-      `Age: ${age}`,
       `Location: ${locationName}`,
       `Requirement: ${requirement?.trim()}`,
       `Phone number: ${phone?.trim()}`,

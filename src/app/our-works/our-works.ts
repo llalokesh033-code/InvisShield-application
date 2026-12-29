@@ -2,6 +2,7 @@ import { Component, HostListener, inject } from '@angular/core';
 import { LocationContentService } from '../location-pages/location-content.service';
 import { SiteVisitDialog } from '../site-visit-dialog/site-visit-dialog';
 import { ErrorNotificationService } from '../shared/error-notification.service';
+import { INSTALLATION_VIDEOS } from '../shared/installation-videos';
 import { OUR_WORK_IMAGES, OurWorkCategoryId, OurWorkImage } from './our-works-images';
 
 interface ServiceCategory {
@@ -23,6 +24,7 @@ export class OurWorks {
   private readonly locationContent = inject(LocationContentService);
 
   protected readonly images = OUR_WORK_IMAGES;
+  protected readonly videos = INSTALLATION_VIDEOS;
   protected readonly locations = [...new Set(OUR_WORK_IMAGES.map(({ location }) => location))];
   protected readonly bookingLocations = this.locationContent.locations.map(({ name }) => name);
   protected readonly heroImages = [OUR_WORK_IMAGES[1], OUR_WORK_IMAGES[4], OUR_WORK_IMAGES[7]];
@@ -73,7 +75,7 @@ export class OurWorks {
     },
   ];
 
-  protected activeCategory: OurWorkCategoryId | 'all' = 'all';
+  protected activeCategory: OurWorkCategoryId | 'all' | 'videos' = 'all';
   protected activeLocation = 'All locations';
   protected isSiteVisitDialogOpen = false;
   protected selectedRequirement = '';
@@ -82,6 +84,10 @@ export class OurWorks {
   protected lightboxIndex = 0;
 
   protected get visibleImages(): readonly OurWorkImage[] {
+    if (this.activeCategory === 'videos') {
+      return [];
+    }
+
     return this.images.filter(
       (image) =>
         (this.activeCategory === 'all' || image.category === this.activeCategory) &&
@@ -89,9 +95,21 @@ export class OurWorks {
     );
   }
 
+  protected get visibleMediaCount(): number {
+    return this.activeCategory === 'videos' ? this.videos.length : this.visibleImages.length;
+  }
+
+  protected get visibleMediaType(): string {
+    return this.activeCategory === 'videos' ? 'videos' : 'photos';
+  }
+
   protected get activeCategoryTitle(): string {
     if (this.activeCategory === 'all') {
       return 'Selected projects';
+    }
+
+    if (this.activeCategory === 'videos') {
+      return 'Installation videos';
     }
 
     return this.categories.find(({ id }) => id === this.activeCategory)?.title ?? 'Selected projects';
@@ -183,8 +201,11 @@ export class OurWorks {
     }
   }
 
-  protected selectCategory(category: OurWorkCategoryId | 'all'): void {
+  protected selectCategory(category: OurWorkCategoryId | 'all' | 'videos'): void {
     this.activeCategory = category;
+    if (category === 'videos') {
+      this.activeLocation = 'All locations';
+    }
     this.closeLightbox();
   }
 
@@ -220,7 +241,10 @@ export class OurWorks {
 
   protected openSiteVisitDialog(category?: OurWorkCategoryId): void {
     const requirementCategory =
-      category ?? (this.activeCategory === 'all' ? undefined : this.activeCategory);
+      category ??
+      (this.activeCategory === 'all' || this.activeCategory === 'videos'
+        ? undefined
+        : this.activeCategory);
     this.selectedRequirement = requirementCategory
       ? this.categories.find(({ id }) => id === requirementCategory)?.title ?? ''
       : '';
@@ -269,5 +293,15 @@ export class OurWorks {
   @HostListener('document:copy', ['$event'])
   protected preventCopy(event: ClipboardEvent): void {
     event.preventDefault();
+  }
+
+  protected handleVideoError(event: Event): void {
+    const video = event.currentTarget;
+    if (!(video instanceof HTMLVideoElement) || !video.error || video.dataset['errorNotified']) {
+      return;
+    }
+
+    video.dataset['errorNotified'] = 'true';
+    this.errorNotifications.show('An installation video could not be loaded. Please try again later.');
   }
 }

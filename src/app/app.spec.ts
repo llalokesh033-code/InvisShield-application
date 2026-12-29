@@ -75,7 +75,9 @@ describe('App', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     const menuButton = compiled.querySelector<HTMLButtonElement>('.menu-button');
 
-    menuButton?.dispatchEvent(new MouseEvent('mouseenter'));
+    const pointerEnter = new Event('pointerenter');
+    Object.defineProperty(pointerEnter, 'pointerType', { value: 'mouse' });
+    menuButton?.dispatchEvent(pointerEnter);
     fixture.detectChanges();
     expect(compiled.querySelector('.site-drawer')).not.toBeNull();
 
@@ -232,6 +234,7 @@ describe('App', () => {
     }
 
     const observerDescriptor = Object.getOwnPropertyDescriptor(window, 'IntersectionObserver');
+    const videoPlaySpy = vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue();
     vi.stubGlobal('IntersectionObserver', ImmediateIntersectionObserver);
     Object.defineProperty(window, 'IntersectionObserver', {
       configurable: true,
@@ -256,6 +259,7 @@ describe('App', () => {
 
       expect(compiled.querySelector('.why-visit-banner')).toBeNull();
     } finally {
+      videoPlaySpy.mockRestore();
       if (observerDescriptor) {
         Object.defineProperty(window, 'IntersectionObserver', observerDescriptor);
       } else {
@@ -271,6 +275,27 @@ describe('App', () => {
     );
 
     expect(new Set(descriptions).size).toBe(descriptions.length);
+  });
+
+  it('should show the location details and service sections on the Gachibowli page', async () => {
+    const fixture = await renderApp();
+    const router = TestBed.inject(Router);
+
+    await router.navigateByUrl('/hyderabad/invisible-grills-in-gachibowli');
+    fixture.detectChanges();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('.location-details h2')?.textContent).toContain(
+      'Invisible Grills in Gachibowli',
+    );
+    expect(compiled.querySelectorAll('.location-details .benefit-list li')).toHaveLength(5);
+    expect(compiled.querySelectorAll('.location-extra-section')).toHaveLength(6);
+    expect(compiled.textContent).toContain('Balcony Invisible Grills in Gachibowli');
+    expect(compiled.textContent).toContain('Window Invisible Grills in Gachibowli');
+    expect(compiled.textContent).toContain('Staircase Invisible Grills in Gachibowli');
+    expect(compiled.textContent).toContain('Our Installation Process');
+    expect(compiled.textContent).toContain('Materials & Specifications');
+    expect(compiled.querySelector('.location-final-callout')).not.toBeNull();
   });
 
   it('should show Manikonda-only location details and additional content', async () => {
@@ -295,7 +320,7 @@ describe('App', () => {
 
     await router.navigateByUrl('/hyderabad/invisible-grills-in-gachibowli');
     fixture.detectChanges();
-    expect(compiled.querySelector('.location-extra-sections')).toBeNull();
+    expect(compiled.querySelectorAll('.location-extra-section')).toHaveLength(6);
   });
 
   it('should render Miyapur-specific grill content and map link', async () => {
@@ -318,7 +343,7 @@ describe('App', () => {
 
     await router.navigateByUrl('/hyderabad/invisible-grills-in-gachibowli');
     fixture.detectChanges();
-    expect(compiled.querySelector('.location-extra-sections')).toBeNull();
+    expect(compiled.querySelectorAll('.location-extra-section')).toHaveLength(6);
   });
 
   it('should render Nanakaramguda-specific grill content and map link', async () => {
@@ -376,7 +401,7 @@ describe('App', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('.works-page h1')?.textContent).toContain('Good work.');
     expect(compiled.querySelectorAll('.work-card')).toHaveLength(OUR_WORK_IMAGES.length);
-    expect(compiled.querySelectorAll('.works-category-chip')).toHaveLength(7);
+    expect(compiled.querySelectorAll('.works-category-chip')).toHaveLength(8);
     expect(compiled.querySelector('.work-card-context')?.textContent).toContain(
       'Open views, with a more reassuring boundary.',
     );
@@ -516,7 +541,6 @@ describe('App', () => {
     };
 
     setField('input[name="name"]', 'Alex Morgan');
-    setField('input[name="age"]', '34');
     setField('select[name="location"]', 'Narsingi', 'change');
     setField('textarea[name="requirement"]', 'Balcony invisible grills');
     setField('input[name="phone"]', '+919876543210');
@@ -528,7 +552,7 @@ describe('App', () => {
     const message = whatsappUrl.searchParams.get('text') ?? '';
     expect(whatsappUrl.hostname).toBe('wa.me');
     expect(message).toContain('Name: Alex Morgan');
-    expect(message).toContain('Age: 34');
+    expect(message).not.toContain('Age:');
     expect(message).toContain('Location: Narsingi');
     expect(message).toContain('Requirement: Balcony invisible grills');
     expect(message).toContain('Phone number: +919876543210');

@@ -189,16 +189,15 @@
     <p class="home-proof-eyebrow">SEE THE CARE UP CLOSE</p>
     <h2 id="home-proof-title">Real spaces. Thoughtful work.</h2>
     <div class="home-proof-grid">
-      <div class="home-video-grid" aria-label="InvisShield installation video">
+      <div #homeVideoGrid class="home-video-grid" aria-label="InvisShield installation video">
         @for (video of homeVideos; track video.src) {
           <article class="home-video-card">
             <video
               [src]="video.src"
-              autoplay
               muted
               loop
               playsinline
-              preload="metadata"
+              preload="none"
               [attr.aria-label]="video.title"
               (error)="handleVideoError($event)"
             ></video>
@@ -212,7 +211,13 @@
               </span>
             </div>
             <div class="home-video-controls">
-              <button type="button" aria-label="Pause video" (click)="toggleVideo($event)">Ⅱ</button>
+              <button
+                type="button"
+                [attr.aria-label]="isVideoPlaying(video.src) ? 'Pause video' : 'Play video'"
+                (click)="toggleVideo($event)"
+              >
+                {{ isVideoPlaying(video.src) ? 'Ⅱ' : '▶' }}
+              </button>
               <button
                 type="button"
                 [attr.aria-label]="isVideoMuted(video.src) ? 'Unmute video' : 'Mute video'"
@@ -250,7 +255,14 @@
             <div class="google-review-card">
               <div class="google-review-card-header">
                 @if (reviewPhoto(reviewIndex); as photo) {
-                  <img class="google-review-avatar" [src]="photo" [alt]="reviewName(reviewIndex)" referrerpolicy="no-referrer" />
+                  <img
+                    class="google-review-avatar"
+                    [src]="photo"
+                    [alt]="reviewName(reviewIndex)"
+                    loading="lazy"
+                    decoding="async"
+                    referrerpolicy="no-referrer"
+                  />
                 } @else {
                   <span class="google-review-avatar" aria-hidden="true">{{ reviewInitial(reviewIndex) }}</span>
                 }

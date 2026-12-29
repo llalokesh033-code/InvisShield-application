@@ -43,23 +43,6 @@
         </label>
 
         <label>
-          <span>Age</span>
-          <input
-            type="number"
-            name="age"
-            formControlName="age"
-            min="1"
-            max="120"
-            inputmode="numeric"
-            placeholder="Your age"
-            required
-          />
-          @if (form.controls.age.touched && form.controls.age.invalid) {
-            <small class="field-error">Enter an age between 1 and 120.</small>
-          }
-        </label>
-
-        <label>
           <span>Location</span>
           <select name="location" formControlName="location" required (change)="onLocationChange()">
             <option value="" disabled>Select a location</option>

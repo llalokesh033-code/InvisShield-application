@@ -21,7 +21,11 @@ export class Header {
     this.isHyderabadOpen = false;
   }
 
-  protected openDrawerOnHover(): void {
+  protected openDrawerOnPointer(event: PointerEvent): void {
+    if (event.pointerType !== 'mouse') {
+      return;
+    }
+
     if (!this.isDrawerOpen) {
       this.openDrawer();
       this.openedByHover = true;

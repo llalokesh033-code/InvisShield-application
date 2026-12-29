@@ -62,7 +62,11 @@
         <label class="location-filter">
           <span aria-hidden="true">⌖</span>
           <span class="visually-hidden">Filter by location</span>
-          <select [value]="activeLocation" (change)="setLocation($event)">
+          <select
+            [value]="activeLocation"
+            [disabled]="activeCategory === 'videos'"
+            (change)="setLocation($event)"
+          >
             <option>All locations</option>
             @for (location of locations; track location) {
               <option [value]="location">{{ location }}</option>
@@ -73,7 +77,7 @@
       </div>
     </div>
 
-    <div class="works-category-row" role="group" aria-label="Filter projects by service">
+    <div class="works-category-row" role="group" aria-label="Filter works by category">
       <button
         class="works-category-chip"
         [class.is-active]="activeCategory === 'all'"
@@ -94,14 +98,60 @@
           {{ category.filterLabel }} <span>{{ imageCount(category.id) }}</span>
         </button>
       }
+      <button
+        class="works-category-chip"
+        [class.is-active]="activeCategory === 'videos'"
+        [attr.aria-pressed]="activeCategory === 'videos'"
+        type="button"
+        (click)="selectCategory('videos')"
+      >
+        Videos <span>{{ videos.length }}</span>
+      </button>
     </div>
 
     <div class="works-results-line" aria-live="polite">
-      <p><strong>{{ activeCategoryTitle }}</strong> <span>— {{ visibleImages.length }} photos</span></p>
+      <p>
+        <strong>{{ activeCategoryTitle }}</strong>
+        <span>— {{ visibleMediaCount }} {{ visibleMediaType }}</span>
+      </p>
       <span class="works-results-mark"><i></i> Real installations. Real spaces.</span>
     </div>
 
-    @if (visibleImages.length) {
+    @if (activeCategory === 'videos') {
+      <div class="works-video-grid">
+        @for (video of videos; track video.src; let i = $index) {
+          <article class="work-card work-video-card" [style.animation-delay.ms]="(i % 8) * 40">
+            <div class="work-video-frame">
+              <video
+                [src]="video.src"
+                [attr.aria-label]="video.title"
+                controls
+                playsinline
+                preload="none"
+                controlsList="nodownload"
+                (error)="handleVideoError($event)"
+              ></video>
+              <div class="work-video-watermark" aria-hidden="true">
+                <svg viewBox="0 0 76 88">
+                  <path d="M7 39 38 8l31 31v37H48V53a10 10 0 0 0-20 0v13a20 20 0 0 0 40 0" />
+                </svg>
+                <span>
+                  <b><span>Invis</span><strong>Shield</strong></b>
+                  <small>© INVISIBLE GRILLES</small>
+                </span>
+              </div>
+            </div>
+            <div class="work-card-caption">
+              <span>
+                <strong>{{ video.title }}</strong>
+                <small>Installation video</small>
+              </span>
+              <span class="work-card-arrow" aria-hidden="true">▶</span>
+            </div>
+          </article>
+        }
+      </div>
+    } @else if (visibleImages.length) {
       <div class="works-masonry">
         @for (image of visibleImages; track image.src; let i = $index) {
           <article

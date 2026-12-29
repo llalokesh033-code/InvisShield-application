@@ -53,37 +53,10 @@ export interface LocationPageContent {
   slug: string;
   name: string;
   description: string;
-  heroImage: string;
-  images: readonly LocationGalleryImage[];
+  heroImage?: string;
+  images?: readonly LocationGalleryImage[];
   details?: LocationDetails;
 }
-
-const galleryImages: readonly LocationGalleryImage[] = [
-  {
-    src: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
-    alt: 'Contemporary residential exterior',
-  },
-  {
-    src: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80',
-    alt: 'Bright modern apartment interior',
-  },
-  {
-    src: 'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=80',
-    alt: 'Modern home with an open, airy layout',
-  },
-  {
-    src: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80',
-    alt: 'Comfortable contemporary living space',
-  },
-  {
-    src: 'https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1200&q=80',
-    alt: 'Modern architecture and residential buildings',
-  },
-  {
-    src: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80',
-    alt: 'High-rise buildings in an urban setting',
-  },
-];
 
 const locationDescriptions = {
   gachibowli:
@@ -115,15 +88,183 @@ export const HYDERABAD_LOCATIONS: readonly LocationPageContent[] = [
     slug: 'gachibowli',
     name: 'Gachibowli',
     description: locationDescriptions.gachibowli,
-    heroImage: galleryImages[5].src,
-    images: [galleryImages[0], galleryImages[1], galleryImages[4], galleryImages[2]],
+    details: {
+      mapUrl: 'https://www.google.com/maps/search/Gachibowli,+Hyderabad',
+      title: 'Invisible Grills in Gachibowli – Balcony, Window & Staircase Safety',
+      paragraphs: [
+        'Homes in Gachibowli range from apartments to independent houses, with different balcony, window, and staircase layouts. Each opening needs to be checked before choosing a suitable grill arrangement.',
+        'InvisShield plans stainless-steel cable systems around the opening dimensions, available fixing surfaces, and the homeowner’s requirements. The proposed materials, spacing, and installation details are confirmed during the site assessment and quotation.',
+      ],
+      benefitsTitle: 'Key Benefits',
+      benefits: [
+        { text: 'Layouts measured and planned for the individual opening.' },
+        { text: 'Slim cables help preserve views, daylight, and ventilation.' },
+        { text: 'Options for balconies, windows, and staircases.' },
+        { text: 'Stainless-steel cable and fixing options selected for the site.' },
+        { text: 'Installation includes checks of alignment, tension, and fittings.' },
+      ],
+      closing:
+        'Discuss your opening and preferred layout with our team to find out which system is suitable for your Gachibowli home.',
+      additionalSections: [
+        {
+          icon: '🏢',
+          title: 'Balcony Invisible Grills in Gachibowli',
+          paragraphs: [
+            'Balconies in apartments and independent homes can differ in size, shape, and available fixing surfaces. A site assessment helps determine how a cable layout can be fitted without unnecessarily obstructing the view.',
+            'InvisShield plans balcony systems around the measured opening, suitable mounting points, and the requested finish.',
+          ],
+          benefitsTitle: 'Balcony Grill Features',
+          benefits: [
+            { text: 'A measured layout designed for the balcony opening.' },
+            { text: 'Slim cables help keep the outside view open.' },
+            { text: 'Spacing planned for the home and its requirements.' },
+            { text: 'Stainless-steel cable options for outdoor use.' },
+            { text: 'Mounting and tension checked during installation.' },
+          ],
+        },
+        {
+          icon: '🪟',
+          title: 'Window Invisible Grills in Gachibowli',
+          paragraphs: [
+            'Window openings need a layout that fits the frame and available fixing surfaces. Invisible grills use slim cables to provide an additional barrier while allowing daylight and airflow through the window.',
+            'Our team checks the window dimensions and mounting conditions before recommending a cable arrangement.',
+          ],
+          benefitsTitle: 'Window Grill Features',
+          benefits: [
+            { text: 'Layouts made to suit different window sizes.' },
+            { text: 'Preserves natural light and ventilation.' },
+            { text: 'Stainless-steel cable options.' },
+            { text: 'Suitable for selected apartment and independent-home windows.' },
+            { text: 'Fixing details confirmed during the site visit.' },
+          ],
+        },
+        {
+          icon: '🌀',
+          title: 'Staircase Invisible Grills in Gachibowli',
+          paragraphs: [
+            'Open staircases and landings can have different angles and fixing conditions. A measured cable layout can add a barrier while keeping the staircase visually open.',
+            'We assess the staircase shape, mounting surfaces, and access before preparing an installation plan.',
+          ],
+          benefitsTitle: 'Staircase Grill Features',
+          benefits: [
+            { text: 'Planned for straight, angled, and selected spiral layouts.' },
+            { text: 'Slim cable arrangement for a lighter visual finish.' },
+            { text: 'Mounting points selected for the staircase structure.' },
+            { text: 'Cable alignment and tension checked at installation.' },
+            { text: 'Layout confirmed to suit the measured opening.' },
+          ],
+        },
+        {
+          icon: '🛠️',
+          title: 'Our Installation Process',
+          paragraphs: [
+            'We follow a measured process for Gachibowli projects so the proposed layout and installation details are reviewed before work begins.',
+          ],
+          steps: [
+            {
+              title: 'Site Visit',
+              description:
+                'We inspect the balcony, window, or staircase and review the available fixing surfaces.',
+            },
+            {
+              title: 'Measurement and Planning',
+              description:
+                'We record the opening dimensions and prepare a layout for the selected area.',
+            },
+            {
+              title: 'Material Confirmation',
+              description:
+                'Cable, track, and fixing options are confirmed for the site and included in the quotation.',
+            },
+            {
+              title: 'Installation',
+              description:
+                'The team fits the approved layout and checks alignment, cable tension, and fixings.',
+            },
+            {
+              title: 'Final Review',
+              description:
+                'We review the completed installation and explain basic care and inspection guidance.',
+            },
+          ],
+        },
+        {
+          icon: '❓',
+          title: 'Frequently Asked Questions',
+          faqs: [
+            {
+              question: 'Can invisible grills be fitted to an existing Gachibowli apartment?',
+              answer:
+                'Many existing openings can be assessed for an installation. Suitability depends on dimensions, mounting surfaces, building requirements, and site access.',
+            },
+            {
+              question: 'Can one home have balcony, window, and staircase grills?',
+              answer:
+                'Yes. Each area is measured and planned separately, and the options can be discussed together during the site visit.',
+            },
+            {
+              question: 'What cable spacing will be used?',
+              answer:
+                'The proposed spacing is confirmed for the opening and the requirements discussed with the homeowner. It is included in the installation plan and quotation.',
+            },
+            {
+              question: 'What materials are available?',
+              answer:
+                '316-grade stainless-steel cable options, aluminium tracks, and suitable fixings can be considered. Final selections depend on the site and are confirmed in the quotation.',
+            },
+            {
+              question: 'How should invisible grills be maintained?',
+              answer:
+                'Clean the cables and tracks periodically and arrange inspections to check cable condition, tension, anchors, and fittings.',
+            },
+          ],
+        },
+        {
+          icon: '🧱',
+          title: 'Materials & Specifications',
+          paragraphs: [
+            'The materials and fixing approach are selected for the opening and confirmed before installation.',
+          ],
+          materialGroups: [
+            {
+              icon: '🌐',
+              title: 'Stainless-Steel Cables',
+              items: [
+                '316-grade stainless-steel options.',
+                '2 mm and 2.5 mm cable options, depending on requirements.',
+                'Strength specifications are confirmed for the selected system.',
+                'Cable spacing and tension are set as part of the installation plan.',
+              ],
+            },
+            {
+              icon: '🔩',
+              title: 'Tracks & Fixings',
+              items: [
+                'Protective-coated aluminium mounting tracks.',
+                'Stainless-steel anchors and fasteners selected for suitable substrates.',
+                'Cover caps and finish options confirmed with the quotation.',
+              ],
+            },
+            {
+              icon: '🛡️',
+              title: 'Installation Checks',
+              items: [
+                'Mounting surfaces reviewed before fitting.',
+                'Cable alignment, tension, and fixings checked after installation.',
+                'Periodic inspection helps monitor the system’s condition.',
+              ],
+            },
+          ],
+        },
+      ],
+      finalCallout:
+        'Contact InvisShield to discuss invisible grill installation in Gachibowli. We can assess your balcony, windows, or staircase and provide a site-specific quotation.',
+    },
   },
   {
     slug: 'manikonda',
     name: 'Manikonda',
     description: locationDescriptions.manikonda,
-    heroImage: galleryImages[0].src,
-    images: [galleryImages[1], galleryImages[2], galleryImages[5], galleryImages[3]],
     details: {
       mapUrl: 'https://www.google.com/maps/search/2.manikonda?entry=gmail&source=g',
       title: 'Balcony Invisible Grills',
@@ -292,8 +433,6 @@ export const HYDERABAD_LOCATIONS: readonly LocationPageContent[] = [
     slug: 'miyapur',
     name: 'Miyapur',
     description: locationDescriptions.miyapur,
-    heroImage: galleryImages[4].src,
-    images: [galleryImages[2], galleryImages[3], galleryImages[0], galleryImages[5]],
     details: {
       mapUrl: 'https://www.google.com/maps/search/3.Miyapur?entry=gmail&source=g',
       title: 'Invisible Grills in Miyapur, Hyderabad – Balcony & Window Safety | InvisShield',
@@ -463,8 +602,6 @@ export const HYDERABAD_LOCATIONS: readonly LocationPageContent[] = [
     slug: 'nanakaramguda',
     name: 'Nanakaramguda',
     description: locationDescriptions.nanakaramguda,
-    heroImage: galleryImages[5].src,
-    images: [galleryImages[3], galleryImages[4], galleryImages[1], galleryImages[0]],
     details: {
       mapUrl: 'https://www.google.com/maps/search/4.Nanakaramguda?entry=gmail&source=g',
       title: 'Invisible Grills in Nanakaramguda – Modern Residential Safety | InvisShield',
@@ -636,8 +773,6 @@ export const HYDERABAD_LOCATIONS: readonly LocationPageContent[] = [
     slug: 'financial-district',
     name: 'Financial District',
     description: locationDescriptions['financial-district'],
-    heroImage: galleryImages[5].src,
-    images: [galleryImages[4], galleryImages[5], galleryImages[2], galleryImages[1]],
     details: {
       mapUrl: 'https://www.google.com/maps/search/5.financial+district?entry=gmail&source=g',
       title: 'Invisible Grills in Financial District, Hyderabad | InvisShield',
@@ -808,8 +943,6 @@ export const HYDERABAD_LOCATIONS: readonly LocationPageContent[] = [
     slug: 'kokapet',
     name: 'Kokapet',
     description: locationDescriptions.kokapet,
-    heroImage: galleryImages[0].src,
-    images: [galleryImages[5], galleryImages[0], galleryImages[3], galleryImages[2]],
     details: {
       mapUrl: 'https://www.google.com/maps/search/6.kokapet?entry=gmail&source=g',
       title: 'Invisible Grills in Kokapet – Modern Home Protection | InvisShield',
@@ -982,8 +1115,6 @@ export const HYDERABAD_LOCATIONS: readonly LocationPageContent[] = [
     slug: 'kondapur',
     name: 'Kondapur',
     description: locationDescriptions.kondapur,
-    heroImage: galleryImages[4].src,
-    images: [galleryImages[0], galleryImages[2], galleryImages[4], galleryImages[3]],
     details: {
       mapUrl: 'https://www.google.com/maps/search/7.kondapur?entry=gmail&source=g',
       title: 'Invisible Grills in Kondapur, Hyderabad – InvisShield',
@@ -1149,8 +1280,6 @@ export const HYDERABAD_LOCATIONS: readonly LocationPageContent[] = [
     slug: 'madhapur',
     name: 'Madhapur',
     description: locationDescriptions.madhapur,
-    heroImage: galleryImages[5].src,
-    images: [galleryImages[2], galleryImages[1], galleryImages[3], galleryImages[5]],
     details: {
       mapUrl: 'https://www.google.com/maps/search/8.+madhapur?entry=gmail&source=g',
       title: 'Invisible Grills in Madhapur – Contemporary Home Safety | InvisShield',
@@ -1319,8 +1448,6 @@ export const HYDERABAD_LOCATIONS: readonly LocationPageContent[] = [
     slug: 'tellapur',
     name: 'Tellapur',
     description: locationDescriptions.tellapur,
-    heroImage: galleryImages[0].src,
-    images: [galleryImages[1], galleryImages[4], galleryImages[0], galleryImages[2]],
     details: {
       mapUrl: 'https://www.google.com/maps/search/?api=1&query=Tellapur%2C%20Hyderabad',
       title: 'Invisible Grills in Tellapur, Hyderabad | Balcony & Window Safety | InvisShield',
@@ -1493,8 +1620,6 @@ export const HYDERABAD_LOCATIONS: readonly LocationPageContent[] = [
     slug: 'narsingi',
     name: 'Narsingi',
     description: locationDescriptions.narsingi,
-    heroImage: galleryImages[5].src,
-    images: [galleryImages[0], galleryImages[2], galleryImages[4], galleryImages[3]],
     details: {
       mapUrl: 'https://www.google.com/maps/search/?api=1&query=Narsingi%2C%20Hyderabad',
       title: 'Invisible Grills in Narsingi, Hyderabad | Modern Balcony & Window Safety | InvisShield',
@@ -1669,8 +1794,6 @@ export const HYDERABAD_LOCATIONS: readonly LocationPageContent[] = [
     slug: 'nallagandla',
     name: 'Nallagandla',
     description: locationDescriptions.nallagandla,
-    heroImage: galleryImages[4].src,
-    images: [galleryImages[2], galleryImages[3], galleryImages[1], galleryImages[0]],
     details: {
       mapUrl: 'https://www.google.com/maps/search/?api=1&query=Nallagandla%2C%20Hyderabad',
       title: 'Invisible Grills in Nallagandla, Hyderabad | Balcony & Window Safety | InvisShield',
